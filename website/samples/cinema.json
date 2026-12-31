@@ -1,0 +1,18 @@
+{
+  "style": "cinema",
+  "voice": "kokoro",
+  "beats": [
+    { "say": "Every morning, a star throws white light at our planet.", "shot": "space" },
+    { "say": "Hidden inside it... is every color.", "shot": "light", "change": "Hidden" },
+    {
+      "say": "The air lets red slip by. But blue, it scatters, across the whole sky.",
+      "shot": "horizon",
+      "from": "dawn",
+      "to": "day",
+      "change": "But",
+      "title": "The blue sky",
+      "cue": "whole",
+      "hold": 1.4
+    }
+  ]
+}

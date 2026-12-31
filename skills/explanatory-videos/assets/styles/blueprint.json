@@ -1,0 +1,13 @@
+{
+  "gap": 0.4,
+  "subtitles": "off",
+  "voice": { "about": "dry, precise engineer reading a report", "kokoro": "bm_daniel", "speed": 1.05 },
+  "sounds": { "item": null, "hit": "stamp", "scene": "lever", "open": "lever" },
+  "music": {
+    "bpm": 112,
+    "gain": 0.09,
+    "ambience": "hum",
+    "chords": ["Dm", "Dm", "Am", "Am"],
+    "parts": [["synth", "0.0.2.0.4.0.2.0.", 0.4], ["bass", "0.......0.....0.", 0.6], ["tock", "x...x...x...x.x.", 0.4]]
+  }
+}

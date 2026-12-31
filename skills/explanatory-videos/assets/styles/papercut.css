@@ -1,0 +1,58 @@
+:root {
+  --bg: #1a1420;
+  --fg: #2b2333;
+  --dim: #75697a;
+  --accent: #c2503c;
+  --accent2: #2f6fb6;
+  --good: #4f8a63;
+  --bad: #b03a34;
+  --card: #f6eedf;
+  --line: #d9cbb4;
+  --font-h: Fraunces, serif;
+  --font-b: Fraunces, serif;
+  --h-weight: 600;
+  --h-track: -0.015em;
+  --radius: 0.25rem;
+  --border: 0 solid;
+  --shadow: 0 0.12rem 0.15rem #1a102033, 0 0.8rem 1.6rem -0.2rem #1a102080;
+  --enter: lay;
+  --enter-d: 0.9s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ico-w: 1.5;
+  --sub-size: 2rem;
+  --sub-dim: #a5978c;
+}
+/* Words and tables sit on one heavy sheet in front of the set. */
+.scene:not(.full) > .page,
+.page {
+  background: var(--card);
+  box-shadow:
+    0 0.2rem 0.3rem #1a102055,
+    0 2.4rem 5rem -0.6rem #1a1020b0,
+    inset 0 0.08rem 0 #fff;
+}
+.scene svg text {
+  font-weight: 600;
+}
+.node .ico,
+.title .ico {
+  color: var(--accent);
+}
+.now {
+  background: #ecd9b4;
+}
+.bar.alt {
+  background: #b9a68c;
+}
+#subs.bottom div,
+#subs.top div {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 0.15rem;
+}
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem) rotate(-0.8deg);
+  }
+}

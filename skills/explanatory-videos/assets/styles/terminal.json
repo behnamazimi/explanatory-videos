@@ -1,0 +1,31 @@
+{
+  "gap": 0.3,
+  "subtitles": "off",
+  "scenes": {
+    "lines": "session"
+  },
+  "voice": {
+    "about": "calm senior engineer thinking aloud, dry",
+    "kokoro": "am_echo",
+    "speed": 1.04,
+    "fx": "highpass=f=90"
+  },
+  "sounds": {
+    "item": "tick",
+    "hit": "beep",
+    "scene": null,
+    "open": "key"
+  },
+  "music": {
+    "bpm": 96,
+    "gain": 0.09,
+    "chords": ["Am", "Am", "F", "G"],
+    "ambience": ["hum", 0.35],
+    "parts": [
+      ["synth", "0...2...1...2...|0...2...3...2...", 0.4],
+      ["pad", "0...............", 0.4],
+      ["bass", "0.......0.0.....", 0.5],
+      ["tock", "x.......x.......", 0.15]
+    ]
+  }
+}

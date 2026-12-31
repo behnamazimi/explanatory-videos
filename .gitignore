@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.nv/
+.env
+auth.json
+videos/
+/*.mp4
+/*.srt
+.DS_Store

@@ -1,0 +1,257 @@
+// Every sound is made here, so nothing has to be downloaded or licensed.
+import fs from 'node:fs';
+import path from 'node:path';
+import { decode, fail, RATE } from './util.mjs';
+
+const { sin, abs, exp, PI, tanh, sign, min, max } = Math;
+let seed = 7;
+const rnd = () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed / 2147483647) * 2 - 1;
+};
+
+/** Samples of fn(seconds, 0..1), with short fades so nothing clicks. */
+export function make(dur, fn) {
+  seed = 7;
+  const a = new Float32Array(Math.round(dur * RATE));
+  for (let i = 0; i < a.length; i++) a[i] = fn(i / RATE, i / a.length);
+  const fade = min(96, a.length);
+  for (let i = 0; i < fade; i++) {
+    a[i] *= i / fade;
+    a[a.length - 1 - i] *= i / fade;
+  }
+  return a;
+}
+const decay = (t, k) => (t < 0 ? 0 : exp(-t * k));
+const hum = (u) => sin(PI * u);
+// Tone whose pitch glides from f0 to f1.
+const glide = (f0, f1, dur, wave = sin) => {
+  let p = 0;
+  return (t) => {
+    p += (2 * PI * f0 * (f1 / f0) ** min(1, t / dur)) / RATE;
+    return wave(p);
+  };
+};
+// Noise through a band-pass whose centre is f(u).
+function band(f, q) {
+  let lo = 0,
+    bp = 0;
+  return (u) => {
+    const k = 2 * sin((PI * min(f(u), RATE / 7)) / RATE);
+    lo += k * bp;
+    bp += k * (rnd() - lo - bp / q);
+    return bp;
+  };
+}
+const square = (p) => sign(sin(p)) * 0.5;
+const bell = (f) => (t) =>
+  t < 0 ? 0 : sin(2 * PI * f * t) * decay(t, 6) + 0.25 * sin(2 * PI * f * 2.76 * t) * decay(t, 14);
+const wood = (f, k = 45) => {
+  const n = band(() => f * 3, 2);
+  return (t, u) =>
+    (sin(2 * PI * f * t) * 0.8 + sin(2 * PI * f * 2.7 * t) * 0.3) * decay(t, k) + n(u) * decay(t, 160) * 0.5;
+};
+// Notes played one after another.
+const notes = (list, step, wave, k) =>
+  make(list.length * step + 0.25, (t) => {
+    let v = 0;
+    list.forEach((f, i) => {
+      if (t >= i * step) v += wave(2 * PI * f * (t - i * step)) * decay(t - i * step, k);
+    });
+    return v * 0.5;
+  });
+
+const KIT = {
+  // Screens and products
+  click: () => {
+    const n = band(() => 2600, 2);
+    return make(0.05, (t, u) => n(u) * decay(t, 130) * 0.8 + sin(2 * PI * 1500 * t) * decay(t, 260) * 0.4);
+  },
+  key: () => {
+    const n = band(() => 2100, 1.6);
+    return make(0.05, (t, u) => n(u) * decay(t, 110) * 0.6 + sin(2 * PI * 170 * t) * decay(t, 80) * 0.3);
+  },
+  pop: () => {
+    const g = glide(620, 280, 0.07);
+    return make(0.12, (t) => g(t) * decay(t, 34) * 0.8);
+  },
+  tick: () => make(0.06, (t) => sin(2 * PI * 2100 * t) * decay(t, 90) * 0.5),
+  glass: () => {
+    const a = bell(1760),
+      b = bell(2637);
+    return make(0.7, (t) => (a(t) + b(t - 0.04) * 0.6) * 0.3);
+  },
+  whoosh: () => {
+    const n = band((u) => 350 + 2100 * hum(u) ** 2, 1.1);
+    return make(0.5, (_, u) => n(u) * hum(u) ** 2 * 0.8);
+  },
+  air: () => {
+    const n = band((u) => 500 + 700 * u, 0.7);
+    return make(0.6, (_, u) => n(u) * hum(u) ** 2 * 0.35);
+  },
+  success: () => {
+    const a = bell(1046.5),
+      b = bell(1568);
+    return make(0.9, (t) => (a(t) + b(t - 0.09)) * 0.45);
+  },
+  error: () =>
+    make(0.36, (t) => {
+      const f = t < 0.15 ? 220 : 174;
+      return tanh(3 * sin(2 * PI * f * t)) * (t > 0.12 && t < 0.15 ? 0 : 0.35) * decay(t, 3);
+    }),
+  ding: () => {
+    const a = bell(1318.5);
+    return make(0.9, (t) => a(t) * 0.6);
+  },
+  send: () => {
+    const g = glide(420, 980, 0.12);
+    return make(0.16, (t, u) => g(t) * hum(u) * 0.6);
+  },
+  receive: () => notes([880, 1174.7], 0.08, sin, 16),
+  // Impact
+  thud: () => {
+    const g = glide(130, 42, 0.16),
+      n = band(() => 300, 1);
+    return make(0.3, (t, u) => g(t) * decay(t, 14) * 0.9 + n(u) * decay(t, 45) * 0.4);
+  },
+  slam: () => {
+    const g = glide(210, 38, 0.12),
+      n = band((u) => 1800 - 1500 * u, 0.8);
+    return make(0.4, (t, u) => tanh(2.2 * g(t) * decay(t, 11)) * 0.9 + n(u) * decay(t, 30) * 0.9);
+  },
+  snap: () => {
+    const n = band(() => 1900, 1.4);
+    return make(0.14, (t, u) => n(u) * (decay(t, 60) + decay(t - 0.02, 50)) * 1.1);
+  },
+  boom: () => {
+    const g = glide(72, 27, 0.9),
+      n = band((u) => 260 - 200 * u, 0.7);
+    return make(2.6, (t, u) => tanh(1.8 * g(t) * decay(t, 1.7)) + n(u) * decay(t, 3) * 0.7);
+  },
+  riser: () => {
+    const n = band((u) => 200 + 3800 * u * u, 1.4),
+      g = glide(90, 360, 1.1);
+    return make(1.1, (t, u) => (n(u) * 0.7 + g(t) * 0.25) * u ** 2.4);
+  },
+  shimmer: () => {
+    const bells = [2093, 2637, 3136, 3951].map(bell);
+    return make(1.6, (t) => bells.reduce((v, b, i) => v + b(t - i * 0.09), 0) * 0.13);
+  },
+  pow: () => {
+    const g = glide(520, 60, 0.18, square),
+      n = band((u) => 3200 - 2600 * u, 0.7);
+    return make(0.34, (t, u) => tanh(2 * (g(t) * 0.7 + n(u) * 1.1) * decay(t, 12)) * 0.8);
+  },
+  zip: () => {
+    const g = glide(300, 2400, 0.2),
+      n = band((u) => 800 + 5000 * u, 2);
+    return make(0.22, (t, u) => (g(t) * 0.25 + n(u) * 0.6) * hum(u));
+  },
+  // By hand
+  scribble: () => {
+    const n = band((u) => 2300 + 900 * sin(u * 40), 1.6);
+    return make(0.35, (t, u) => n(u) * (0.35 + 0.65 * abs(sin(t * 38))) * hum(u) ** 0.5 * 0.45);
+  },
+  marker: () => {
+    const n = band((u) => 3000 + 700 * sin(u * 17), 2.4),
+      g = glide(1500, 1750, 0.5);
+    return make(0.55, (t, u) => (n(u) * 0.32 + g(t) * 0.035) * (0.4 + 0.6 * abs(sin(t * 21))) * hum(u) ** 0.4);
+  },
+  wipe: () => {
+    const n = band((u) => 900 + 500 * sin(u * 25), 0.9);
+    return make(0.6, (t, u) => n(u) * abs(sin(t * 15)) * hum(u) * 0.4);
+  },
+  paper: () => {
+    const n = band((u) => 3800 - 1500 * u, 0.8);
+    return make(0.26, (t, u) => n(u) * (0.3 + abs(sin(t * 90 + 3 * sin(t * 31)))) * decay(t, 9) * 0.55);
+  },
+  page: () => {
+    const n = band((u) => 900 + 3000 * hum(u), 0.8);
+    return make(0.65, (t, u) => n(u) * (0.5 + 0.5 * abs(sin(t * 47))) * hum(u) ** 1.5 * 0.7);
+  },
+  tap: () => {
+    const w = wood(740);
+    return make(0.18, (t, u) => w(t, u) * 0.7);
+  },
+  stamp: () => {
+    const w = wood(190, 30);
+    return make(0.25, (t, u) => w(t, u) * 1.1);
+  },
+  // Machines
+  type: () => {
+    const n = band(() => 1500, 1.2);
+    return make(0.07, (t, u) => (n(u) * decay(t, 75) + n(u) * decay(t - 0.03, 120) * 0.5) * 0.9);
+  },
+  beep: () => make(0.13, (t, u) => sin(2 * PI * 1046 * t) * min(1, hum(u) * 4) * 0.35),
+  boot: () => notes([261.6, 392, 523.3], 0.09, sin, 9),
+  plot: () => {
+    const g = glide(190, 260, 0.3, square),
+      n = band(() => 2800, 3);
+    return make(0.34, (t, u) => (g(t) * 0.1 + n(u) * 0.14) * (0.6 + 0.4 * sign(sin(t * 210))) * hum(u) ** 0.3);
+  },
+  lever: () => {
+    const w = wood(320, 60);
+    return make(0.2, (t, u) => (w(t, u) + w(t - 0.07, u) * 0.7) * 0.6);
+  },
+  reel: () => {
+    const n = band(() => 1600, 1.3);
+    return make(0.5, (t, u) => n(u) * decay((t * 22) % 1, 6) * (1 - u) * 0.9);
+  },
+  gong: () => {
+    const p = [220, 277, 330, 466].map((f, i) => [f, 2 + i * 1.3]);
+    return make(1.8, (t) => p.reduce((v, [f, k]) => v + sin(2 * PI * f * t + sin(t * 9)) * decay(t, k), 0) * 0.25);
+  },
+  // Games
+  blip: () => make(0.09, (t) => square(2 * PI * (t < 0.04 ? 660 : 990) * t) * 0.56),
+  jump: () => {
+    const g = glide(260, 820, 0.16, square);
+    return make(0.18, (t, u) => g(t) * (1 - u) * 0.6);
+  },
+  coin: () =>
+    make(0.34, (t) => square(2 * PI * (t < 0.07 ? 987.8 : 1318.5) * t) * (t < 0.07 ? 1 : decay(t - 0.07, 9)) * 0.5),
+  bump: () => {
+    const g = glide(180, 70, 0.1, square);
+    return make(0.12, (t, u) => g(t) * (1 - u) * 0.8);
+  },
+  win: () => notes([523.3, 659.3, 784, 1046.5, 784, 1046.5], 0.1, (p) => square(p) * 0.8, 7),
+};
+export const KIT_NAMES = Object.keys(KIT);
+
+const cache = {};
+export function sound(name, dir) {
+  if (cache[name]) return cache[name];
+  if (KIT[name]) return (cache[name] = KIT[name]());
+  const f = path.resolve(dir, name);
+  if (!fs.existsSync(f)) fail(`No sound "${name}". Kit: ${KIT_NAMES.join(', ')}, or a path to an audio file.`);
+  return (cache[name] = decode(f));
+}
+
+// What a style plays for: item (something appears), hit (the key number), scene (a cut), open (the first frame).
+const DEFAULTS = { item: 'pop', hit: 'ding', scene: 'whoosh', open: null, click: 'click', key: 'key' };
+export const styled = (name, sounds = {}) => (name in DEFAULTS ? { ...DEFAULTS, ...sounds }[name] : name);
+
+/**
+ * One mono track.
+ * @param {{ total: number, voices: {at: number, samples: Float32Array | null, dur: number}[],
+ *   events: {t: number, name: string, gain?: number}[], music?: Float32Array | null, dir: string }} parts
+ */
+export function mix({ total, voices, events, music, dir }) {
+  const out = new Float32Array(Math.ceil(total * RATE));
+  const add = (s, t, g) => {
+    const o = max(0, Math.round(t * RATE));
+    for (let i = 0; i < s.length && o + i < out.length; i++) out[o + i] += s[i] * g;
+  };
+  for (const v of voices) if (v.samples) add(v.samples, v.at, 1);
+  for (const e of events) add(sound(e.name, dir), e.t, (e.gain ?? 1) * 0.3);
+  if (music) {
+    // Music steps back while someone speaks.
+    const spoken = voices.filter((v) => v.samples).map((v) => [v.at - 0.15, v.at + v.dur + 0.1]);
+    let g = 1;
+    for (let i = 0; i < out.length && i < music.length; i++) {
+      const t = i / RATE;
+      if (i % 480 === 0 || i === 0) g += ((spoken.some(([a, b]) => t > a && t < b) ? 0.5 : 1) - g) * 0.05;
+      out[i] += music[i] * g;
+    }
+  }
+  return out;
+}

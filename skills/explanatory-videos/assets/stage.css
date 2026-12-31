@@ -1,0 +1,673 @@
+/* Base layouts. Styles override the variables below and add their own surface and motion. */
+@font-face {
+  font-family: Inter;
+  font-weight: 400;
+  src: url(fonts/inter-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  src: url(fonts/inter-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 800;
+  src: url(fonts/inter-latin-800-normal.woff2);
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  src: url(fonts/jetbrains-mono-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 700;
+  src: url(fonts/jetbrains-mono-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: "Architects Daughter";
+  src: url(fonts/architects-daughter-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Anton;
+  src: url(fonts/anton-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Lora;
+  font-weight: 400;
+  src: url(fonts/lora-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: Lora;
+  font-weight: 700;
+  src: url(fonts/lora-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Fraunces;
+  font-weight: 700;
+  src: url(fonts/fraunces-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: VT323;
+  src: url(fonts/vt323-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: "Oleo Script";
+  font-weight: 700;
+  src: url(fonts/oleo-script-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: "Josefin Sans";
+  font-weight: 700;
+  src: url(fonts/josefin-sans-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: Jost;
+  font-weight: 300;
+  src: url(fonts/jost-latin-300-normal.woff2);
+}
+@font-face {
+  font-family: Jost;
+  font-weight: 500;
+  src: url(fonts/jost-latin-500-normal.woff2);
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-weight: 700;
+  src: url(fonts/courier-prime-latin-700-normal.woff2);
+}
+:root {
+  --bg: #fff;
+  --fg: #111;
+  --dim: #667;
+  --accent: #2456e6;
+  --accent2: #e8683a;
+  --good: #14895a;
+  --bad: #cc3340;
+  --card: #f3f4f7;
+  --line: #d5d8e0;
+  --on-accent: #fff;
+  --font-h: Inter, sans-serif;
+  --font-b: Inter, sans-serif;
+  --font-m: "JetBrains Mono", monospace;
+  --h-weight: 800;
+  --h-track: -0.03em;
+  --h-case: none;
+  --radius: 1rem;
+  --border: 0.1rem solid var(--line);
+  --shadow: none;
+  --ink: 0.11rem;
+  --enter: rise;
+  --enter-d: 0.5s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --scene-out: fade-out;
+  --sub-bg: transparent;
+  --sub-fg: var(--fg);
+  --sub-dim: var(--dim);
+  --sub-hot: var(--accent);
+  --sub-hot-bg: transparent;
+  --sub-font: var(--font-b);
+  --sub-weight: 700;
+  --sub-size: 2.1rem;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: none !important;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-b);
+  position: relative;
+}
+#paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#over {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#stage {
+  position: absolute;
+  inset: 0;
+}
+.scene {
+  position: absolute;
+  left: 5rem;
+  right: 5rem;
+  top: var(--safe-top);
+  bottom: var(--safe-bottom);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.6em;
+  font-size: 1rem;
+  animation: var(--scene-out) 0.3s linear var(--out-at, 9999s) forwards;
+}
+.scene.last,
+.swaps .scene {
+  animation: none;
+}
+/* A scene that lays itself out, edge to edge. */
+.scene.full {
+  inset: 0;
+  display: block;
+}
+.scene {
+  isolation: isolate;
+}
+.behind {
+  position: absolute;
+  z-index: -1;
+}
+.measure .behind {
+  display: none;
+}
+.measure,
+.measure * {
+  animation: none !important;
+}
+.in {
+  animation: var(--enter) var(--enter-d) var(--ease) var(--at, 0s) both;
+}
+.scene svg .in {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene.full > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.draw path,
+.draw line,
+.draw circle,
+.draw rect,
+.draw polyline,
+.draw polygon,
+.draw ellipse,
+path.draw,
+line.draw,
+polyline.draw,
+circle.draw,
+rect.draw {
+  stroke-dasharray: 1;
+  animation: draw var(--draw-d, 0.8s) ease-out var(--at, 0s) both;
+}
+h1 {
+  font: var(--h-weight) 6.4em / 1.04 var(--font-h);
+  letter-spacing: var(--h-track);
+  text-transform: var(--h-case);
+  text-wrap: balance;
+}
+h2 {
+  font: var(--h-weight) 3.5em / 1.1 var(--font-h);
+  letter-spacing: var(--h-track);
+  text-transform: var(--h-case);
+  text-wrap: balance;
+}
+.sub {
+  font-size: 2.2em;
+  line-height: 1.35;
+  color: var(--dim);
+  text-wrap: balance;
+}
+.ico {
+  display: block;
+  width: 3.4em;
+  height: 3.4em;
+  flex: none;
+  color: var(--accent);
+}
+.ico svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ico-w, 1.8);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card {
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.title {
+  align-items: center;
+  text-align: center;
+  gap: 1.8em;
+}
+.title .ico {
+  width: 9em;
+  height: 9em;
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3em;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+  padding: 1.3em 1.8em;
+}
+.item .txt {
+  font-size: 2.3em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.note {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--dim);
+  margin-top: 0.2em;
+}
+.num {
+  font: var(--h-weight) 2.6em / 1 var(--font-h);
+  color: var(--accent);
+  min-width: 1.2em;
+  text-align: center;
+}
+.row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.node {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 26em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+  padding: 2.4em 1.2em;
+  text-align: center;
+}
+.node .ico {
+  width: 5.6em;
+  height: 5.6em;
+}
+.node .txt {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.arrow {
+  flex: none;
+  width: 5.5em;
+  align-self: center;
+  color: var(--dim);
+}
+.arrow svg {
+  width: 100%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.now {
+  border-color: var(--accent);
+}
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3em;
+}
+.side {
+  padding: 2.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3em;
+  border-top: 0.5em solid var(--c);
+}
+.side h3 {
+  font: var(--h-weight) 2.6em / 1.1 var(--font-h);
+  text-transform: var(--h-case);
+  color: var(--c);
+}
+.side p {
+  font-size: 2em;
+  line-height: 1.3;
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+}
+.side p .ico {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--c);
+}
+.stat {
+  align-items: center;
+  text-align: center;
+  gap: 1em;
+}
+.stat .big {
+  font: var(--h-weight) 15em / 1 var(--font-h);
+  letter-spacing: var(--h-track);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat .label {
+  font-size: 3em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.bars {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.4em 1.8em;
+  align-items: center;
+}
+.bars .name {
+  font-size: 2.1em;
+  font-weight: 700;
+  text-align: right;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.bar {
+  height: 4.2em;
+  background: var(--accent);
+  border-radius: calc(var(--radius) * 0.4);
+  width: var(--w);
+  animation: grow 0.9s var(--ease) var(--at, 0s) both;
+  transform-origin: left;
+}
+.bar.alt {
+  background: var(--dim);
+}
+.bars .val {
+  font-size: 2.1em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+pre {
+  font: 400 2em / 1.6 var(--font-m);
+  padding: 1.2em 1.4em;
+  overflow: hidden;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+pre .ln {
+  display: block;
+  padding: 0 0.4em;
+  border-left: 0.2em solid transparent;
+}
+pre .ln.hot {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--accent);
+}
+pre .k {
+  color: var(--accent);
+  font-weight: 700;
+}
+pre .s {
+  color: var(--good);
+}
+pre .c {
+  color: var(--dim);
+}
+pre .n {
+  color: var(--accent2);
+}
+.pic {
+  align-items: center;
+}
+.pic img {
+  max-width: 100%;
+  max-height: 36em;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  object-fit: contain;
+}
+.html > * {
+  max-width: 100%;
+}
+.scene svg text {
+  font-family: var(--font-b);
+  fill: var(--fg);
+}
+.screen-scene {
+  align-items: center;
+  gap: 0;
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.cam img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ptr {
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+  left: 0;
+  top: 0;
+  filter: drop-shadow(0 0.1rem 0.2rem #0008);
+}
+.ring {
+  position: absolute;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: -1.7rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+#subs {
+  position: absolute;
+  left: 4rem;
+  right: 4rem;
+  height: 5.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#subs.off {
+  display: none;
+}
+#subs.top {
+  top: 1.2rem;
+}
+#subs.bottom {
+  bottom: 1.6rem;
+}
+#subs div {
+  text-wrap: balance;
+  font: var(--sub-weight) var(--sub-size) / 1.25 var(--sub-font);
+  color: var(--sub-fg);
+  background: var(--sub-bg);
+  padding: 0.35em 0.8em;
+  border-radius: var(--sub-radius, 0.5em);
+}
+#subs span {
+  color: var(--sub-dim);
+  padding: 0.02em 0.1em;
+  border-radius: 0.2em;
+}
+#subs span.past {
+  color: var(--sub-fg);
+}
+#subs span.cur {
+  color: var(--sub-hot);
+  background: var(--sub-hot-bg);
+}
+.tall .scene:not(.full) {
+  left: 3rem;
+  right: 3rem;
+}
+.tall .row {
+  flex-direction: column;
+  align-items: center;
+}
+.tall .node {
+  width: 100%;
+  max-width: none;
+  flex: none;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 1.6em 2em;
+  text-align: left;
+}
+.tall .arrow {
+  width: 3em;
+  height: 3em;
+  transform: rotate(90deg);
+}
+.tall .sides {
+  grid-template-columns: 1fr;
+  gap: 2em;
+}
+.tall h1 {
+  font-size: 5.6em;
+}
+.tall .bars {
+  grid-template-columns: 1fr;
+  gap: 0.6em;
+}
+.tall .bars .name {
+  text-align: left;
+}
+.tall #subs {
+  height: 8.5rem;
+  left: 2rem;
+  right: 2rem;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(-10% 100% -10% -5%);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% -5%);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-3rem) rotate(-3deg);
+  }
+}
+@keyframes blink-in {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  31%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes bloom {
+  from {
+    opacity: 0;
+    filter: blur(1.2rem) brightness(2);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(-6rem);
+  }
+}
+@keyframes cut-out {
+  0%,
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

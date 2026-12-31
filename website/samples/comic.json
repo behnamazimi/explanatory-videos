@@ -1,0 +1,74 @@
+{
+  "title": "Why the sky is blue",
+  "style": "comic",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Six fourteen. The sun clears the rooftops, and its light is hiding something: every color there is.",
+      "panels": [
+        {
+          "html": "art/comic-1.svg",
+          "set": "city",
+          "tone": "dawn",
+          "sun": [900, 390],
+          "caption": "6:14 a.m.\nThe light is hiding something."
+        }
+      ]
+    },
+    {
+      "say": "Red never stops. It runs straight through the air. But blue hits everything, and ricochets across the whole sky.",
+      "panels": [
+        {
+          "html": "art/comic-2.svg",
+          "set": "speed",
+          "tone": "dawn",
+          "sun": [1300, 300],
+          "caption": "Red never stops."
+        },
+        {
+          "html": "art/comic-3.svg",
+          "set": "burst",
+          "tone": "night",
+          "sun": [800, 450],
+          "cue": "But",
+          "caption": "But blue...",
+          "bang": {
+            "text": "Krak",
+            "cue": "hits",
+            "x": 70,
+            "y": 76
+          }
+        },
+        {
+          "html": "art/comic-4.svg",
+          "set": "sky",
+          "tone": "night",
+          "sun": [800, 300],
+          "cue": "and",
+          "caption": "...ricochets.",
+          "at": "bottom"
+        }
+      ]
+    },
+    {
+      "say": "So you look up. And blue comes at you, from everywhere.",
+      "hold": 1,
+      "panels": [
+        {
+          "html": "art/comic-5.svg",
+          "tone": "day",
+          "caption": "So you look up."
+        },
+        {
+          "html": "art/comic-6.svg",
+          "set": "street",
+          "tone": "day",
+          "sun": [800, 430],
+          "cue": "And",
+          "caption": "From everywhere.",
+          "at": "bottom"
+        }
+      ]
+    }
+  ]
+}

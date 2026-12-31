@@ -1,0 +1,24 @@
+{
+  "gap": 0.55,
+  "intro": 2.3,
+  "subtitles": "off",
+  "voice": {
+    "about": "measured 1960s science documentary narrator",
+    "kokoro": "bm_george",
+    "speed": 0.98,
+    "fx": "highpass=f=180,lowpass=f=5200,acompressor=threshold=0.1:ratio=4:makeup=2,aecho=0.9:0.5:16:0.12"
+  },
+  "sounds": { "item": "tap", "hit": "gong", "scene": "reel", "open": "reel" },
+  "music": {
+    "bpm": 100,
+    "gain": 0.12,
+    "ambience": ["projector", 0.35],
+    "chords": ["Cmaj7", "Am7", "Dm7", "G7"],
+    "parts": [
+      ["bass", "0...1...2...3...", 0.7],
+      ["bells", "3.....2...1.....|....3...4.....2.", 0.3],
+      ["marimba", "0.2...3...2.1...", 0.35],
+      ["brush", "x...x.x.x...x.x.", 0.6]
+    ]
+  }
+}

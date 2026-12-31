@@ -1,0 +1,21 @@
+{
+  "style": "clean",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Taskly adds a task without leaving the page.",
+      "layout": "title",
+      "icon": "list-checks",
+      "title": "Adding a task"
+    },
+    {
+      "say": "Type what you need to do, right here.",
+      "do": [["goto", "app.html"], ["focus", "form"], ["type", "#t", "Book the dentist"]]
+    },
+    {
+      "say": "Press Add, and it saves in the background.",
+      "do": [["click", "#add", { "cue": "Add" }], ["wait", "text=Book the dentist"], ["focus", "#l"]]
+    },
+    { "say": "No reload, and nothing gets lost." }
+  ]
+}

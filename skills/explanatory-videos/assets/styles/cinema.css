@@ -1,0 +1,88 @@
+:root {
+  --bg: #05070c;
+  --fg: #f3efe6;
+  --dim: #a9adb8;
+  --accent: #ffd9a0;
+  --accent2: #7fb4ff;
+  --good: #a7e3c0;
+  --bad: #ff9a86;
+  --card: #0b0f1866;
+  --line: #ffffff2e;
+  --font-h: Jost, sans-serif;
+  --font-b: Jost, sans-serif;
+  --h-weight: 300;
+  --h-track: 0.22em;
+  --h-case: uppercase;
+  --radius: 0;
+  --border: 0.06rem solid #ffffff2e;
+  --enter: emerge;
+  --enter-d: 1.6s;
+  --ease: ease-out;
+  --ico-w: 0.9;
+  --draw-d: 2s;
+  --sub-weight: 500;
+  --sub-size: 1.9rem;
+  --sub-fg: #f3efe6;
+  --sub-dim: #f3efe6;
+  --sub-hot: #f3efe6;
+}
+.scene:not(.full) {
+  top: 9rem;
+  bottom: 11rem;
+}
+h1 {
+  font-size: 5.2em;
+}
+h2 {
+  font-size: 2.4em;
+  text-align: center;
+}
+.item .txt,
+.node .txt,
+.stat .label,
+.bars .name,
+.bars .val {
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+.stat .big {
+  letter-spacing: 0.02em;
+}
+.bar {
+  height: 0.5em;
+}
+.shot canvas,
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.shot img {
+  object-fit: cover;
+}
+.shot {
+  position: absolute;
+  inset: 0;
+}
+.is-shot h1 {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+  text-shadow: 0 0 2rem #0008;
+}
+/* Subtitles sit in the black bar, like in a cinema. */
+#subs.bottom {
+  bottom: calc(var(--bar) / 2 - 2.7rem);
+}
+#subs.top {
+  top: calc(var(--bar) / 2 - 2.7rem);
+}
+@keyframes emerge {
+  from {
+    opacity: 0;
+    letter-spacing: 0.5em;
+    filter: blur(0.8rem);
+  }
+}

@@ -1,0 +1,257 @@
+:root {
+  --bg: #c3bfb8;
+  --fg: #16181d;
+  --dim: #7b808a;
+  --accent: #2563eb;
+  --accent2: #c08a5e;
+  --card: #fff;
+  --line: #e3e5ea;
+  --border: 0 solid;
+  --radius: 1.2rem;
+  --h-weight: 700;
+  --shadow: 0 1.6rem 4rem -1rem #1a1c2566;
+}
+.app {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.4rem;
+  bottom: 2.4rem;
+  width: min(58rem, 92vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2.6rem;
+  background: #f4f5f7;
+  box-shadow:
+    0 0 0 0.08rem #ffffff80,
+    0 0.4rem 1rem #1a1c2526,
+    0 4rem 8rem -1.4rem #1a1c2590;
+}
+.tall .app {
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: auto;
+  margin: 0;
+  border-radius: 0;
+}
+.i {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.3rem 2.2rem;
+  background: #fffffff2;
+  border-bottom: 0.06rem solid var(--line);
+}
+.tall .top {
+  padding-top: 7rem;
+}
+.ava {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  font:
+    700 1.7rem / 1 Inter,
+    sans-serif;
+}
+.who {
+  flex: 1;
+  display: grid;
+  gap: 0.3rem;
+}
+.who b {
+  font:
+    700 1.9rem / 1.1 Inter,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.who span {
+  font:
+    400 1.3rem / 1 Inter,
+    sans-serif;
+  color: var(--dim);
+}
+.view {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.chat-log {
+  position: absolute;
+  left: 2.2rem;
+  right: 2.2rem;
+  top: 0;
+  padding: 1.6rem 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.day {
+  align-self: center;
+  font:
+    400 1.3rem / 1 Inter,
+    sans-serif;
+  color: var(--dim);
+  padding-bottom: 0.6rem;
+}
+.day b {
+  font-weight: 400;
+}
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  transform-origin: 0 100%;
+}
+.msg.me {
+  justify-content: flex-end;
+  transform-origin: 100% 100%;
+}
+.bub {
+  position: relative;
+  max-width: 40rem;
+  padding: 1.05rem 1.6rem 1.1rem;
+  border-radius: 1.9rem;
+  background: #fff;
+  box-shadow: 0 0.08rem 0.16rem #1a1c251a;
+  font:
+    400 2.15rem / 1.36 Inter,
+    sans-serif;
+  letter-spacing: -0.012em;
+}
+.tall .bub {
+  max-width: 38rem;
+}
+.tail .bub {
+  border-bottom-left-radius: 0.5rem;
+}
+.me .bub {
+  background: linear-gradient(#3b78f3, #2158dc);
+  color: #fff;
+}
+.me.tail .bub {
+  border-radius: 1.9rem 1.9rem 0.5rem 1.9rem;
+}
+.bub.aloud {
+  box-shadow: 0 0.5rem 1.6rem -0.3rem #1a1c2538;
+}
+.bub.art {
+  width: 40rem;
+  padding: 0;
+  overflow: hidden;
+}
+.bub.art > svg,
+.bub.art > img {
+  display: block;
+  width: 100%;
+}
+.bub .cap {
+  padding: 0.9rem 1.5rem 1.1rem;
+  font-size: 1.55rem;
+  color: var(--dim);
+}
+.react {
+  position: absolute;
+  right: -0.8rem;
+  bottom: -1.1rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 9rem;
+  background: #fff;
+  box-shadow: 0 0.2rem 0.6rem #1a1c2538;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.me .react {
+  right: auto;
+  left: -0.8rem;
+}
+.read {
+  align-self: flex-end;
+  margin: -0.3rem 0.6rem 0 0;
+  font:
+    400 1.2rem / 1 Inter,
+    sans-serif;
+  color: var(--dim);
+}
+.dots {
+  display: flex;
+  gap: 0.55rem;
+  padding: 1.02rem 0.1rem;
+}
+.dots i {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: #9298a3;
+}
+.write {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.2rem 2rem 1.5rem;
+  background: #fffffff2;
+  border-top: 0.06rem solid var(--line);
+}
+.tall .write {
+  padding-bottom: 5rem;
+}
+.write > .i {
+  stroke: var(--dim);
+}
+.field {
+  flex: 1;
+  min-height: 3.9rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: 2rem;
+  background: #eef0f3;
+  font:
+    400 1.8rem / 1.34 Inter,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.field.empty {
+  color: #9aa0ab;
+}
+.field.caret:not(.empty)::after {
+  content: "";
+  display: inline-block;
+  width: 0.14rem;
+  height: 1.15em;
+  margin-left: 0.1em;
+  vertical-align: -0.2em;
+  background: var(--accent);
+}
+.go {
+  display: grid;
+  place-items: center;
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 50%;
+  background: #c9ced7;
+}
+.go.on {
+  background: var(--accent);
+}
+.go .i {
+  width: 2.2rem;
+  height: 2.2rem;
+  stroke: #fff;
+  stroke-width: 2.4;
+}

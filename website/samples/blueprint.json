@@ -1,0 +1,31 @@
+{
+  "title": "Why the sky is blue",
+  "style": "blueprint",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Subject: the blue sky.",
+      "html": "art/blueprint-1.svg",
+      "full": true,
+      "hold": 2.2
+    },
+    {
+      "say": "Input: sunlight. It contains all visible colors.",
+      "html": "art/blueprint-2.svg",
+      "full": true,
+      "hold": 1
+    },
+    {
+      "say": "Red, 650 nanometers, passes through the air. Blue, 450 nanometers, is scattered. About four times more.",
+      "html": "art/blueprint-3.svg",
+      "full": true,
+      "hold": 0.4
+    },
+    {
+      "say": "Result: blue light, from every side. A blue sky.",
+      "html": "art/blueprint-4.svg",
+      "full": true,
+      "hold": 1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Why the sky is blue",
+  "style": "papercut",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "At sunrise, light leaves the sun carrying every color.",
+      "set": "mountains",
+      "light": "dawn",
+      "sun": [960, 400],
+      "html": "art/papercut-1.svg",
+      "full": true
+    },
+    {
+      "say": "Red slips through the air, almost untouched.",
+      "set": "hills",
+      "light": "dusk",
+      "sun": [260, 560],
+      "html": "art/papercut-2.svg",
+      "full": true
+    },
+    {
+      "say": "But blue strikes the air, and scatters. Again, and again.",
+      "set": "mountains",
+      "light": "night",
+      "sun": [250, 420],
+      "seed": 7,
+      "html": "art/papercut-3.svg",
+      "full": true
+    },
+    {
+      "say": "So look anywhere in the sky, and the light that finds you is blue.",
+      "set": "mountains",
+      "light": "day",
+      "sun": [1480, 300],
+      "seed": 11,
+      "html": "art/papercut-4.svg",
+      "full": true,
+      "hold": 1
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Why the sky is blue",
+  "style": "terminal",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Let's trace why the sky is blue. First, the input. Sunlight, with every color in it.",
+      "path": "~/sky",
+      "lines": [
+        {
+          "text": "$ trace sunlight --visible --plot",
+          "cue": "trace"
+        },
+        {
+          "text": "# spectrum at 5772 K, 400 to 700 nm",
+          "cue": "First"
+        },
+        {
+          "text": "",
+          "art": "art/terminal-spectrum.svg",
+          "cue": "Sunlight"
+        },
+        {
+          "text": "ok   all colors present",
+          "cue": "every"
+        }
+      ]
+    },
+    {
+      "say": "Send red through the air. It passes.",
+      "path": "~/sky",
+      "lines": [
+        {
+          "text": "$ send --wavelength 650 --through air",
+          "cue": "Send"
+        },
+        {
+          "text": "",
+          "art": "art/terminal-red.svg",
+          "cue": "red"
+        },
+        {
+          "text": "ok   red: almost nothing deflected",
+          "cue": "passes"
+        }
+      ]
+    },
+    {
+      "say": "Now blue. It hits the molecules, and scatters everywhere.",
+      "path": "~/sky",
+      "lines": [
+        {
+          "text": "$ send --wavelength 450 --through air",
+          "cue": "Now"
+        },
+        {
+          "text": "",
+          "art": "art/terminal-blue.svg",
+          "cue": "hits"
+        },
+        {
+          "text": "warn blue: scattered in every direction",
+          "cue": "scatters"
+        }
+      ]
+    },
+    {
+      "say": "Compare them. Blue scatters over four times more. There's the cause: that light is the sky.",
+      "path": "~/sky",
+      "hold": 1.2,
+      "lines": [
+        {
+          "text": "$ compare red blue --metric scattering",
+          "cue": "Compare"
+        },
+        {
+          "table": [
+            ["color", "wavelength", "scattering", "seen as"],
+            ["red", "650 nm", "1.0", "sunset"],
+            ["blue", "450 nm", "4.4", "daytime sky"]
+          ],
+          "colors": {
+            "red": "#f0776d",
+            "blue": "#7aa7ff"
+          },
+          "cue": "Blue"
+        },
+        {
+          "text": "red",
+          "bar": 23,
+          "value": "1.0x",
+          "color": "#f0776d",
+          "cue": "four"
+        },
+        {
+          "text": "blue",
+          "bar": 100,
+          "value": "4.4x",
+          "color": "#7aa7ff",
+          "cue": "more"
+        },
+        {
+          "text": "ok   cause found: air scatters blue light the most",
+          "cue": "cause"
+        }
+      ]
+    }
+  ]
+}

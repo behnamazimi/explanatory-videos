@@ -1,0 +1,36 @@
+# Slower: installs the skill the way people do and builds two real videos. Only when that could break.
+name: Install test
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - skills/**
+      - website/samples/**
+      - tests/install.mjs
+      - package-lock.json
+      - .github/workflows/install.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:install

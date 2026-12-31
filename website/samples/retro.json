@@ -1,0 +1,33 @@
+{
+  "title": "Why the sky is blue",
+  "style": "retro",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Look up. The sky is blue. Sunlight is not.",
+      "html": "art/retro-1.svg",
+      "full": true
+    },
+    {
+      "say": "Sunlight is a blend of every color.",
+      "html": "art/retro-2.svg",
+      "full": true
+    },
+    {
+      "say": "Red travels in long waves, and passes through.",
+      "html": "art/retro-3.svg",
+      "full": true
+    },
+    {
+      "say": "Blue comes in short ones. The air throws it in every direction.",
+      "html": "art/retro-4.svg",
+      "full": true
+    },
+    {
+      "say": "And so the whole sky shines blue.",
+      "html": "art/retro-5.svg",
+      "full": true,
+      "hold": 0.5
+    }
+  ]
+}

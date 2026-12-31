@@ -1,0 +1,61 @@
+{
+  "title": "Why the sky is blue",
+  "style": "bold",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Why is the sky blue?",
+      "art": "dots",
+      "paint": {
+        "blue": "#1c40c9"
+      }
+    },
+    {
+      "say": "Sunlight carries every color.",
+      "art": {
+        "every": "spectrum",
+        "sunlight": "rings"
+      },
+      "note": {
+        "every": "Visible light\n400 to 700 nm"
+      }
+    },
+    {
+      "say": "Red has long waves. It goes straight through.",
+      "paint": {
+        "red": "#dd3b1c"
+      },
+      "art": "wave",
+      "note": {
+        "red": "Red light\n650 nm"
+      }
+    },
+    {
+      "say": "Blue is short. It hits the air, and scatters everywhere.",
+      "paint": {
+        "blue": "#1c40c9"
+      },
+      "art": {
+        "blue": "wave",
+        "hits": "dots",
+        "everywhere": "burst"
+      },
+      "note": {
+        "blue": "Blue light\n450 nm",
+        "everywhere": "4.4 times more\nthan red"
+      }
+    },
+    {
+      "say": "Look up. Everything you see is scattered light.",
+      "art": {
+        "look": "rings",
+        "light": "burst",
+        "everything": "dots"
+      },
+      "paint": {
+        "light": "#1c40c9"
+      },
+      "hold": 1
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+:root {
+  --bg: #ece2cd;
+  --fg: #171a22;
+  --dim: #5f5a52;
+  --accent: #b93a28;
+  --accent2: #2d6b9b;
+  --good: #3d7a58;
+  --bad: #b93a28;
+  --card: #f7f0e0;
+  --line: #171a22;
+  --font-h: Anton, sans-serif;
+  --font-b: "Courier Prime", monospace;
+  --h-weight: 400;
+  --h-track: 0.01em;
+  --h-case: uppercase;
+  --radius: 0;
+  --border: 0.14rem solid #171a22;
+  --shadow: none;
+  --enter: develop;
+  --enter-d: 0.5s;
+  --ease: ease-out;
+  --ico-w: 1.8;
+}
+h1 {
+  font-size: 8em;
+}
+h2 {
+  align-self: flex-start;
+  font-size: 3.4em;
+  border-bottom: 0.06em solid var(--accent);
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.panel {
+  position: absolute;
+  animation: develop 0.6s ease-out var(--at, 0s) both;
+}
+.panel .art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #171a22;
+  outline: 0.24rem solid #171a22;
+}
+.panel .art > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Panels still to come are faint, as on a proof sheet. */
+.panel.first {
+  animation: none;
+}
+/* Typed captions on slips of paper. */
+.cap {
+  position: absolute;
+  max-width: 78%;
+  font:
+    700 calc(2.15rem / var(--z, 1)) / 1.32 "Courier Prime",
+    monospace;
+  background: #f7f0e0;
+  color: #171a22;
+  border: calc(0.14rem / var(--z, 1)) solid #171a22;
+  padding: 0.55em 0.85em 0.45em;
+}
+.cap.a {
+  left: 1.6rem;
+  top: 1.6rem;
+}
+.cap.b {
+  right: 1.6rem;
+  bottom: 1.6rem;
+}
+.say {
+  position: absolute;
+  width: max-content;
+  max-width: 46%;
+  font:
+    700 calc(2.15rem / var(--z, 1)) / 1.28 "Courier Prime",
+    monospace;
+  text-align: center;
+  background: #f7f0e0;
+  color: #171a22;
+  border: calc(0.16rem / var(--z, 1)) solid #171a22;
+  border-radius: 48% 52% 50% 50% / 56% 52% 48% 44%;
+  padding: 1.1em 1.7em 1em;
+  translate: -50% -50%;
+}
+.say::before,
+.say::after {
+  content: "";
+  position: absolute;
+  left: 26%;
+  bottom: -1.5em;
+  width: 1.1em;
+  height: 1.6em;
+  background: #171a22;
+  clip-path: polygon(0 0, 100% 0, 10% 100%);
+}
+.say::after {
+  background: #f7f0e0;
+  clip-path: polygon(14% 0, 86% 0, 18% 82%);
+}
+/* A sound, lettered into the picture. */
+.bang {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: -7deg;
+  font:
+    400 var(--bang, 10rem) / 1 Anton,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f7f0e0;
+}
+.bang b {
+  font-weight: 400;
+  -webkit-text-stroke: 0.09em #11141c;
+  paint-order: stroke fill;
+  text-shadow: 0.045em 0.055em 0 #b93a28;
+}
+.boom {
+  animation: boom 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) var(--at, 0s) both;
+}
+@keyframes develop {
+  from {
+    opacity: 0.13;
+    filter: grayscale(1);
+  }
+}
+@keyframes boom {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}

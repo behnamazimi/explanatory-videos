@@ -1,0 +1,402 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { play } from './music.mjs';
+import { clip, record } from './record.mjs';
+import { mix } from './sfx.mjs';
+import {
+  decode,
+  fail,
+  ffmpeg,
+  ffmpegStream,
+  findCue,
+  HOME,
+  installed,
+  launch,
+  npmInstall,
+  RATE,
+  ROOT,
+  readJson,
+  wav,
+} from './util.mjs';
+
+export const SIZES = { landscape: [1920, 1080], vertical: [1080, 1920], square: [1080, 1080] };
+
+export function styleFiles(name, dir) {
+  const own = path.resolve(dir, name.endsWith('.css') ? name : `${name}.css`);
+  const css = fs.existsSync(own) ? own : path.join(ROOT, 'assets/styles', `${name}.css`);
+  if (!fs.existsSync(css)) {
+    fail(
+      `No style "${name}". Available: ${fs
+        .readdirSync(path.join(ROOT, 'assets/styles'))
+        .filter((f) => f.endsWith('.css'))
+        .map((f) => f.slice(0, -4))
+        .join(', ')}`,
+    );
+  }
+  const json = css.replace(/\.css$/, '.json');
+  return { css, js: css.replace(/\.css$/, '.js'), data: fs.existsSync(json) ? readJson(json) : {} };
+}
+
+const layoutOf = (b, style) =>
+  b.layout ||
+  Object.entries(style.scenes || {}).find(([key]) => b[key] != null)?.[1] ||
+  (b.do || b.clip
+    ? 'screen'
+    : b.html || b.js
+      ? 'html'
+      : b.code
+        ? 'code'
+        : b.image
+          ? 'image'
+          : b.value
+            ? 'stat'
+            : b.left
+              ? 'compare'
+              : b.items
+                ? b.items[0]?.value != null
+                  ? 'bars'
+                  : 'list'
+                : b.title
+                  ? 'title'
+                  : null);
+
+// Turn beats + voices + footage into scenes on one clock.
+export async function plan(spec, voices, dir, cache) {
+  const scenes = [],
+    events = [],
+    said = [],
+    beats = [];
+  for (const [i, beat] of spec.beats.entries())
+    for (const b of [beat, ...(beat.panels || [])]) {
+      if (!/^[^<\n]+\.(html|svg)$/.test(b.html || '')) continue;
+      const f = path.resolve(dir, b.html);
+      if (!fs.existsSync(f)) fail(`Beat ${i + 1}: ${b.html} not found`);
+      b.html = fs.readFileSync(f, 'utf8');
+    }
+  const style = styleFiles(spec.style || 'clean', dir).data,
+    TAIL = style.gap ?? 0.35,
+    base = style.lead ?? 0.25;
+  let t = 0;
+  for (let i = 0; i < spec.beats.length; i++) {
+    const b = spec.beats[i];
+    // Some styles can show a plain spoken line by themselves, each on its own or all in one scene.
+    const plain = style.plain && (style.plain.each || !scenes.length) ? style.plain.scene : null,
+      layout = b.layout || (style.plain?.all && !b.do && !b.clip ? plain : layoutOf(b, style) || plain);
+    if (!layout && !scenes.length) fail('The first beat needs something to show: a layout, "do" or "clip".');
+    let group = [i],
+      rec = null;
+    if (b.do) {
+      while (spec.beats[i + 1]?.do) group.push(++i);
+      rec = await record(
+        spec,
+        group.map((k) => spec.beats[k]),
+        group.map((k) => voices[k]),
+        dir,
+        cache,
+      );
+    } else if (b.clip) rec = clip(b, dir, cache);
+    const sc = layout
+      ? {
+          n: group[0] + 1,
+          layout,
+          beat: b,
+          start: t,
+          words: [],
+          lines: [],
+          ...(rec && { ratio: rec.ratio, frames: [], cursor: [], clicks: [], focus: [] }),
+        }
+      : scenes.at(-1);
+    if (layout) scenes.push(sc);
+    group.forEach((k, j) => {
+      const LEAD = k || rec ? base : base + (style.intro || 0); // time for an opening, such as a countdown
+      const beat = spec.beats[k],
+        v = voices[k],
+        start = t;
+      const talk = v.dur ? LEAD + v.dur + TAIL : 0;
+      let len = Math.max(talk, 0) || (rec ? 0 : (b.time ?? 2.5));
+      if (rec) {
+        const [a, z] = rec.spans[j],
+          took = z - a;
+        const speed = rec.cued || !talk ? 1 : Math.max(1, Math.min(1.6, took / talk));
+        len = Math.max(len, took / speed);
+        const map = (x) => start + (x - a) / speed,
+          inside = (x) => x >= a - 0.001 && (j === group.length - 1 || x < z);
+        const before = rec.frames.filter((f) => f.t < a).at(-1);
+        if (before) sc.frames.push({ ...before, t: start });
+        for (const key of ['frames', 'cursor', 'clicks', 'focus'])
+          sc[key].push(...rec[key].filter((f) => inside(f.t)).map((f) => ({ ...f, t: map(f.t) })));
+        events.push(
+          ...rec.clicks.filter((c) => inside(c.t)).map((c) => ({ t: map(c.t), name: 'click' })),
+          ...rec.keys.filter(inside).map((c) => ({ t: map(c), name: 'key', gain: 0.5 })),
+        );
+      }
+      len += beat.hold || 0;
+      const words = v.words.map((w) => ({ word: w.word, start: start + LEAD + w.start, end: start + LEAD + w.end }));
+      sc.words.push(...words);
+      sc.lines.push({ start: start + LEAD, end: start + LEAD + v.dur, words, beat });
+      said.push(words);
+      for (const [name, cue] of beat.sfx || []) {
+        const at =
+          cue == null
+            ? start + 0.1
+            : typeof cue === 'number'
+              ? start + cue
+              : (findCue(words, cue) ?? fail(`Beat ${k + 1}: the voice never says "${cue}"`));
+        events.push({ t: at, name, asked: true });
+      }
+      beats.push({ n: k + 1, start, end: (t = start + len), voiceAt: start + LEAD });
+      sc.end = t;
+    });
+  }
+  return {
+    title: spec.title,
+    scenes,
+    events,
+    beats,
+    total: t,
+    chunks: chunk(said),
+    subtitles: spec.subtitles ?? style.subtitles ?? 'top',
+  };
+}
+
+// Break narration into short, even subtitle lines, preferring punctuation.
+const LINE = 48;
+function split(words) {
+  const len = (a) => a.reduce((n, w) => n + w.word.length + 1, 0);
+  if (words.length < 2 || len(words) <= LINE) return [words];
+  let best = 1,
+    low = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const cost =
+      Math.abs(len(words.slice(0, i)) - len(words.slice(i))) -
+      (/[.!?]$/.test(words[i - 1].word) ? 60 : /[,;:]$/.test(words[i - 1].word) ? 18 : 0);
+    if (cost < low) {
+      low = cost;
+      best = i;
+    }
+  }
+  return [...split(words.slice(0, best)), ...split(words.slice(best))];
+}
+function chunk(said) {
+  const out = said
+    .flatMap((w) => (w.length ? split(w) : []))
+    .map((words) => ({ words, start: words[0].start - 0.05, end: words.at(-1).end + 0.25 }));
+  out.forEach((c, i) => {
+    if (out[i + 1]) c.end = Math.min(c.end, out[i + 1].start);
+  });
+  return out;
+}
+
+export function srt(chunks) {
+  const ts = (s) => new Date(Math.max(0, s) * 1000).toISOString().slice(11, 23).replace('.', ',');
+  return chunks
+    .map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c.words.map((w) => w.word).join(' ')}\n`)
+    .join('\n');
+}
+
+// Extra drawing tools a scene can ask for with "use". Installed the first time one is needed.
+const TOOLS = {
+  three: ['three', 'build/three.module.js', 'THREE'],
+  d3: ['d3', 'dist/d3.min.js'],
+  rough: ['roughjs', 'bundled/rough.js'],
+  gsap: ['gsap', 'dist/gsap.min.js'],
+  lottie: ['lottie-web', 'build/player/lottie_svg.min.js'],
+};
+async function addTools(page, spec) {
+  for (const name of new Set(spec.beats.flatMap((b) => b.use || []))) {
+    const [pkg, file, module] =
+      TOOLS[name] || fail(`Unknown tool "${name}". Available: ${Object.keys(TOOLS).join(', ')}`);
+    if (!installed(pkg)) {
+      console.log(`Installing ${pkg}...`);
+      npmInstall(pkg);
+    }
+    const url = `/lib/${pkg}/${file}`;
+    if (module)
+      await page.evaluate(
+        async ([u, g]) => {
+          window[g] = await import(u);
+        },
+        [url, module],
+      );
+    else await page.addScriptTag({ url });
+  }
+  for (const js of new Set(spec.beats.map((b) => b.js).filter(Boolean)))
+    await page.addScriptTag({ url: `/file/${encodeURIComponent(js)}` });
+}
+
+const TYPES = {
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.html': 'text/html',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+  '.woff2': 'font/woff2',
+};
+
+// A browser page showing the video, ready for seek(t).
+export async function stage(spec, timeline, dir) {
+  const [width, height] = SIZES[spec.size || 'landscape'] || fail(`size must be ${Object.keys(SIZES).join(', ')}`);
+  const style = styleFiles(spec.style || 'clean', dir);
+  const browser = await launch(),
+    page = await browser.newPage({ viewport: { width, height } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message.split('\n')[0]));
+  await page.route('http://stage.local/**', (r) => {
+    const p = decodeURIComponent(new URL(r.request().url()).pathname);
+    const f =
+      p === '/style.css'
+        ? style.css
+        : p === '/style.js'
+          ? style.js
+          : p.startsWith('/file/')
+            ? path.resolve(dir, p.slice(6))
+            : p.startsWith('/lib/')
+              ? path.join(HOME, 'node_modules', p.slice(5))
+              : path.join(ROOT, 'assets', p);
+    if (!fs.existsSync(f))
+      return p === '/style.js'
+        ? r.fulfill({ contentType: 'text/javascript', body: '' })
+        : r.fulfill({ status: 404, body: '' });
+    return r.fulfill({ contentType: TYPES[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) });
+  });
+  await page.goto('http://stage.local/stage.html');
+  await addTools(page, spec);
+  const info = await page.evaluate(
+    ([t, i]) => window.start(t, i),
+    [timeline, readJson(path.join(ROOT, 'assets/icons.json'))],
+  );
+  const shot = async (t) => {
+    await page.evaluate((x) => window.seek(x), t);
+    return page.screenshot({ type: 'jpeg', quality: 93 });
+  };
+  return { browser, page, shot, info, errors, width, height };
+}
+
+// The user's own music file: looped if short, faded at the end.
+function song(file, total) {
+  if (!fs.existsSync(file)) fail(`Music file not found: ${file}`);
+  const a = decode(file),
+    out = new Float32Array(Math.ceil(total * RATE));
+  for (let i = 0; i < out.length; i++) out[i] = a[i % a.length] * 0.16 * Math.min(1, (out.length - i) / RATE / 1.2);
+  return out;
+}
+
+// One picture with a late frame of every beat: enough to judge the whole video.
+export async function sheet(st, beats, file) {
+  const cell = st.width > st.height ? 480 : 270,
+    cols = st.width > st.height ? 3 : 5;
+  const shots = [];
+  for (const b of beats)
+    shots.push({ n: b.n, at: b.start, src: (await st.shot(Math.max(b.start, b.end - 0.45))).toString('base64') });
+  const p = await st.browser.newPage({ viewport: { width: cell * Math.min(cols, shots.length), height: 100 } });
+  await p.setContent(
+    `<style>body{margin:0;display:grid;grid-template-columns:repeat(${Math.min(cols, shots.length)},${cell}px);font:12px sans-serif;background:#222;color:#fff}img{width:100%;display:block}p{margin:2px 6px}</style>${shots.map((s) => `<div><p>${s.n} @ ${s.at.toFixed(1)}s</p><img src="data:image/jpeg;base64,${s.src}"></div>`).join('')}`,
+  );
+  await p.screenshot({ path: file, fullPage: true, type: 'jpeg', quality: 80 });
+  await p.close();
+}
+
+export async function encode(spec, timeline, voices, events, dir, cache, out, onProgress) {
+  const tmp = fs.mkdtempSync(path.join(cache, 'build-')); // builds may run side by side
+  // Sound first, so a mistake there shows before the long part.
+  const track = path.join(tmp, 'track.wav');
+  const tune =
+    spec.music === false || typeof spec.music === 'string' ? null : styleFiles(spec.style || 'clean', dir).data.music;
+  const pcm = mix({
+    total: timeline.total,
+    voices: timeline.beats.map((b, i) => ({ at: b.voiceAt, samples: voices[i].samples, dur: voices[i].dur })),
+    events,
+    music:
+      spec.music && typeof spec.music === 'string'
+        ? song(path.resolve(dir, spec.music), timeline.total)
+        : tune && play(tune, timeline.total),
+    dir,
+  });
+  fs.writeFileSync(track, wav(pcm));
+  const quiet = !pcm.some((v) => Math.abs(v) > 0.001);
+  const fps = spec.fps || 30,
+    n = Math.ceil(timeline.total * fps);
+  const workers = Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2), Math.ceil(n / 60)));
+  const parts = Array.from({ length: workers }, (_, i) => ({
+    a: Math.floor((n * i) / workers),
+    b: Math.floor((n * (i + 1)) / workers),
+    file: path.join(tmp, `part${i}.mp4`),
+  }));
+  let done = 0;
+  await Promise.all(
+    parts.map(async (p) => {
+      const st = await stage(spec, timeline, dir);
+      const ff = ffmpegStream([
+        '-f',
+        'image2pipe',
+        '-c:v',
+        'mjpeg',
+        '-framerate',
+        String(fps),
+        '-i',
+        '-',
+        '-c:v',
+        'libx264',
+        '-preset',
+        'medium',
+        '-crf',
+        '17',
+        '-maxrate', // film grain would otherwise make huge files
+        '16M',
+        '-bufsize',
+        '32M',
+        '-vf',
+        'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+        '-colorspace',
+        'bt709',
+        '-color_primaries',
+        'bt709',
+        '-color_trc',
+        'bt709',
+        p.file,
+      ]);
+      let err = '';
+      ff.stderr.on('data', (d) => (err += d));
+      ff.stdin.on('error', () => {});
+      const closed = new Promise((r) => ff.on('close', r));
+      for (let i = p.a; i < p.b; i++) {
+        const jpg = await st.shot(i / fps);
+        if (!ff.stdin.write(jpg)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), closed]);
+        onProgress?.(++done / n);
+      }
+      ff.stdin.end();
+      if (await closed) fail(`ffmpeg failed: ${err.slice(-400)}`);
+      await st.browser.close();
+    }),
+  );
+  const list = path.join(tmp, 'parts.txt');
+  fs.writeFileSync(list, parts.map((p) => `file '${path.basename(p.file)}'`).join('\n'));
+  ffmpeg([
+    '-f',
+    'concat',
+    '-safe',
+    '0',
+    '-i',
+    list,
+    '-i',
+    track,
+    '-c:v',
+    'copy',
+    ...(quiet ? [] : ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11']),
+    '-ar',
+    String(RATE),
+    '-c:a',
+    'aac',
+    '-b:a',
+    '192k',
+    '-movflags',
+    '+faststart',
+    out,
+  ]);
+  fs.rmSync(tmp, { recursive: true });
+}

@@ -1,0 +1,113 @@
+---
+name: explanatory-videos
+description: Turns one idea into a finished explanatory video with narration, music, sound effects and subtitles, in 12 kinds of video (whiteboard, motion graphics, film trailer, graphic novel, layered paper, blueprint, documentary, chat, moving type and more). Also records real products in use. Use for an explainer, animated video, demo, walkthrough, screen recording, tutorial, bug or feature video, social clip, or to add narration or subtitles to an existing recording.
+compatibility: Any agent that can run shell commands. Works on macOS, Windows and Linux with internet access. Asks before downloading what it needs.
+license: MIT
+metadata:
+  version: "0.1.0"
+---
+
+# Explanatory Videos
+
+The user brings one idea. You find the facts, ask a few questions, write the narration and deliver the video. You write one JSON file; `nv` does the voice, music, sound, drawing and rendering, so don't write your own code for those or read the scripts.
+
+## Steps
+
+1. **Start** with `nv new`. It prints a temporary folder to work in, so the user doesn't need one, which voice services have a key, and what to download on first use.
+2. **Ask once.** Send one short message with only what the user hasn't told you, each with a suggested answer, so "yes" is enough. Use your question tool if you have one.
+   - **Style:** the 3 that suit this idea best, one line each on how it would look and sound.
+   - **Where it will be shown:** YouTube or a website (`landscape`), phone (`vertical`), feed (`square`).
+   - **Length:** 15, 30 or 60 seconds.
+   - **Narrator:** the style's own kind of voice, another tone or language, or none. Name the service you would use from the list you got. If neither Murf nor ElevenLabs has a key, say so and let them choose: add a key (`nv key murf` opens a file for them to paste it in) or the free voice. Never switch service without telling them.
+   - **Download**, only if `nv new` lists one: what and how big. After their yes, run `nv setup`, or `nv setup kokoro` for the free voice.
+
+   If they said to just make it, or can't answer, choose yourself and say what you chose.
+3. **Get the facts right.** Look up what you aren't sure of. Don't invent numbers.
+4. **Read the style's guide**, `references/styles/<name>.md`, and only that one. A style is a different kind of video, not a color theme: it has its own scenes, way of speaking, narrator, sounds and music.
+5. **Write the narration**, in that style's way of speaking, about 2.3 words a second.
+6. **Show the script and wait for their OK.** In chat, give every line as it will be spoken, each with a few words on what is on screen, and below it the voice and length. Change it until they agree. Don't draw, voice or build before that, unless they told you to just make it.
+7. **Add the pictures** and save it all as `video.json` in the temporary folder, with your drawings beside it. If they want to keep the working files, use a folder of theirs instead.
+8. **Draft:** `nv draft <folder>/video.json`. It is free and gives a contact sheet and a list of problems. Look, fix, repeat. If you can't view images, rely on the list and ask the user to look.
+9. **Build:** `nv build <folder>/video.json` saves the `.mp4` and `.srt` in the folder you run it from, or in Downloads if that is no real place to work. Run it from the user's folder, not the temporary one; to save elsewhere, add that folder at the end. Lines you didn't change are not voiced again.
+10. **Hand it over:** give the path it printed, with one line on the style and voice, and offer a change of style, length or narrator.
+
+`nv` means `sh <skill>/scripts/nv`, or `<skill>\scripts\nv.cmd` on Windows without a Unix shell; `<skill>` is the folder this file is in. `setup` and `build` can take minutes, so run them in the background if your commands have a time limit.
+
+**Don't assume the user has developer tools**, or knows what they are. When something is missing or fails, the message says what to do; `references/setup.md` has the rest. Ask in plain words before you install anything.
+
+## Styles
+
+|              | The video is                                     | Good for                      |
+| ------------ | ------------------------------------------------ | ----------------------------- |
+| `clean`      | studio motion graphics with depth and soft light | products, business, any topic |
+| `bold`       | modernist posters set in type, on the voice      | opinions, hooks, social clips |
+| `cinema`     | a film trailer with real-looking shots           | big ideas, space, nature      |
+| `whiteboard` | an expert working it out on a real board         | teaching, processes           |
+| `papercut`   | layered paper sets under a studio lamp           | stories, nature, wellbeing    |
+| `comic`      | an inked graphic novel, panel by panel           | conflicts, drama, history     |
+| `retro`      | a 1960s science documentary on film              | history, science, dry humor   |
+| `pixel`      | atmospheric pixel art, like an indie game        | journeys, systems, progress   |
+| `blueprint`  | engineering drawings that draft themselves       | how things are built, specs   |
+| `math`       | equations, graphs and 3D surfaces                | numbers, science, algorithms  |
+| `terminal`   | a modern command line at work                    | code, tools, debugging        |
+| `chat`       | a conversation in a real messaging app           | questions, doubts, everyday   |
+
+For another look, read `references/new-style.md`.
+
+## video.json
+
+```json
+{
+  "title": "Why bread rises",
+  "style": "whiteboard",
+  "voice": "murf",
+  "size": "landscape",
+  "beats": [
+    { "say": "Why does bread rise?", "html": "art/1.svg", "full": true },
+    { "say": "Yeast eats the sugar, and breathes out gas.", "html": "art/2.svg", "full": true, "hold": 0.5 }
+  ]
+}
+```
+
+A beat is one spoken line and what is on screen meanwhile. A beat with only `say` keeps the last scene, unless the style draws it by itself. `hold` adds seconds at the end.
+
+**The style's own scenes**, described in its guide, carry the video. These general ones work in every style, for the odd number, list or recording:
+
+| Show      | Fields                                                                           |
+| --------- | -------------------------------------------------------------------------------- |
+| `title`   | `title`, `sub`, `icon`                                                           |
+| `list`    | `title`, `items`, `numbered`                                                     |
+| `flow`    | `title`, `items` (2 to 5)                                                        |
+| `compare` | `left` and `right`: `{title, items}`; `neutral: true` when neither side is worse |
+| `stat`    | `value`, `label`, `sub`                                                          |
+| `bars`    | `title`, `items`: `{text, value, label, dim}`                                    |
+| `code`    | `title`, `code`, `marks` (line numbers)                                          |
+| `image`   | `image` (path), `sub`                                                            |
+| `do`      | steps in a real browser. Read `references/recording.md`                          |
+| `clip`    | an existing video file, with `from` and `to` in seconds                          |
+| `html`    | your own drawing                                                                 |
+
+Name one with `"layout"` if its fields don't make it clear. Items are strings or `{icon, text, note, cue}`; icons are Lucide names.
+
+**Drawing.** `"html"` is SVG or HTML, inline or a file. With `"full": true` it fills the frame, so use `viewBox="0 0 1920 1080"` (vertical `1080 1920`, square `1080 1080`). Put `class="in" data-cue="sugar"` on a group and it enters the style's way when the voice says "sugar". For lines that draw themselves, sounds, code-driven motion, 3D and charts, read `references/custom-scenes.md`.
+
+## Make it good
+
+- **Show the thing itself.** Draw yeast, bubbles and dough, not cards with those words. Most beats should be the style's own scene or a drawing.
+- **Make it look professional.** The style brings the light, materials and sets; your drawing brings the detail. Give each full drawing something near, the subject, and something behind it. Build shapes from several tones lit from one side, not one flat fill. Compute repeated or curved parts with a short script. Label with real names and numbers. No faces on things, no stick figures, no clip art, no half-empty frames: they make it look like it is for children. If it is for children, say so in the words and keep the craft.
+- **Something happens every 2 seconds**, on the word that names it.
+- **Say less.** One idea per beat. Open with the question or the problem, not a greeting.
+- **On-screen text is a few words**, never the script.
+- **Never fake a product.** Record the real one. If a login or CAPTCHA blocks you, don't work around it: read `references/recording.md`, or stop and tell the user.
+
+## Voice, music and sound
+
+All three are on and match the style. To change them:
+
+- `"voice"`: `"murf"`, `"elevenlabs"` or `"kokoro"` (free, local), as the user chose; a video with narration doesn't build without it. Keys (`MURF_API_KEY`, `ELEVENLABS_API_KEY`) go in `~/.explanatory-videos/.env`, or in a `.env` in the user's folder; never ask for them in chat. The build report says what narrator the style wants: find one with `nv voices murf british`, then set `{"provider": "murf", "id": "...", "speed": 1.05}`. Several speakers: `"who": "dad"` on a beat and `"cast": {"dad": "voice-id"}`. Other services: `references/voice-adapter.md`.
+- `"music"`: `false`, or a path to a file the user may use.
+- `"sfx"`: `false`, or on a beat `[["ding", "gas"]]` to play one on a word. Kit: `click key pop tick glass whoosh air success error ding thud slam boom riser shimmer pow zip marker paper page tap stamp type beep plot reel gong coin jump win`, or a file.
+- `"subtitles"`: `top`, `bottom` or `off`. Styles that show the words themselves leave them off. The `.srt` is written either way.
+- No narration: leave out `say`, give each beat a `"time"` in seconds, and use seconds as cues: `"cue": "1.5"`.
+
+For trimming, joining, GIFs or smaller files, read `references/ffmpeg.md`.

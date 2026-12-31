@@ -1,0 +1,12 @@
+{
+  "gap": 0.45,
+  "subtitles": "bottom",
+  "voice": { "about": "warm, clear teacher, talking to one person", "kokoro": "af_sarah", "speed": 1.05 },
+  "sounds": { "item": null, "hit": null, "scene": "air", "open": null },
+  "music": {
+    "bpm": 104,
+    "gain": 0.08,
+    "chords": ["G", "Em", "C", "D"],
+    "parts": [["pluck", "0.2.4.2.1.2.4.2.", 0.6], ["bass", "0.......0...1...", 0.5], ["tock", "....x.......x...", 0.25]]
+  }
+}

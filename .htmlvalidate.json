@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "void-style": "off",
+    "long-title": "off",
+    "aria-label-misuse": [
+      "error",
+      {
+        "allowAnyNamable": true
+      }
+    ]
+  }
+}

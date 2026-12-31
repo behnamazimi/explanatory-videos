@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource/jetbrains-mono/400.css";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: #1c1b1f;
+  --color-soft: #5d5b64;
+  --color-field: #f5f4f2;
+  --color-line: #e8e6e3;
+  --color-sky: #e6ebfd;
+  --radius-card: 22px;
+  --radius-panel: 36px;
+  --breakpoint-sm: 35rem;
+  --breakpoint-lg: 59rem;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    @apply scroll-pt-6 motion-safe:scroll-smooth;
+  }
+  body {
+    @apply overflow-x-clip bg-white text-[17px]/[1.55] text-ink antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-semibold tracking-[-0.028em] text-balance;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #3b6cf6;
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  padding-inline: max(4vw, 16px, calc(50vw - 640px));
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[14px] border border-[#d8d5d1] bg-white px-4 py-2 text-base font-medium whitespace-nowrap transition-colors hover:border-[#8b8892] active:bg-field;
+}
+@utility link {
+  @apply underline decoration-[#b9b6bd] underline-offset-[0.22em] hover:decoration-current;
+}
+@utility play {
+  @apply w-14 rounded-full bg-white fill-ink stroke-ink stroke-2 p-3.5 sm:w-19 sm:p-5 shadow-[0_8px_28px_#0000002e] transition-transform duration-250 group-hover/play:scale-107;
+  stroke-linejoin: round;
+}

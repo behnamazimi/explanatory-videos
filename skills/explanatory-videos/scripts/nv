@@ -1,0 +1,89 @@
+#!/bin/sh
+# Finds Node.js and runs nv.mjs with it. `nv node` downloads a private copy for people who don't have it.
+here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+case $(uname -s) in MINGW* | MSYS* | CYGWIN*) windows=1 user=$(cygpath "$USERPROFILE") ;; *) windows='' user=$HOME ;; esac
+home=${EXPLANATORY_VIDEOS_HOME:-$user/.explanatory-videos}
+
+stop() {
+  printf '%s\n' "$@" >&2
+  exit 1
+}
+usable() {
+  command -v npm >/dev/null 2>&1 &&
+    node -e 'process.exit(parseInt(process.versions.node) >= 20 ? 0 : 1)' >/dev/null 2>&1
+}
+# Agents often start without the user's PATH, so also look where Node is usually installed.
+find_node() {
+  usable && return
+  path=$PATH
+  for d in "$home/node/bin" "$home/node" /opt/homebrew/bin /usr/local/bin "$user/.volta/bin" \
+    "$user"/.nvm/versions/node/*/bin "$user"/.local/share/fnm/node-versions/*/installation/bin \
+    "$user/Library/Application Support/fnm/node-versions"/*/installation/bin; do
+    [ -d "$d" ] || continue
+    PATH=$d:$path
+    usable && return
+  done
+  PATH=$path
+  return 1
+}
+fetch() {
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 2 --connect-timeout 20 "$1" -o "$2"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -T 20 -t 3 "$1" -O "$2"
+  else
+    stop 'Neither curl nor wget is here to download with. Ask the user to install Node.js 20 or later from https://nodejs.org.'
+  fi
+}
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1"
+  elif command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$1"
+  else
+    openssl dgst -sha256 -r "$1"
+  fi | cut -d' ' -f1
+}
+get_node() {
+  [ -z "$windows" ] || exec powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$here/windows.ps1")" node
+  case $(uname -s) in
+    Darwin) os=darwin ;;
+    Linux) os=linux ;;
+    *) stop "There is no ready-made Node.js for $(uname -s). Ask the user to install version 20 or later themselves." ;;
+  esac
+  case $(uname -m) in
+    x86_64 | amd64) cpu=x64 ;;
+    arm64 | aarch64) cpu=arm64 ;;
+    *) stop "This skill doesn't work on a $(uname -m) processor: its browser needs a 64-bit Intel, AMD or ARM one." ;;
+  esac
+  # A Mac terminal running under Rosetta reports the wrong processor.
+  [ "$os" = darwin ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] && cpu=arm64
+  from=${NODEJS_ORG_MIRROR:-https://nodejs.org/dist}/latest-v22.x
+  tmp=$home/node-download
+  rm -rf "$tmp"
+  mkdir -p "$tmp/node" 2>/dev/null ||
+    stop "Can't write to $home. If you run in a sandbox, ask for permission to write there, or set EXPLANATORY_VIDEOS_HOME to a folder that is allowed."
+  trap 'rm -rf "$tmp"' EXIT
+  trap 'exit 1' INT TERM
+  echo 'Downloading Node.js (about 50 MB)...'
+  blocked="Couldn't download Node.js from $from. Check the internet connection. If you run in a sandbox, ask for network access. Or ask the user to install Node.js 20 or later from https://nodejs.org."
+  fetch "$from/SHASUMS256.txt" "$tmp/sums" || stop "$blocked"
+  line=$(grep -- "-$os-$cpu.tar.gz\$" "$tmp/sums") || stop "$blocked"
+  file=${line##* }
+  fetch "$from/$file" "$tmp/$file" || stop "$blocked"
+  [ "$(sha256 "$tmp/$file")" = "${line%% *}" ] || stop 'The download is damaged. Run this again.'
+  tar -xzf "$tmp/$file" -C "$tmp/node" --strip-components=1 || stop "Couldn't unpack Node.js. Is the disk full?"
+  rm -rf "$home/node"
+  mv "$tmp/node" "$home/node"
+  find_node || stop "The downloaded Node.js doesn't start: this system is too old for it, or not a standard Linux (Alpine). Use another computer."
+  echo "Node.js $(node -v) is ready in $home/node. Nothing else on the computer changed."
+}
+
+if [ "$1" = node ]; then
+  if find_node; then echo "Node.js $(node -v) is already here."; else get_node; fi
+  exit
+fi
+find_node || stop 'Node.js 20 or later (with npm) is missing.' \
+  "Ask the user if you may download it: about 50 MB, only into $home, no administrator rights needed. Then run: nv node"
+export PATH
+exec node "$here/nv.mjs" "$@"

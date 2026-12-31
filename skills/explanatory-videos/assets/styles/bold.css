@@ -1,0 +1,52 @@
+:root {
+  --bg: #ebe6db;
+  --fg: #131416;
+  --dim: #6a675f;
+  --accent: #1c40c9;
+  --accent2: #dd3b1c;
+  --good: #2b7d5c;
+  --bad: #dd3b1c;
+  --card: transparent;
+  --line: #131416;
+  --h-weight: 800;
+  --h-track: -0.055em;
+  --radius: 0;
+  --border: 0 solid;
+  --shadow: none;
+  --scene-out: none;
+  --enter: rise;
+  --enter-d: 0.5s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ico-w: 2;
+  --sub-bg: #131416;
+  --sub-fg: #ebe6db;
+  --sub-dim: #8b887f;
+  --sub-radius: 0;
+}
+h1 {
+  font-size: 9em;
+}
+h2 {
+  font-size: 4.6em;
+}
+.stat .big {
+  font-size: 23em;
+  letter-spacing: -0.07em;
+}
+.item,
+.node,
+.side {
+  border-top: 0.22rem solid var(--fg);
+}
+.now {
+  color: var(--accent);
+}
+.bar.alt {
+  background: #b9b3a4;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.4rem);
+  }
+}

@@ -1,0 +1,66 @@
+:root {
+  --bg: #0c0a08;
+  --fg: #2b2320;
+  --dim: #7a6650;
+  --accent: #b9482f;
+  --accent2: #1f5f66;
+  --good: #1f5f66;
+  --bad: #b9482f;
+  --card: #fbf2da;
+  --line: #2b2320;
+  --font-h: "Josefin Sans", sans-serif;
+  --font-b: "Josefin Sans", sans-serif;
+  --h-weight: 700;
+  --h-track: -0.01em;
+  --radius: 0.2rem;
+  --border: 0 solid;
+  --enter: slide;
+  --enter-d: 0.8s;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ico-w: 1.8;
+  --sub-fg: #fbf2da;
+  --sub-dim: #fbf2da88;
+  --sub-hot: #e0a83c;
+  --sub-size: 2rem;
+}
+/* The film frame is 4:3, also on a wide screen. */
+#stage {
+  filter: sepia(0.16) saturate(0.95) contrast(1.03);
+  left: var(--gate);
+  right: var(--gate);
+}
+.scene {
+  left: 4rem;
+  right: 4rem;
+}
+.scene.full {
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+h1 {
+  color: var(--accent);
+}
+h2 {
+  color: var(--accent2);
+}
+.card {
+  box-shadow: none;
+  border-left: 0.7rem solid var(--accent);
+}
+.scene svg text {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 700;
+}
+#subs {
+  z-index: 2;
+}
+#subs div {
+  background: #0c0a08cc;
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-2.6rem);
+  }
+}

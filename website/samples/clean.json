@@ -1,0 +1,32 @@
+{
+  "title": "Why the sky is blue",
+  "style": "clean",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Why is the sky blue?",
+      "html": "art/clean-1.svg",
+      "full": true,
+      "room": "white"
+    },
+    {
+      "say": "Sunlight looks white, but it carries every color.",
+      "html": "art/clean-2.svg",
+      "full": true,
+      "room": "white"
+    },
+    {
+      "say": "When it meets the air, red passes through, while blue scatters in all directions.",
+      "html": "art/clean-3.svg",
+      "full": true,
+      "room": "sky"
+    },
+    {
+      "say": "So wherever you look, scattered blue light reaches your eyes.",
+      "html": "art/clean-4.svg",
+      "full": true,
+      "room": "white",
+      "hold": 1
+    }
+  ]
+}

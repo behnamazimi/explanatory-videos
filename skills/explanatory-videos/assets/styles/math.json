@@ -1,0 +1,17 @@
+{
+  "gap": 0.6,
+  "subtitles": "bottom",
+  "scenes": { "steps": "formula", "curves": "graph", "surface": "surface" },
+  "voice": { "about": "calm, curious lecturer who leaves room to think", "kokoro": "am_michael", "speed": 0.96 },
+  "sounds": { "item": "glass", "hit": "shimmer", "scene": "air", "open": "air" },
+  "music": {
+    "bpm": 76,
+    "gain": 0.13,
+    "chords": ["Am", "F", "C", "G"],
+    "parts": [
+      ["pad", "0...............", 0.8],
+      ["pad", "2...............", 0.6],
+      ["piano", "0..2..4...5.....|4..2..1.........", 0.45]
+    ]
+  }
+}

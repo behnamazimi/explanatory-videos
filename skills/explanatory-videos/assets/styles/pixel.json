@@ -1,0 +1,24 @@
+{
+  "gap": 0.5,
+  "subtitles": "off",
+  "plain": { "scene": "level", "each": true },
+  "scenes": { "place": "level", "actors": "level" },
+  "voice": {
+    "about": "quiet, wondering storyteller, like the opening of an adventure game",
+    "kokoro": "am_michael",
+    "speed": 0.95
+  },
+  "sounds": { "item": "blip", "hit": "win", "scene": "air", "open": "air" },
+  "music": {
+    "bpm": 92,
+    "gain": 0.12,
+    "ambience": ["wind", 0.3],
+    "chords": ["Am7", "Fmaj7", "C", "G"],
+    "parts": [
+      ["square", "0.2.4.2.1.3.4.2.", 0.22],
+      ["lead", "4.......3...2...|5.....4...3.....", 0.35],
+      ["pad", "0...............", 0.35],
+      ["bass", "0.......0...1...", 0.6]
+    ]
+  }
+}

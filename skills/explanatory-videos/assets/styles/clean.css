@@ -1,0 +1,79 @@
+:root {
+  --bg: #eef1f6;
+  --fg: #101a30;
+  --dim: #5d6a83;
+  --accent: #2563eb;
+  --accent2: #e8862a;
+  --good: #1f9464;
+  --bad: #d4473c;
+  --card: #ffffffd9;
+  --line: #d5dce8;
+  --border: 0.06rem solid #ffffff;
+  --shadow: 0 0.1rem 0.2rem #101a3014, 0 1.6rem 3.4rem -1.2rem #101a3038;
+  --radius: 1rem;
+  --h-weight: 600;
+  --h-track: -0.035em;
+  --enter: settle;
+  --enter-d: 0.9s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ico-w: 1.4;
+  --sub-size: 1.9rem;
+  --sub-dim: #101a3066;
+  --sub-bg: #ffffffe6;
+  --sub-radius: 0.7rem;
+}
+.dusk {
+  --fg: #f2f6ff;
+  --dim: #9db0d0;
+  --card: #1d2a46cc;
+  --line: #334566;
+  --border: 0.06rem solid #3a4d73;
+  color: var(--fg);
+}
+.node .ico,
+.title .ico {
+  color: var(--accent);
+}
+.bar {
+  border-radius: 0.3rem;
+  background: linear-gradient(#5b93ff, #2563eb 40%, #1c49b8);
+}
+.bar.alt {
+  background: linear-gradient(#dfe5ee, #bcc7d8);
+}
+/* Type for drawings: a headline, a label with its small note, and hairlines. */
+.scene svg text {
+  font-family: Inter, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  fill: var(--fg);
+}
+.scene svg .label {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.scene svg .note {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  fill: var(--dim);
+}
+.scene svg .hair {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+  }
+}
+.scene > .behind {
+  opacity: var(--room, 1);
+}
+.scene > :not(.behind) {
+  opacity: var(--art, 1);
+}

@@ -1,0 +1,73 @@
+:root {
+  --bg: #0f3a70;
+  --fg: #eef5ff;
+  --dim: #a9c6e8;
+  --accent: #fff;
+  --accent2: #ffd166;
+  --good: #9df0c0;
+  --bad: #ff9d8f;
+  --card: transparent;
+  --line: #bcd5f0;
+  --font-h: "JetBrains Mono", monospace;
+  --font-b: "JetBrains Mono", monospace;
+  --h-weight: 700;
+  --h-track: -0.02em;
+  --h-case: uppercase;
+  --radius: 0;
+  --border: 0.12rem solid #bcd5f0;
+  --enter: none;
+  --draw-d: 0s;
+  --ico-w: 1;
+  --sub-dim: #7fa3cf;
+  --sub-hot: #ffd166;
+  --sub-size: 1.9rem;
+}
+.scene:not(.screen-scene, .full) {
+  bottom: 9rem;
+}
+/* The plotter draws every line, see blueprint.js. */
+.scene:not(.screen-scene) * {
+  animation: none;
+}
+h1 {
+  font-size: 5.4em;
+}
+h2 {
+  font-size: 2.8em;
+}
+.item .txt,
+.node .txt,
+.side p {
+  font-size: 1.8em;
+}
+.node,
+.item,
+.side {
+  outline: 0.1rem dashed #bcd5f066;
+  outline-offset: 0.6rem;
+}
+.now {
+  border-color: var(--accent2);
+}
+.bar {
+  background: repeating-linear-gradient(45deg, #fff 0 0.15rem, transparent 0.15rem 0.8rem);
+  border: 0.15rem solid #fff;
+}
+.bar.alt {
+  opacity: 0.5;
+}
+.scene.full > svg {
+  fill: none;
+  stroke: #eef5ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene.full > svg text {
+  stroke: none;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+#subs.bottom {
+  bottom: 6.6rem;
+}

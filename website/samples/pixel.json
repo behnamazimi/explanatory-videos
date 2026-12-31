@@ -1,0 +1,163 @@
+{
+  "title": "Why the sky is blue",
+  "style": "pixel",
+  "voice": "kokoro",
+  "beats": [
+    {
+      "say": "Every night ends the same way. The sky turns blue. But why?",
+      "place": "night",
+      "sun": [72, 24]
+    },
+    {
+      "say": "Light arrives from the sun, with every color woven in.",
+      "place": "dawn",
+      "sun": [43, 46],
+      "actors": [
+        {
+          "do": "beam",
+          "color": "#d8434a",
+          "x": 43,
+          "y": 46,
+          "toX": -4,
+          "toY": 6,
+          "size": 2,
+          "cue": "every"
+        },
+        {
+          "do": "beam",
+          "color": "#e78538",
+          "x": 43,
+          "y": 46,
+          "toX": 8,
+          "toY": -4,
+          "size": 2,
+          "cue": "every"
+        },
+        {
+          "do": "beam",
+          "color": "#f6c24c",
+          "x": 43,
+          "y": 46,
+          "toX": 30,
+          "toY": -6,
+          "size": 2,
+          "cue": "every"
+        },
+        {
+          "do": "beam",
+          "color": "#5ea35c",
+          "x": 43,
+          "y": 46,
+          "toX": 52,
+          "toY": -6,
+          "size": 2,
+          "cue": "every"
+        },
+        {
+          "do": "beam",
+          "color": "#3f86dc",
+          "x": 43,
+          "y": 46,
+          "toX": 80,
+          "toY": -6,
+          "size": 2,
+          "cue": "every"
+        },
+        {
+          "do": "beam",
+          "color": "#7d5cc4",
+          "x": 43,
+          "y": 46,
+          "toX": 104,
+          "toY": -2,
+          "size": 2,
+          "cue": "every"
+        }
+      ]
+    },
+    {
+      "say": "Red travels far. Nothing in the air can stop it.",
+      "place": "dawn",
+      "sun": [14, 48],
+      "heroX": 0.3,
+      "actors": [
+        {
+          "sprite": "molecule",
+          "x": 34,
+          "y": 20,
+          "size": 3
+        },
+        {
+          "sprite": "molecule",
+          "x": 58,
+          "y": 44,
+          "size": 2
+        },
+        {
+          "sprite": "molecule",
+          "x": 84,
+          "y": 22,
+          "size": 3
+        },
+        {
+          "do": "beam",
+          "color": "#d8434a",
+          "x": -2,
+          "y": 36,
+          "toX": 104,
+          "toY": 30,
+          "wave": 72,
+          "size": 3,
+          "cue": "Red"
+        }
+      ]
+    },
+    {
+      "say": "Blue strikes the air, and scatters in every direction.",
+      "place": "night",
+      "sun": [14, 30],
+      "walk": false,
+      "actors": [
+        {
+          "do": "beam",
+          "color": "#3f86dc",
+          "x": -2,
+          "y": 36,
+          "toX": 56,
+          "toY": 36,
+          "wave": 26,
+          "size": 3,
+          "cue": "Blue"
+        },
+        {
+          "do": "scatter",
+          "color": "#4d95ea",
+          "x": 58,
+          "y": 36,
+          "count": 26,
+          "cue": "scatters"
+        },
+        {
+          "sprite": "molecule",
+          "x": 58,
+          "y": 36,
+          "size": 4
+        }
+      ]
+    },
+    {
+      "say": "Until the whole sky is filled with it.",
+      "place": "dawn",
+      "sun": [43, 40],
+      "walk": false,
+      "hold": 2,
+      "actors": [
+        {
+          "do": "sky",
+          "place": "day",
+          "cue": "whole"
+        }
+      ]
+    }
+  ]
+}

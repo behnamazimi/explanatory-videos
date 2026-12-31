@@ -1,0 +1,47 @@
+:root {
+  --bg: #fbfbfa;
+  --fg: #23262b;
+  --dim: #70757d;
+  --accent: #1c5fc4;
+  --accent2: #d9432f;
+  --good: #1b8a4b;
+  --bad: #d2342a;
+  --card: transparent;
+  --sub-bg: #fbfbfae6;
+  --line: #23262b;
+  --font-h: "Architects Daughter", cursive;
+  --font-b: "Architects Daughter", cursive;
+  --h-weight: 400;
+  --h-track: 0;
+  --radius: 1.6rem 1.1rem 1.9rem 1.2rem;
+  --border: 0.22rem solid #23262b;
+  --enter: none;
+  --draw-d: 0s;
+  --ico-w: 1.9;
+  --sub-weight: 400;
+  --sub-size: 2.2rem;
+  --sub-dim: #a9adb3;
+}
+.scene:not(.screen-scene) {
+  filter: url(#wobble);
+}
+/* The script draws every line itself, one after the other. */
+.scene:not(.screen-scene) * {
+  animation: none;
+}
+h1 {
+  font-size: 7.6em;
+}
+h2 {
+  font-size: 4.4em;
+  color: var(--accent);
+}
+.item .txt,
+.node .txt,
+.side p {
+  font-size: 2.6em;
+  font-weight: 400;
+}
+.arrow {
+  color: var(--accent2);
+}

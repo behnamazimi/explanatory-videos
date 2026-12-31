@@ -1,0 +1,39 @@
+{
+  "title": "Why the sky is blue",
+  "style": "chat",
+  "voice": "kokoro",
+  "cast": {
+    "nora": "bf_emma"
+  },
+  "beats": [
+    {
+      "who": "me",
+      "time": "18:42",
+      "say": "Physics question. Why is the sky blue? Sunlight is white."
+    },
+    {
+      "who": "nora",
+      "say": "White is every color at once. A prism pulls them apart.",
+      "html": "art/chat-prism.svg",
+      "caption": "Sunlight through a glass prism",
+      "cue": "prism"
+    },
+    {
+      "who": "me",
+      "say": "And the air does the same?"
+    },
+    {
+      "who": "nora",
+      "say": "Not quite. Air bounces light around, and blue bounces over four times more than red."
+    },
+    {
+      "who": "me",
+      "say": "So the blue comes at us from everywhere."
+    },
+    {
+      "who": "nora",
+      "say": "Exactly. That's the sky.",
+      "react": "👍"
+    }
+  ]
+}

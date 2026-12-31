@@ -1,0 +1,25 @@
+{
+  "lead": 0.08,
+  "gap": 0.06,
+  "subtitles": "off",
+  "plain": { "scene": "type", "each": true },
+  "voice": {
+    "about": "confident and quick, like a design film",
+    "kokoro": "am_michael",
+    "speed": 1.1,
+    "fx": "acompressor=threshold=-18dB:ratio=4:makeup=2"
+  },
+  "sounds": { "item": "tick", "hit": "slam", "scene": null, "open": "thud" },
+  "music": {
+    "bpm": 124,
+    "gain": 0.16,
+    "chords": ["Em", "Em", "C", "D"],
+    "parts": [
+      ["kick", "x...x...x...x...", 1],
+      ["clap", "....x.......x...", 0.8],
+      ["hat", "..x...x...x...xx", 0.7],
+      ["bass", "0.00..0.0.00..1.", 0.6],
+      ["synth", "0..2..1.........|........0..2..3.", 0.35]
+    ]
+  }
+}
