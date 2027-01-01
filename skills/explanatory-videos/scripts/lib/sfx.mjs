@@ -62,6 +62,31 @@ const notes = (list, step, wave, k) =>
     return v * 0.5;
   });
 
+// Small dry clicks, like metal type being set down, slowing to a stop. Few, short and without any ring: many small
+// ringing ones sound like water.
+function clicks(a, at) {
+  const some = () => abs(rnd()),
+    pole = (f) => 1 - exp((-2 * PI * f) / RATE);
+  for (let i = 0; i < 10; i++) {
+    const from = Math.round(at * RATE),
+      low = pole(500 + 300 * some()),
+      high = pole(2600 + 1400 * some()),
+      k = 170 + 120 * some(),
+      loud = 1.2 * (0.35 + 0.65 * some()) * (i > 6 ? 0.5 : 1);
+    let l = 0,
+      h = 0;
+    for (let j = 0; j < (RATE * 6) / k; j++) {
+      const t = j / RATE;
+      l += (rnd() - l) * high;
+      h += (l - h) * low;
+      const body = 0.12 * sin(2 * PI * (95 + 60 * exp(-t * 90)) * t) * exp(-t * 55);
+      a[from + j] += ((l - h) * exp(-t * k) + body) * min(1, j / 24) * loud;
+    }
+    at += (0.022 + 0.005 * i) * (0.6 + 0.8 * some());
+  }
+  return a;
+}
+
 const KIT = {
   // Screens and products
   click: () => {
@@ -189,6 +214,30 @@ const KIT = {
     const n = band((u) => 900 + 3000 * hum(u), 0.8);
     return make(0.65, (t, u) => n(u) * (0.5 + 0.5 * abs(sin(t * 47))) * hum(u) ** 1.5 * 0.7);
   },
+  // Hundreds of light grains fly, thick in the middle, and the characters click as they land.
+  scatter: (take) => {
+    const body = band((u) => 1500 + 1300 * hum(u), 0.7),
+      high = band(() => 4300, 1.1);
+    let grain = 0,
+      size = 0;
+    const a = make(1.7, (t) => {
+      const u = min(1, t / 1.28);
+      if (rnd() > 1 - 0.011 * hum(u) ** 1.4) {
+        size = 0.3 + 0.7 * abs(rnd());
+        grain = 1;
+      }
+      grain *= 0.9955;
+      const n = body(u) * 0.5 + high(u) * 0.5;
+      return n * (grain * size + 0.09 * hum(u)) * hum(u) ** 0.8 * 0.5;
+    });
+    seed = 31 + take * 977; // every landing has its own rhythm
+    return clicks(a, 0.72);
+  },
+  // Only the landing.
+  settle: () => {
+    seed = 31;
+    return clicks(new Float32Array(1.3 * RATE), 0.45);
+  },
   tap: () => {
     const w = wood(740);
     return make(0.18, (t, u) => w(t, u) * 0.7);
@@ -271,9 +320,11 @@ const KIT = {
 export const KIT_NAMES = Object.keys(KIT);
 
 const cache = {};
-export function sound(name, dir) {
-  if (cache[name]) return cache[name];
-  if (KIT[name]) return (cache[name] = KIT[name]());
+/** `take` gives a scatter another rhythm, so a repeated one is never a copy. */
+export function sound(name, dir, take = 0) {
+  const key = take ? `${name} ${take}` : name;
+  if (cache[key]) return cache[key];
+  if (KIT[name]) return (cache[key] = KIT[name](take));
   const f = path.resolve(dir, name);
   if (!fs.existsSync(f)) fail(`No sound "${name}". Kit: ${KIT_NAMES.join(', ')}, or a path to an audio file.`);
   return (cache[name] = decode(f));
@@ -349,8 +400,9 @@ export function mix({ total, voices, events, music, dir }) {
     const now = v.samples ? loudness(v.samples) : SILENT;
     if (now > SILENT) add(v.samples, v.at, () => times(VOICE - now));
   }
+  let takes = 0;
   for (const e of events) {
-    const s = sound(e.name, dir),
+    const s = sound(e.name, dir, e.name === 'scatter' ? takes++ : 0),
       g = (e.gain ?? 1) * 0.3,
       now = loudest(s) + 20 * Math.log10(g || 1e-6),
       cap = (most) => g * times(min(0, VOICE + most - now));

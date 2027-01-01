@@ -1,0 +1,25 @@
+{
+  "gap": 0.35,
+  "subtitles": "off",
+  "voice": {
+    "about": "quiet, curious narrator, half smiling, as if watching it happen",
+    "kokoro": "bf_isabella",
+    "murf": { "id": "en-US-natalie", "tone": "Conversational", "speed": 1 },
+    "speed": 1
+  },
+  "sounds": { "item": null, "hit": "shimmer", "scene": "scatter", "open": "settle" },
+  "music": {
+    "bpm": 72,
+    "gain": 0.11,
+    "human": 0.02,
+    "swing": 0.06,
+    "ambience": ["wind", 0.22],
+    "chords": ["Fmaj7", "Am7", "Dm7", "Csus"],
+    "parts": [
+      ["felt", "0...2...3...1...|..2...4.....3...|0.....3...2.....|..1...2...4.....", 0.5],
+      ["bells", "........4.......|................|......2.........|................", 0.14],
+      ["pad", "0...............", 0.3],
+      ["upright", "0...............|0.........2.....", 0.45]
+    ]
+  }
+}

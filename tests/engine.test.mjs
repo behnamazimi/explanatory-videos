@@ -138,7 +138,7 @@ test('audio files have a correct header and clip loud samples', () => {
 });
 
 test('every style has music that plays and sounds that exist', () => {
-  const styles = ['bold', 'chat', 'cinema', 'clean', 'comic', 'retro'];
+  const styles = ['bold', 'chat', 'cinema', 'clean', 'comic', 'glyph', 'retro'];
   styles.push('blueprint', 'math', 'papercut', 'pixel', 'sketch', 'terminal', 'walkthrough', 'whiteboard');
   for (const s of styles) {
     const { music, sounds } = styleFiles(s, '.').data;
@@ -151,6 +151,7 @@ test('every style has music that plays and sounds that exist', () => {
       sound(name, '.').some((v) => Math.abs(v) > 0.05),
       `${name} is silent`,
     );
+  assert.notDeepEqual(sound('scatter', '.', 1), sound('scatter', '.'), 'two takes of scatter are the same');
 });
 
 test('drawings kept in files are read for every beat', async () => {

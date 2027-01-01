@@ -91,4 +91,10 @@ export const STYLES: Style[] = [
     about: 'One example, changed step by step on flat color.',
     tint: '#fbefbd',
   },
+  {
+    id: 'glyph',
+    name: 'Glyph',
+    about: 'Scenes made of typed characters that fly into the next.',
+    tint: '#dcebf5',
+  },
 ];

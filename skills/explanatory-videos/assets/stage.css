@@ -33,6 +33,11 @@
   src: url(fonts/excalifont-400-normal.woff2);
 }
 @font-face {
+  font-family: "Geist Mono";
+  font-weight: 500;
+  src: url(fonts/geist-mono-latin-500-normal.woff2);
+}
+@font-face {
   font-family: Anton;
   src: url(fonts/anton-latin-400-normal.woff2);
 }

@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1920 1080">
+<defs><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f0f0"/><stop offset="1" stop-color="#b4b4b4"/></linearGradient><linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4a"/><stop offset="1" stop-color="#161616"/></linearGradient><linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9a9a9"/><stop offset="1" stop-color="#e6e6e6"/></linearGradient></defs>
+<circle class="orb" cx="250" cy="800" r="74"/>
+<path class="rows" data-size="12" data-move="wave" d="M-20 888H1940V1100H-20Z" fill="url(#floor)"/>
+<path class="stream" d="M352 766L822,592" stroke="#222" stroke-width="44" fill="none"/>
+<path d="M970 330L1046 300L1318 772L1240 810Z" fill="url(#side)" stroke="#111" stroke-width="4"/>
+<path d="M970 330L1240 810L700 810Z" fill="url(#glass)" stroke="#111" stroke-width="4.6"/>
+<g data-cue="every" fill="none" stroke-width="3.2"><path d="M822,592L1106 566" stroke="#d9351c"/><path d="M822,592L1115 583" stroke="#ec7626"/><path d="M822,592L1124 600" stroke="#e0a11c"/><path d="M822,592L1133 617" stroke="#2f9a5e"/><path d="M822,592L1142 634" stroke="#1f62d0"/><path d="M822,592L1151 651" stroke="#6a3fc4"/></g>
+<g data-cue="every" data-sfx="none" fill="none" stroke-width="58"><path class="stream" d="M1212 566L1960 543.6" stroke="#d9351c"/><path class="stream" d="M1224 586L1960 618.4" stroke="#ec7626"/><path class="stream" d="M1236 606L1960 691.8" stroke="#e0a11c"/><path class="stream" d="M1248 626L1960 764.4" stroke="#2f9a5e"/><path class="stream" d="M1260 646L1960 836.7" stroke="#1f62d0"/><path class="stream" d="M1272 666L1960 909.4" stroke="#6a3fc4"/></g>
+<text class="head" x="118" y="180">White light is</text>
+<text class="head" x="118" y="276">every color</text>
+</svg>

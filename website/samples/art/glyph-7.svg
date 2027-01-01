@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1920 1080">
+<defs><radialGradient id="dusk" gradientUnits="userSpaceOnUse" cx="1330" cy="640" r="900" gradientTransform="matrix(1 0 0 .46 0 346)"><stop offset="0" stop-color="#c92f16"/><stop offset=".5" stop-color="#ee7f3a"/><stop offset=".85" stop-color="#f6c069"/><stop offset="1" stop-color="#d4d4d4"/></radialGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9a9a"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient><linearGradient id="gleam"><stop offset="0" stop-color="#f6cf92" stop-opacity="0"/><stop offset=".26" stop-color="#f3b066" stop-opacity=".3"/><stop offset=".5" stop-color="#e2521f" stop-opacity=".92"/><stop offset=".74" stop-color="#f3b066" stop-opacity=".3"/><stop offset="1" stop-color="#f6cf92" stop-opacity="0"/></linearGradient><linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient></defs>
+<path data-chars="-~=.:-~" data-size="14" data-move="wave" d="M-20 342H1940V742H-20Z" fill="url(#dusk)" fill-opacity=".9"/>
+<circle class="orb" cx="1330" cy="640" r="112"/>
+<path d="M-20 683.3L-4 668.2L12 652.3L28 641.8L44 640.2L60 646.5L76 656.5L92 665.1L108 669.3L124 669.5L140 668.8L156 671.3L172 679.2L188 691.5L204 704.6L220 714.4L236 718L252 715.5L268 709.5L284 703.8L300 701.2L316 702.2L332 705.2L348 707.9L364 708.5L380 706.9L396 704.7L412 703.9L428 706L444 711.2L460 717.9L476 724.3L492 729L508 731.5L524 732.8L540 733.7L556 735.1L572 737L588 739.1L604 740.7L620 742L620 742L-20 742Z" fill="url(#cape)"/>
+<path class="rows" data-chars="~-=~.+-~=" data-size="11" data-move="wave" d="M-20 742H1940V830H-20Z" fill="#a0a0a0"/>
+<path class="rows" data-chars="~-=~+-~=" data-size="15" data-move="wave" d="M-20 830H1940V935H-20Z" fill="#8a8a8a"/>
+<path class="rows" data-chars="~-=~+-~=" data-size="21" data-move="wave" d="M-20 935H1940V1110H-20Z" fill="#757575"/>
+<path data-cue="red" data-chars="=~-=+~" data-size="17" data-move="wave" d="M1150 746L1510 746L1760 1100L900 1100Z" fill="url(#gleam)"/>
+<text class="head" x="118" y="180">Until sunset, when</text>
+<text class="head" x="118" y="276">only red is left</text>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "title": "Why the sky is blue",
+  "style": "glyph",
+  "voice": "murf",
+  "beats": [
+    { "say": "The sun isn't blue. So why is the sky?", "html": "art/glyph-1.svg", "full": true },
+    { "say": "Well, sunlight is every color, traveling together.", "html": "art/glyph-2.svg", "full": true },
+    { "say": "Red moves in long waves. Blue, in short ones.", "html": "art/glyph-3.svg", "full": true },
+    {
+      "say": "In air, red slips right past, but blue gets knocked around,",
+      "html": "art/glyph-4.svg",
+      "full": true
+    },
+    { "say": "over four times as often.", "html": "art/glyph-5.svg", "full": true },
+    { "say": "till it reaches you from every side.", "html": "art/glyph-6.svg", "full": true },
+    {
+      "say": "At sunset, it's lost on the way, and red is what's left.",
+      "html": "art/glyph-7.svg",
+      "full": true,
+      "hold": 0.5
+    }
+  ]
+}

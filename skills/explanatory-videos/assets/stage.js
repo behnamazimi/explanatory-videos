@@ -282,7 +282,7 @@
       if (c.e.count) c.e.count.at = c.at;
       if (c.kind !== 'none') events.push({ t: c.at, name: c.kind || 'item', gain: c.kind === 'hit' ? 0.7 : 1 });
     });
-    events.push({ t: i ? sc.start - 0.2 : 0.05, name: i ? 'scene' : 'open' });
+    events.push({ t: i ? sc.start - (S.swap?.lead ?? 0.2) : 0.05, name: i ? 'scene' : 'open' });
     sc.steps = cues.filter((c) => c.e.classList.contains('step'));
     sc.counts = cues.filter((c) => c.e.count).map((c) => c.e);
     sc.el = s;

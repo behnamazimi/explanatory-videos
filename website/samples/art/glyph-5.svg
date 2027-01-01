@@ -1,0 +1,13 @@
+<svg viewBox="0 0 1920 1080">
+<defs><linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a32410"/><stop offset="1" stop-color="#f0936e"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#123f96"/><stop offset="1" stop-color="#7fa9ec"/></linearGradient><linearGradient id="floor5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8f8f"/><stop offset="1" stop-color="#dedede"/></linearGradient></defs>
+<circle class="orb" cx="1640" cy="250" r="74"/>
+<path class="rows" d="M-20 934H1940V1100H-20Z" fill="url(#floor5)"/>
+<path class="stream" data-chars=".:+*x" data-speed="260" d="M560 440V750" fill="none" stroke="#d9351c" stroke-width="34"/>
+<path class="stream" data-chars=".:+*x" data-speed="260" d="M1270 400V560" fill="none" stroke="#1f62d0" stroke-width="86"/>
+<path d="M360 930L370 918.7L380 907.7L390 896.9L400 886.4L410 876.2L420 866.1L430 856.4L440 846.8L450 837.6L460 828.5L470 819.8L480 811.2L490 803L500 794.9L510 787.2L520 779.6L530 772.3L540 765.3L550 758.5L560 752L570 758.5L580 765.3L590 772.3L600 779.6L610 787.2L620 794.9L630 803L640 811.2L650 819.8L660 828.5L670 837.6L680 846.8L690 856.4L700 866.1L710 876.2L720 886.4L730 896.9L740 907.7L750 918.7L760 930Z" fill="url(#red)"/>
+<path d="M850.5 930L871.5 906.4L892.4 883.3L913.4 860.7L934.4 838.6L955.4 817.1L976.3 796L997.3 775.5L1018.3 755.6L1039.3 736.1L1060.2 717.2L1081.2 698.8L1102.2 680.9L1123.2 663.5L1144.1 646.7L1165.1 630.4L1186.1 614.6L1207.1 599.3L1228 584.6L1249 570.3L1270 556.6L1291 570.3L1312 584.6L1332.9 599.3L1353.9 614.6L1374.9 630.4L1395.9 646.7L1416.8 663.5L1437.8 680.9L1458.8 698.8L1479.8 717.2L1500.7 736.1L1521.7 755.6L1542.7 775.5L1563.7 796L1584.6 817.1L1605.6 838.6L1626.6 860.7L1647.6 883.3L1668.5 906.4L1689.5 930Z" fill="url(#blue)"/>
+<text x="560" y="1018" font-size="38" text-anchor="middle" fill="#c9361f">red, 1×</text>
+<text x="1270" y="1018" font-size="38" text-anchor="middle" fill="#1f62d0">blue, 4.4×</text>
+<text class="head" x="118" y="180">Blue scatters</text>
+<text class="head" x="118" y="276">4.4 times more</text>
+</svg>

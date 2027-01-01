@@ -1,0 +1,75 @@
+:root,
+.day {
+  --bg: #fcfcfa;
+  --fg: #162f45;
+  --dim: #4a6579;
+  --accent: #1c69a5;
+  --accent2: #c9431f;
+  --good: #2f7d55;
+  --bad: #c9361f;
+  --line: #6ea6cc;
+  --sub-fg: #162f45;
+  --sub-dim: #7a90a1;
+  --sub-hot: #162f45;
+}
+.night {
+  --bg: #0f1620;
+  --fg: #eaf3fb;
+  --dim: #a9bfd1;
+  --accent: #9acbf3;
+  --accent2: #ffb27a;
+  --good: #8fd3a8;
+  --bad: #ff9a86;
+  --line: #5587b3;
+  --sub-fg: #eaf3fb;
+  --sub-dim: #7f96aa;
+  --sub-hot: #eaf3fb;
+}
+:root {
+  --card: transparent;
+  --on-accent: #fff;
+  --font-h: "Geist Mono", "JetBrains Mono", monospace;
+  --font-b: "Geist Mono", "JetBrains Mono", monospace;
+  --h-weight: 500;
+  --h-track: -0.05em;
+  --radius: 0;
+  --border: 0 solid transparent;
+  --enter: fade;
+  --enter-d: 0.5s;
+  --ico-w: 1.5;
+  --sub-weight: 500;
+}
+.scene,
+#subs {
+  color: var(--fg);
+}
+#subs > div {
+  background: var(--bg);
+}
+.is-html svg text {
+  font-family: var(--font-b);
+  font-weight: 500;
+}
+.is-html svg text:not([fill]) {
+  fill: var(--fg);
+}
+.is-html svg text.head {
+  font-size: 88px;
+  letter-spacing: -0.05em;
+}
+.item .txt,
+.node .txt,
+.side p,
+.stat .label,
+.label {
+  font-weight: 500;
+}
+/* The characters draw these. */
+.bar,
+.bar.alt {
+  animation: none;
+  background: none;
+}
+.card {
+  background: none;
+}

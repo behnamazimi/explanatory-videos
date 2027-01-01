@@ -39,7 +39,7 @@ Put up to three files next to `video.json` and use `"style": "my-style"`. Begin 
 
 Variables on `:root`; what you skip keeps a default. Color: `--bg --fg --dim --accent --accent2 --good --bad --card --line`. Type: `--font-h --font-b --h-weight --h-track --h-case`. Shape: `--radius --border --shadow --ico-w`. Motion: `--enter` is `rise fade pop stamp drop wipe blink-in bloom` or your own `@keyframes`, with `--enter-d --ease`. Subtitles: `--sub-fg --sub-dim --sub-hot --sub-hot-bg --sub-bg --sub-font --sub-size`.
 
-Bundled fonts: Inter, "JetBrains Mono", Anton, Fraunces, Lora, "Architects Daughter", Excalifont, "Courier Prime", VT323, "Oleo Script", "Josefin Sans", Jost. Others: `@font-face` with `src:url(/file/my-font.woff2)`.
+Bundled fonts: Inter, "JetBrains Mono", Anton, Fraunces, Lora, "Architects Daughter", Excalifont, "Geist Mono", "Courier Prime", VT323, "Oleo Script", "Josefin Sans", Jost. Others: `@font-face` with `src:url(/file/my-font.woff2)`.
 
 ## my-style.js: the staging (optional)
 
