@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { play } from '../skills/explanatory-videos/scripts/lib/music.mjs';
-import { plan, srt, styleFiles } from '../skills/explanatory-videos/scripts/lib/render.mjs';
+import { frameRate, pieces, plan, srt, styleFiles } from '../skills/explanatory-videos/scripts/lib/render.mjs';
 import { KIT_NAMES, sound } from '../skills/explanatory-videos/scripts/lib/sfx.mjs';
 import {
   advice,
@@ -86,6 +86,38 @@ export const synth = async (text, { tone }) => {
   } finally {
     fs.rmSync(dir, { recursive: true });
   }
+});
+
+test('a rebuild renders only what changed', async () => {
+  const beats = (...titles) => titles.map((title) => ({ title, time: 6 }));
+  const cut = async (spec) => {
+    const voices = spec.beats.map(() => ({ words: [], dur: 0 }));
+    return pieces(spec, await plan(structuredClone(spec), voices, '.', '.'), '.', 30);
+  };
+  const changed = async (a, b) => {
+    const old = new Set((await cut(a)).map((p) => p.key));
+    return (await cut(b)).filter((p) => !old.has(p.key));
+  };
+  const spec = { style: 'clean', beats: beats('One', 'Two', 'Three', 'Four', 'Five') };
+  const parts = await cut(spec);
+  parts.forEach((p, i) => assert.equal(p.a, parts[i - 1]?.b ?? 0));
+  assert.equal(parts.at(-1)?.b, 900);
+  assert.deepEqual(await changed(spec, spec), []);
+  // The scene itself, and the moment around its two cuts.
+  const again = await changed(spec, { ...spec, beats: beats('One', 'Two', 'New', 'Four', 'Five') });
+  assert.ok(again.every((p) => p.a >= 337 && p.b <= 563));
+  assert.equal(again.filter((p) => p.scene === 2).length, parts.filter((p) => p.scene === 2).length);
+  // Sounds don't change the picture; the shape of the video changes all of it.
+  const loud = spec.beats.map((b) => ({ ...b, sfx: [['ding', '1']] }));
+  assert.deepEqual(await changed(spec, { ...spec, beats: loud }), []);
+  assert.equal((await changed(spec, { ...spec, size: 'square' })).length, parts.length);
+});
+
+test('styles that move in steps are saved at that speed, recordings are not', () => {
+  assert.equal(frameRate({ style: 'retro', beats: [{ title: 'Hi' }] }, '.'), 24);
+  assert.equal(frameRate({ style: 'retro', beats: [{ clip: 'a.mp4' }] }, '.'), 30);
+  assert.equal(frameRate({ style: 'clean', beats: [{ title: 'Hi' }] }, '.'), 30);
+  assert.equal(frameRate({ style: 'retro', fps: 60, beats: [{ title: 'Hi' }] }, '.'), 60);
 });
 
 test('subtitle files use the SRT format', () => {

@@ -1,4 +1,5 @@
 {
+  "fps": 24,
   "gap": 0.45,
   "subtitles": "off",
   "voice": { "about": "low, dry noir narrator, short sentences", "kokoro": "am_onyx", "speed": 0.94 },

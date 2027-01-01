@@ -13,6 +13,14 @@
 - Start your class names with `my-`, so they don't meet the built-in ones (`ring`, `bar`, `card`, `item`...).
 - Text at least 34 high on a 1920-wide drawing, and clear of the subtitles.
 
+## Drawing something once
+
+For a character or object in several scenes, put `"parts": "art/parts.svg"` at the top of `video.json`. In that one SVG, give each thing a `<g id="ship">`, drawn around `0 0`, with its gradients in `<defs>`. Then place it in any drawing:
+
+`<use href="#ship" transform="translate(900 400) scale(.6)" class="in" data-cue="sails"/>`
+
+It becomes a real copy, so cues, `draw` and animations inside it work. A part can use other parts, such as a wheel.
+
 ## Drawing with code
 
 For anything computed per frame, put a script next to `video.json` and use `{"say": "...", "js": "scene.js", "use": ["three"]}`:

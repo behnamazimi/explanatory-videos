@@ -58,5 +58,13 @@ async function build(name) {
   );
   assert.match(fs.readFileSync(video.replace(/mp4$/, 'srt'), 'utf8'), /^1\n00:00:0/);
   console.log(`${name}: ${seconds.toFixed(1)}s, ${video}`);
+
+  // A new sound must not render the whole video again, nor change its length.
+  spec.beats.at(-1).sfx = [['ding', '0.5']];
+  fs.writeFileSync(file, JSON.stringify({ ...spec, voice: { ...spec.voice, provider: 'kokoro' } }));
+  const again = (await nv('build', file)).stdout;
+  assert.match(again, /Rendered 0 of \d+ scenes/, again);
+  const second = /^Video: (.+)$/m.exec(again)?.[1] || '';
+  assert.ok(Math.abs(decode(second).length / 48000 - seconds) < 0.05, `${name}: the rebuild has another length`);
 }
 await Promise.all([build(style), build('recording')]);

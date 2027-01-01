@@ -1,6 +1,8 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { play } from './music.mjs';
 import { clip, record } from './record.mjs';
 import { known, mix } from './sfx.mjs';
@@ -11,6 +13,7 @@ import {
   ffmpegStream,
   findCue,
   HOME,
+  hash,
   installed,
   launch,
   npmInstall,
@@ -149,8 +152,11 @@ export async function plan(spec, voices, dir, cache) {
       sc.end = t;
     });
   }
+  const parts = spec.parts && path.resolve(dir, spec.parts);
+  if (parts && !fs.existsSync(parts)) fail(`${spec.parts} not found`);
   return {
     title: spec.title,
+    parts: parts && fs.readFileSync(parts, 'utf8'),
     scenes,
     events,
     beats,
@@ -245,7 +251,8 @@ export async function stage(spec, timeline, dir) {
   const style = styleFiles(spec.style || 'clean', dir);
   const browser = await launch(),
     page = await browser.newPage({ viewport: { width, height } });
-  const errors = [];
+  const errors = [],
+    served = new Set(); // the user's files it asked for
   page.on('pageerror', (e) => errors.push(e.message.split('\n')[0]));
   await page.route('http://stage.local/**', (r) => {
     const p = decodeURIComponent(new URL(r.request().url()).pathname);
@@ -259,6 +266,7 @@ export async function stage(spec, timeline, dir) {
             : p.startsWith('/lib/')
               ? path.join(HOME, 'node_modules', p.slice(5))
               : path.join(ROOT, 'assets', p);
+    if (p.startsWith('/file/')) served.add(p.slice(6));
     if (!fs.existsSync(f))
       return p === '/style.js'
         ? r.fulfill({ contentType: 'text/javascript', body: '' })
@@ -275,7 +283,7 @@ export async function stage(spec, timeline, dir) {
     await page.evaluate((x) => window.seek(x), t);
     return page.screenshot({ type: 'jpeg', quality: 93 });
   };
-  return { browser, page, shot, info, errors, width, height };
+  return { browser, page, shot, info, errors, served, width, height };
 }
 
 // The user's own music file: looped if short, faded at the end.
@@ -309,7 +317,86 @@ export async function sheet(st, moments, file) {
   await p.close();
 }
 
-export async function encode(spec, timeline, voices, events, dir, cache, out, onProgress) {
+// Hand-made styles move 24 times a second, so more frames would only repeat. Recordings stay smooth.
+export const frameRate = (spec, dir) =>
+  spec.fps || (!spec.beats.some((b) => b.do || b.clip) && styleFiles(spec.style || 'clean', dir).data.fps) || 30;
+
+// Cuts the video into parts of a few seconds, each named after everything that decides how it looks. A part that
+// was rendered before under the same name is used again. When in doubt, something belongs in the name.
+export function pieces(spec, timeline, dir, fps, served = []) {
+  const style = styleFiles(spec.style || 'clean', dir),
+    read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''),
+    code = read(style.js),
+    own = !style.css.startsWith(ROOT);
+  const digest = (f) => {
+    const file = path.resolve(dir, f);
+    return fs.existsSync(file) && fs.statSync(file).isFile()
+      ? crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex')
+      : null;
+  };
+  const engine = ['stage.js', 'stage.css', 'stage.html', 'icons.json'].map((f) => read(path.join(ROOT, 'assets', f)));
+  // Sounds and tones don't change the picture.
+  const looks = timeline.scenes.map((s) => JSON.stringify(s, (k, v) => (k === 'sfx' || k === 'tone' ? undefined : v)));
+  const files = looks.map((s) => [
+    ...new Set([...s.matchAll(/[^\s"'()<>\\=]+\.\w{2,5}\b/g)].map((m) => plainName(m[0].replace(/^\/file\//, '')))),
+  ]);
+  const named = new Set(files.flat());
+  const shared = [
+    read(fileURLToPath(import.meta.url)),
+    engine,
+    read(style.css),
+    code,
+    style.data,
+    [spec.size, fps, timeline.title, timeline.subtitles, timeline.scenes.length],
+    // Files only the code of a scene asked for could be in any scene.
+    [...served].filter((f) => !named.has(f)).map((f) => [f, digest(f)]),
+    /\.total\b/.test(code) && timeline.total,
+    own && looks, // a style from outside may look at any scene
+  ];
+  const base = hash(shared),
+    last = timeline.scenes.length - 1,
+    end = Math.ceil(timeline.total * fps),
+    first = (i) => (i > last ? end : i ? Math.ceil(timeline.scenes[i].start * fps - 1e-6) : 0);
+  const about = looks.map((s, i) => [
+    s,
+    files[i].map(digest),
+    /<use\b/.test(s) && timeline.parts,
+    style.data.carries && looks.slice(0, i), // earlier scenes stay on screen
+    timeline.chunks.filter((c) => c.end > timeline.scenes[i].start && c.start < timeline.scenes[i].end),
+  ]);
+  return timeline.scenes.flatMap((s, i) => {
+    const a = first(i),
+      b = first(i + 1),
+      near = Math.round(NEAR_CUT * fps),
+      whole = b - a < near * 3;
+    // Around a cut, the scenes on both sides can show. Further in, only this one does.
+    const from = i && !whole ? a + near : a,
+      to = i < last && !whole ? b - near : b;
+    const count = Math.max(1, Math.round((to - from) / fps / 3));
+    const marks = [a, ...Array.from({ length: count }, (_, k) => from + Math.floor(((to - from) * k) / count)), to, b];
+    return marks.flatMap((x, k) => {
+      const z = marks[k + 1];
+      if (!(z > x)) return [];
+      const key = hash([
+        [base, i, s.start, s.end, x, z, about[i]],
+        (whole || x < from) && about[i - 1],
+        (whole || z > to) && about[i + 1],
+      ]);
+      return [{ scene: i, a: x, b: z, key }];
+    });
+  });
+}
+const plainName = (s) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+
+const MOST_BROWSERS = 4;
+const NEAR_CUT = 0.75; // seconds: longer than half the longest change of scene in any style
+export async function encode(spec, timeline, voices, events, dir, cache, out, served, onProgress) {
   const tmp = fs.mkdtempSync(path.join(cache, 'build-')); // builds may run side by side
   // Sound first, so a mistake there shows before the long part.
   const track = path.join(tmp, 'track.wav');
@@ -327,18 +414,25 @@ export async function encode(spec, timeline, voices, events, dir, cache, out, on
   });
   fs.writeFileSync(track, wav(pcm));
   const quiet = !pcm.some((v) => Math.abs(v) > 0.001);
-  const fps = spec.fps || 30,
-    n = Math.ceil(timeline.total * fps);
-  const workers = Math.max(1, Math.min(4, Math.floor(os.cpus().length / 2), Math.ceil(n / 60)));
-  const parts = Array.from({ length: workers }, (_, i) => ({
-    a: Math.floor((n * i) / workers),
-    b: Math.floor((n * (i + 1)) / workers),
-    file: path.join(tmp, `part${i}.mp4`),
-  }));
-  let done = 0;
-  await Promise.all(
-    parts.map(async (p) => {
-      const st = await stage(spec, timeline, dir);
+  const fps = frameRate(spec, dir),
+    store = path.join(cache, 'parts');
+  fs.mkdirSync(store, { recursive: true });
+  const parts = pieces(spec, timeline, dir, fps, served).map((p) => ({ ...p, file: path.join(store, `${p.key}.mp4`) }));
+  const todo = parts.filter((p) => !fs.existsSync(p.file)),
+    fresh = new Set(todo.map((p) => p.scene)).size;
+  const n = todo.reduce((sum, p) => sum + p.b - p.a, 0);
+  const workers = Math.min(
+    MOST_BROWSERS,
+    Math.max(1, Math.floor(Math.min(os.cpus().length / 2, os.totalmem() / 3e9))),
+    todo.length,
+    Math.ceil(n / 60),
+  );
+  let done = 0,
+    next = 0;
+  const work = async () => {
+    const st = await stage(spec, timeline, dir);
+    for (let p = todo[next++]; p; p = todo[next++]) {
+      const part = path.join(tmp, `${p.key}.mp4`);
       const ff = ffmpegStream([
         '-f',
         'image2pipe',
@@ -366,7 +460,7 @@ export async function encode(spec, timeline, voices, events, dir, cache, out, on
         'bt709',
         '-color_trc',
         'bt709',
-        p.file,
+        part,
       ]);
       let err = '';
       ff.stderr.on('data', (d) => (err += d));
@@ -379,10 +473,12 @@ export async function encode(spec, timeline, voices, events, dir, cache, out, on
       }
       ff.stdin.end();
       if (await closed) fail(`ffmpeg failed: ${err.slice(-400)}`);
-      await st.browser.close();
-    }),
-  );
-  const list = path.join(tmp, 'parts.txt');
+      fs.renameSync(part, p.file); // only whole parts are kept
+    }
+    await st.browser.close();
+  };
+  await Promise.all(Array.from({ length: workers }, work));
+  const list = path.join(store, `${path.basename(tmp)}.txt`);
   fs.writeFileSync(list, parts.map((p) => `file '${path.basename(p.file)}'`).join('\n'));
   ffmpeg([
     '-f',
@@ -407,4 +503,10 @@ export async function encode(spec, timeline, voices, events, dir, cache, out, on
     out,
   ]);
   fs.rmSync(tmp, { recursive: true });
+  fs.rmSync(list);
+  // Parts of earlier versions go, unless another build may still be using them.
+  const used = new Set(parts.map((p) => p.file));
+  for (const f of fs.readdirSync(store).map((x) => path.join(store, x)))
+    if (!used.has(f) && Date.now() - fs.statSync(f).mtimeMs > 36e5) fs.rmSync(f, { force: true });
+  return { scenes: timeline.scenes.length, fresh };
 }

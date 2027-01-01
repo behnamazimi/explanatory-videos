@@ -672,6 +672,73 @@
     ring.style.transform = `scale(${(0.4 + age * 1.6) / z.s})`;
   }
 
+  // Puts a copy of a shared drawing, from the "parts" file, wherever a drawing says <use href="#its-id">. A real
+  // copy, so it moves and draws itself like anything else.
+  function useParts(scenes, file) {
+    const parse = (html) => {
+      const t = document.createElement('template');
+      t.innerHTML = html;
+      return t.content;
+    };
+    const lib = parse(file || ''),
+      find = (root, id) => [...root.querySelectorAll('[id]')].find((e) => e.id === id);
+    const shared = [...lib.querySelectorAll('svg > defs, svg > style')];
+    let copies = 0;
+    const expand = (html, n) => {
+      const doc = parse(html),
+        own = new Set([...doc.querySelectorAll('[id]')].map((e) => e.id)),
+        open = new Set();
+      let left = 500; // a part that holds itself would never end
+      for (let u = null; left--; ) {
+        u = [...doc.querySelectorAll('use')].find((e) => {
+          const id = (e.getAttribute('href') || e.getAttribute('xlink:href') || '').replace(/^#/, '');
+          return id && !own.has(id);
+        });
+        if (!u) break;
+        const id = (u.getAttribute('href') || u.getAttribute('xlink:href')).replace(/^#/, ''),
+          part = find(lib, id);
+        if (!part) {
+          problems.push(`beat ${n}: there is no part "${id}" to use`);
+          u.remove();
+          continue;
+        }
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        for (const a of u.attributes)
+          if (!/^(xlink:href|href|x|y|width|height)$/.test(a.name)) g.setAttribute(a.name, a.value);
+        const x = u.getAttribute('x') || 0,
+          y = u.getAttribute('y') || 0;
+        if (+x || +y) g.setAttribute('transform', `${g.getAttribute('transform') || ''} translate(${x} ${y})`.trim());
+        const copy = /** @type {Element} */ (part.cloneNode(true));
+        copy.removeAttribute('id');
+        if (copy.tagName === 'symbol') g.append(...copy.childNodes);
+        else g.append(copy);
+        open.add(u.closest('svg'));
+        u.replaceWith(g);
+      }
+      if (left < 0) problems.push(`beat ${n}: the parts use each other without end`);
+      for (const s of open) s?.prepend(...shared.map((e) => e.cloneNode(true)));
+      const box = document.createElement('div');
+      box.append(doc);
+      // Gradients and the like get a name of their own in every drawing: one in a hidden scene doesn't paint.
+      copies++;
+      return [...lib.querySelectorAll('[id]')]
+        .filter((e) => !own.has(e.id))
+        .reduce(
+          (out, { id }) =>
+            out
+              .replaceAll(`id="${id}"`, `id="${id}-${copies}"`)
+              .replaceAll(`url(#${id})`, `url(#${id}-${copies})`)
+              .replaceAll(`href="#${id}"`, `href="#${id}-${copies}"`),
+          box.innerHTML,
+        );
+    };
+    const visit = (b, n) => {
+      if (/<use\b/.test(b.html || '')) b.html = expand(b.html, n);
+      for (const p of b.panels || []) visit(p, n);
+    };
+    for (const sc of scenes) for (const b of new Set([sc.beat, ...(sc.lines || []).map((l) => l.beat)])) visit(b, sc.n);
+  }
+
   window.start = async (timeline, iconSet) => {
     T = timeline;
     icons = iconSet;
@@ -716,6 +783,7 @@
       return () => (s = (s * 16807) % 2147483647) / 2147483647;
     };
     document.body.classList.toggle('swaps', !!S.swap);
+    useParts(T.scenes, T.parts);
     await S.start?.(K);
     T.scenes.forEach(build);
     for (const sc of T.scenes) await sc.load?.();
@@ -744,7 +812,7 @@
   };
 
   window.seek = async (t) => {
-    const q = S.fps ? Math.floor(t * S.fps) / S.fps : t; // hand-made styles move in steps
+    const q = S.fps ? Math.floor(t * S.fps + 1e-6) / S.fps : t; // hand-made styles move in steps
     if (S.paint && !S.once) S.paint(S.ctx, W, H, q, K);
     if (S.boil)
       document

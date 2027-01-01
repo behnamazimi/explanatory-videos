@@ -219,7 +219,7 @@ const commands = {
       .map((e) => ({ ...e, name: styled(e.name, p.style.sounds) }));
     const events = thin(all.filter((e) => e.name));
     let next = 0.25;
-    await encode(p.spec, p.timeline, p.voices, events, p.dir, p.cache, `${p.base}.mp4`, (f) => {
+    const made = await encode(p.spec, p.timeline, p.voices, events, p.dir, p.cache, `${p.base}.mp4`, st.served, (f) => {
       if (f >= next) {
         console.log(`${Math.round(next * 100)}%`);
         next += 0.25;
@@ -227,6 +227,8 @@ const commands = {
     });
     fs.writeFileSync(`${p.base}.srt`, srt(p.timeline.chunks));
     report(p, st, 'The video is ready. Could be better');
+    if (made.fresh < made.scenes)
+      console.log(`Rendered ${made.fresh} of ${made.scenes} scenes. The rest had not changed.`);
     const video = deliver(p.base, p.spec.title, folder);
     console.log(`Video: ${video}\nSheet: ${p.base}-sheet.jpg`);
     if (!lasting(path.dirname(video)))
