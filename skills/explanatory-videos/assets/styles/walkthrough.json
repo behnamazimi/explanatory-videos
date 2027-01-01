@@ -1,0 +1,26 @@
+{
+  "carries": true,
+  "gap": 0.3,
+  "subtitles": "off",
+  "scenes": { "step": "step", "name": "name" },
+  "voice": {
+    "about": "warm, quick-minded developer showing a colleague how it works",
+    "kokoro": "af_bella",
+    "murf": { "id": "en-US-iris", "tone": "Conversational", "speed": 1 },
+    "speed": 1.02
+  },
+  "sounds": { "item": null, "hit": "glass", "scene": null, "open": null },
+  "music": {
+    "bpm": 92,
+    "gain": 0.1,
+    "human": 0.018,
+    "swing": 0.1,
+    "chords": ["Dmaj7", "Bm7", "Gmaj7", "A"],
+    "parts": [
+      ["marimba", "0..2....3...1...|..0...2....4....|0.....3..2......|....1..3........", 0.45],
+      ["upright", "0.........0.....|0.............2.", 0.5],
+      ["felt", "1...............|2.......3.......", 0.35],
+      ["brush", "....x.......x...|....x.....x.x...", 0.2]
+    ]
+  }
+}

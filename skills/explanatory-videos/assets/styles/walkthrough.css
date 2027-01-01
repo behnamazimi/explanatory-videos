@@ -1,0 +1,174 @@
+:root {
+  --bg: #f6d861;
+  --fg: #16213f;
+  --dim: #4f4a33;
+  --accent: #16213f;
+  --accent2: #3b69ab;
+  --good: #16213f;
+  --bad: #3b69ab;
+  --card: #ffffff;
+  --line: transparent;
+  --chip: #ffffff;
+  --chip-fg: #16213f;
+  --font-h: Inter, sans-serif;
+  --h-weight: 700;
+  --h-track: -0.035em;
+  --radius: 0.35rem;
+  --border: 0;
+  --enter: fade;
+  --enter-d: 0.3s;
+  --sub-size: 1.8rem;
+  --sub-bg: #16213f;
+  --sub-fg: #ffffff;
+  --sub-dim: #b9c2d6;
+  --sub-hot: #f6d861;
+  --sub-radius: 0.35rem;
+}
+/* The ground says where we are: what goes in, the work on it, what comes out. */
+.scene {
+  color: var(--fg);
+}
+.on-yellow,
+.on-pale,
+.on-blue {
+  color: var(--fg);
+  font-variant-ligatures: none;
+}
+.on-pale {
+  --bg: #edf0f6;
+  --dim: #4d5873;
+  --chip: #f6d861;
+}
+.on-blue {
+  --bg: #3b69ab;
+  --fg: #ffffff;
+  --dim: #e0e8f5;
+  --accent: #ffffff;
+  --accent2: #f6d861;
+  --good: #ffffff;
+  --bad: #f6d861;
+  --card: #2d5590;
+  --chip: #ffffff;
+  color: #ffffff;
+}
+.ground {
+  background: var(--bg);
+}
+.scene.full.step,
+.scene.full.name {
+  background: var(--bg);
+  overflow: hidden;
+}
+.scene.full.step > *,
+.scene.full.name > * {
+  position: absolute;
+}
+.step .lines p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-m);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: pre;
+  transform-origin: 0 0;
+}
+.step b,
+.name b {
+  font-weight: 700;
+}
+.step i,
+.name i {
+  font-style: normal;
+  color: var(--dim);
+}
+.step .chip {
+  color: var(--chip-fg);
+  background: var(--chip);
+  border-radius: 0.12em;
+  padding: 0.14em 0;
+  box-shadow: 0 0 0 0.04em var(--chip);
+}
+.step .head h2 {
+  font-size: 4rem;
+}
+.step .head .path {
+  margin-top: 1.1rem;
+  font: 400 1.7rem / 1.3 var(--font-m);
+}
+.step .head .say {
+  margin-top: 1.3rem;
+  font-size: 2rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.step .tree,
+.step .art {
+  overflow: visible;
+}
+.step .tree path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 0.2rem;
+}
+.scene.step .tree text {
+  font-family: var(--font-m);
+  text-anchor: middle;
+}
+.step .art svg {
+  width: 100%;
+  height: 100%;
+}
+.track-line {
+  display: flex;
+  gap: 0.5rem;
+}
+.track-line .seg {
+  position: relative;
+  flex: 1 1 0;
+  height: 0.75rem;
+  background: color-mix(in srgb, var(--fg) 24%, var(--bg));
+}
+.track-line .fill {
+  height: 100%;
+  background: var(--fg);
+  transform-origin: 0 0;
+}
+.track-line .seg span {
+  position: absolute;
+  top: 1.35rem;
+  left: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.track-line .seg.past span {
+  color: var(--fg);
+}
+.track-line .seg.here span {
+  color: var(--fg);
+  font-weight: 700;
+}
+.track-line .seg.end span {
+  left: auto;
+  right: 0;
+}
+.name .side-a,
+.name .side-b {
+  inset: 0;
+  background: var(--bg);
+}
+.name .word {
+  position: absolute;
+  font-family: var(--font-m);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: pre;
+}
+.name .snip {
+  position: absolute;
+  font-family: var(--font-m);
+  line-height: 1.5;
+  white-space: pre;
+}

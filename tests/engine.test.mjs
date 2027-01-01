@@ -139,7 +139,7 @@ test('audio files have a correct header and clip loud samples', () => {
 
 test('every style has music that plays and sounds that exist', () => {
   const styles = ['bold', 'chat', 'cinema', 'clean', 'comic', 'retro'];
-  styles.push('blueprint', 'math', 'papercut', 'pixel', 'sketch', 'terminal', 'whiteboard');
+  styles.push('blueprint', 'math', 'papercut', 'pixel', 'sketch', 'terminal', 'walkthrough', 'whiteboard');
   for (const s of styles) {
     const { music, sounds } = styleFiles(s, '.').data;
     const level = play(music, 6).reduce((m, v) => Math.max(m, Math.abs(v)), 0);

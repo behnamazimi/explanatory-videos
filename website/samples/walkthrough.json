@@ -1,0 +1,124 @@
+{
+  "title": "Why the sky is blue",
+  "style": "walkthrough",
+  "voice": "murf",
+  "beats": [
+    {
+      "say": "Sunlight goes in white. The sky comes out blue.",
+      "name": "sunlight-to-sky-blue",
+      "split": "sky-blue",
+      "splitCue": "sky",
+      "from": "{\n  \"source\": \"sun\",\n  \"color\": \"white\",\n  \"path\": \"straight\"\n}",
+      "fromCue": "white",
+      "to": "look(\"up\")\n\n// returns \"blue\"",
+      "toCue": "blue"
+    },
+    {
+      "say": "Look inside that white, and it's every color at once.",
+      "step": "sunlight",
+      "path": "sun/light.json",
+      "note": "white is a mix",
+      "code": "{\n  \"source\": \"sun\",\n  \"color\": \"white\",\n  \"path\": \"straight\"\n}",
+      "marks": [
+        {
+          "text": "\"color\": \"white\"",
+          "to": "\"colors\": [\"red\", \"green\", \"blue\"]",
+          "cue": "every"
+        }
+      ]
+    },
+    {
+      "say": "Each has its own wavelength, and blue's is short.",
+      "step": "spectrum",
+      "path": "sun/spectrum.json",
+      "note": "one wavelength per color",
+      "code": "{\n  \"source\": \"sun\",\n  \"rays\": [\n    { \"color\": \"red\",   \"nm\": 650 },\n    { \"color\": \"green\", \"nm\": 550 },\n    { \"color\": \"blue\",  \"nm\": 450 }\n  ],\n  \"path\": \"straight\"\n}",
+      "marks": [
+        {
+          "text": "450",
+          "cue": "short"
+        }
+      ]
+    },
+    {
+      "say": "Then it meets the air. Red slips past. Blue bounces off, every which way.",
+      "step": "air",
+      "path": "nitrogen + oxygen",
+      "note": "red passes, blue bounces",
+      "ground": "pale",
+      "tree": {
+        "text": "SUNLIGHT",
+        "note": "white",
+        "kids": [
+          {
+            "text": "RED",
+            "note": "650 nm",
+            "cue": "Red",
+            "kids": [
+              {
+                "text": "AHEAD",
+                "cue": "past",
+                "note": "straight on"
+              }
+            ]
+          },
+          {
+            "text": "BLUE",
+            "note": "450 nm",
+            "cue": "Blue",
+            "kids": [
+              {
+                "text": "LEFT",
+                "cue": "bounces",
+                "note": "scattered"
+              },
+              {
+                "text": "DOWN",
+                "cue": "off",
+                "note": "scattered"
+              },
+              {
+                "text": "RIGHT",
+                "cue": "every",
+                "note": "scattered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "say": "It scatters over four times as much as red.",
+      "step": "scattering",
+      "path": "1 / wavelength^4",
+      "note": "shorter waves scatter more",
+      "code": "{\n  \"rays\": [\n    { \"color\": \"red\",   \"scattered\": 1.0 },\n    { \"color\": \"green\", \"scattered\": 2.0 },\n    { \"color\": \"blue\",  \"scattered\": 4.4 }\n  ]\n}",
+      "marks": [
+        {
+          "text": "4.4",
+          "cue": "four"
+        },
+        {
+          "text": "1.0",
+          "cue": "red"
+        }
+      ]
+    },
+    {
+      "say": "So look anywhere but the sun, and what reaches you is blue.",
+      "step": "your eye",
+      "path": "you/look.js",
+      "note": "scattered light → blue sky",
+      "ground": "blue",
+      "code": "function look(direction) {\n  if (direction === sun) {\n    return \"white\";\n  }\n\n  // light from every side\n  return \"blue\";\n}",
+      "marks": [
+        {
+          "text": "\"blue\"",
+          "cue": "blue",
+          "sfx": "hit"
+        }
+      ],
+      "hold": 0.6
+    }
+  ]
+}

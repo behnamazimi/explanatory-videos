@@ -85,4 +85,10 @@ export const STYLES: Style[] = [
     about: 'Commands and their output in a terminal.',
     tint: '#dfe5f3',
   },
+  {
+    id: 'walkthrough',
+    name: 'Walkthrough',
+    about: 'One example, changed step by step on flat color.',
+    tint: '#fbefbd',
+  },
 ];
