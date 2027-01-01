@@ -4,9 +4,13 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Let's trace why the sky is blue. First, the input. Sunlight, with every color in it.",
+      "say": "Bug report: sky is blue, input is white. Let's trace it. First, the sunlight. It has every color in it.",
       "path": "~/sky",
       "lines": [
+        {
+          "text": "# bug: sky is blue, input is white",
+          "cue": "Bug"
+        },
         {
           "text": "$ trace sunlight --visible --plot",
           "cue": "trace"
@@ -27,7 +31,7 @@
       ]
     },
     {
-      "say": "Send red through the air. It passes.",
+      "say": "Send red through the air. It passes. Not our problem.",
       "path": "~/sky",
       "lines": [
         {
@@ -65,7 +69,7 @@
       ]
     },
     {
-      "say": "Compare them. Blue scatters over four times more. There's the cause: that light is the sky.",
+      "say": "Compare them. Blue scatters over four times more. There's the cause. Works as designed.",
       "path": "~/sky",
       "hold": 1.2,
       "lines": [

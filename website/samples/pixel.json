@@ -4,12 +4,12 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Every night ends the same way. The sky turns blue. But why?",
+      "say": "Every night ends the same way. Black, then blue. But why?",
       "place": "night",
       "sun": [72, 24]
     },
     {
-      "say": "Light arrives from the sun, with every color woven in.",
+      "say": "The sun sends its light, with every color traveling together.",
       "place": "dawn",
       "sun": [43, 46],
       "actors": [
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "say": "Red travels far. Nothing can stop it.",
+      "say": "Red goes straight on, and never looks back.",
       "place": "dawn",
       "sun": [14, 48],
       "heroX": 0.3,
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "say": "Until the whole sky is filled with it.",
+      "say": "It never finds its way home. So it lights the whole sky instead.",
       "place": "dawn",
       "sun": [43, 40],
       "walk": false,

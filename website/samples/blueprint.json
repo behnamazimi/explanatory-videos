@@ -4,7 +4,7 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Subject: the blue sky.",
+      "say": "Subject: blue sky. No blue parts found.",
       "html": "art/blueprint-1.svg",
       "full": true,
       "hold": 2.2
@@ -22,7 +22,7 @@
       "hold": 0.4
     },
     {
-      "say": "Result: blue light, from every side. A blue sky.",
+      "say": "Result: blue light, from every side. No paint in the sky.",
       "html": "art/blueprint-4.svg",
       "full": true,
       "hold": 1

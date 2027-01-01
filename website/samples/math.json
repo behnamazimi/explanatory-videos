@@ -4,7 +4,7 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Light is a wave. In air, some of it spreads in every direction.",
+      "say": "Touch still water, and a wave spreads out. Light does the same, in air.",
       "surface": "(r => sin(r * 2.6 - t * 5) * 1.15 / (1 + r * 0.42))(hypot(x, y) + 0.001)",
       "x": [-9, 9],
       "y": [-9, 9],
@@ -37,7 +37,7 @@
       "hold": 0.6
     },
     {
-      "say": "Red is long, so it barely scatters. Blue is short, so it scatters about four times more.",
+      "say": "Red barely scatters. Blue, only a third shorter, scatters over four times more.",
       "x": [400, 700],
       "y": [0, 7],
       "xLabel": "wavelength λ (nm)",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "say": "And that extra blue is the color of the sky.",
+      "say": "One small difference, and that's the color of the sky.",
       "steps": [
         {
           "eq": "frac(blue,red) = frac(650^4,450^4)"
@@ -83,7 +83,7 @@
         "4.4": "blue"
       },
       "y": 0.44,
-      "hold": 1.2
+      "hold": 1
     }
   ]
 }

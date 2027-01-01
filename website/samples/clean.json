@@ -4,25 +4,25 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Why is the sky blue?",
+      "say": "Look up at noon. The sun's over there, so why is the whole sky blue?",
       "html": "art/clean-1.svg",
       "full": true,
       "room": "white"
     },
     {
-      "say": "Sunlight looks white, but it carries every color.",
+      "say": "Its light looks white, but it's carrying every color.",
       "html": "art/clean-2.svg",
       "full": true,
       "room": "white"
     },
     {
-      "say": "When it meets the air, red passes through, while blue scatters in all directions.",
+      "say": "Then it meets the air. Red slips through, but blue scatters, off in all directions.",
       "html": "art/clean-3.svg",
       "full": true,
       "room": "sky"
     },
     {
-      "say": "So wherever you look, scattered blue light reaches your eyes.",
+      "say": "So wherever you look, you're seeing sunlight. Just the blue part, taking a detour.",
       "html": "art/clean-4.svg",
       "full": true,
       "room": "white",

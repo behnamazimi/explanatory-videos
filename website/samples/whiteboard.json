@@ -4,22 +4,22 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "So, why is the sky blue?",
+      "say": "Sunlight's white. Space is black. So why is the sky blue?",
       "html": "art/whiteboard-1.svg",
       "full": true
     },
     {
-      "say": "Start with sunlight. It looks white, but it's really all the colors, mixed.",
+      "say": "Well, sunlight only looks white. It's really all the colors, mixed.",
       "html": "art/whiteboard-2.svg",
       "full": true
     },
     {
-      "say": "Red has long waves, and passes right by the air. But blue is short, so it bounces off, and ends up everywhere.",
+      "say": "Red has long waves, and rolls right past the air. But blue is short, so it bounces, and bounces, and ends up everywhere.",
       "html": "art/whiteboard-3.svg",
       "full": true
     },
     {
-      "say": "So blue light reaches your eyes from all over the sky.",
+      "say": "So there's your blue. It's sunlight, reaching your eyes the long way, from all over the sky.",
       "html": "art/whiteboard-4.svg",
       "full": true,
       "hold": 1

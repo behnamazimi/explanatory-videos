@@ -9,22 +9,22 @@
     {
       "who": "me",
       "time": "18:42",
-      "say": "Physics question. Why is the sky blue? Sunlight is white."
+      "say": "My kid asked why the sky is blue. I said the ocean. Help."
     },
     {
       "who": "nora",
-      "say": "White is every color at once. A prism pulls them apart.",
+      "say": "Ha. Start with sunlight. It's every color at once. A prism pulls them apart.",
       "html": "art/chat-prism.svg",
       "caption": "Sunlight through a glass prism",
       "cue": "prism"
     },
     {
       "who": "me",
-      "say": "And the air does the same?"
+      "say": "And the air does that?"
     },
     {
       "who": "nora",
-      "say": "Not quite. Air bounces light around, and blue bounces four times more than red."
+      "say": "Not quite. Air bounces light, and blue bounces four times more than red."
     },
     {
       "who": "me",
@@ -32,7 +32,7 @@
     },
     {
       "who": "nora",
-      "say": "Exactly. That's the sky.",
+      "say": "Exactly. No ocean needed.",
       "react": "👍"
     }
   ]

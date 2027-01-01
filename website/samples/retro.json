@@ -4,7 +4,7 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Look up. The sky is blue. Sunlight is not.",
+      "say": "The air around you is clear. The sky above you is blue.",
       "html": "art/retro-1.svg",
       "full": true
     },
@@ -24,7 +24,7 @@
       "full": true
     },
     {
-      "say": "And so the whole sky shines blue.",
+      "say": "Given enough miles, clear air turns blue.",
       "html": "art/retro-5.svg",
       "full": true,
       "hold": 0.5

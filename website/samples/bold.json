@@ -4,14 +4,14 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Why is the sky blue?",
+      "say": "Air is clear. So why's the sky blue?",
       "art": "dots",
       "paint": {
         "blue": "#1c40c9"
       }
     },
     {
-      "say": "Sunlight carries every color.",
+      "say": "Sunlight brings every color.",
       "art": {
         "every": "spectrum",
         "sunlight": "rings"
@@ -31,7 +31,7 @@
       }
     },
     {
-      "say": "Blue is short. It hits the air, and scatters everywhere.",
+      "say": "Blue is short. It hits the air, and flies everywhere.",
       "paint": {
         "blue": "#1c40c9"
       },
@@ -46,7 +46,7 @@
       }
     },
     {
-      "say": "Look up. Everything you see is scattered light.",
+      "say": "Look up. Clear air. Everything blue is light that got lost.",
       "art": {
         "look": "rings",
         "light": "burst",
