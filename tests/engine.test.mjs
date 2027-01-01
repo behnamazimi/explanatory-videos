@@ -10,6 +10,7 @@ import {
   advice,
   deliver,
   findCue,
+  lasting,
   newFolder,
   saveFolder,
   UserError,
@@ -25,6 +26,8 @@ test('cues match spoken words, ignoring case and punctuation', () => {
   assert.equal(findCue(w, 'Blue scatters'), 2);
   assert.equal(findCue(w, 'blue', 3), 5);
   assert.equal(findCue(w, 'green'), undefined);
+  assert.equal(findCue(w, 'blue#2'), 5);
+  assert.equal(findCue(w, 'blue#3'), undefined);
 });
 
 test('beats follow each other and leave room for the voice', async () => {
@@ -42,9 +45,47 @@ test('beats follow each other and leave room for the voice', async () => {
   assert.equal(t.subtitles, 'bottom');
 });
 
-test('a sound cue the voice never says is reported', async () => {
+test('a sound that cannot be played is reported, and the video goes on without it', async () => {
   const voices = [{ words: words('Hello there'), dur: 2 }];
-  await assert.rejects(plan({ beats: [{ title: 'Hi', sfx: [['ding', 'goodbye']] }] }, voices, '.', '.'), UserError);
+  const sfx = [
+    ['ding', 'goodbye'],
+    ['dingg', 'there'],
+    ['ding', 'there'],
+    ['ding', '1.5'],
+  ];
+  const t = await plan({ beats: [{ title: 'Hi', sfx }] }, voices, '.', '.');
+  assert.equal(t.events.length, 2);
+  assert.match(t.problems.join(), /never says "goodbye".*no sound "dingg"/);
+});
+
+test('drafts use recorded lines, and never record any', async () => {
+  const dir = newFolder();
+  const spec = { voice: './fake.mjs', beats: [{ say: 'Hello there.' }, { say: 'Bye.', tone: 'Sad' }] };
+  fs.writeFileSync(path.join(dir, 'tone.wav'), wav(new Float32Array(48000).fill(0.5)));
+  fs.writeFileSync(
+    path.join(dir, 'fake.mjs'),
+    `import fs from 'node:fs';
+export const synth = async (text, { tone }) => {
+  fs.appendFileSync(new URL('log.txt', import.meta.url), text + (tone || '') + ';');
+  return { audio: fs.readFileSync(new URL('tone.wav', import.meta.url)), words: null };
+};`,
+  );
+  const voice = (draft) => voiceBeats(spec, dir, dir, draft);
+  try {
+    assert.match((await voice(true)).label, /^timing estimated$/);
+    assert.ok(!fs.existsSync(path.join(dir, 'log.txt')));
+    const built = await voice(false),
+      draft = await voice(true);
+    assert.equal(fs.readFileSync(path.join(dir, 'log.txt'), 'utf8'), 'Hello there.;Bye.Sad;');
+    assert.deepEqual(
+      draft.voices.map((v) => v.dur),
+      built.voices.map((v) => v.dur),
+    );
+    spec.beats[1].say = 'Goodbye.';
+    assert.match((await voice(true)).label, /for 1 of the lines/);
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
 });
 
 test('subtitle files use the SRT format', () => {
@@ -102,6 +143,11 @@ test('videos made in a temporary folder are saved where the user will look', () 
     assert.ok([os.homedir(), path.join(os.homedir(), 'Downloads')].includes(fallback));
     assert.equal(saveFolder(os.homedir()), fallback);
     assert.equal(saveFolder(path.parse(tmp).root), fallback);
+    assert.ok(lasting('.'));
+    for (const d of ['Library/Application Support', 'AppData/Local', '.config']) {
+      const own = path.join(os.homedir(), d);
+      if (fs.existsSync(own)) assert.ok(!lasting(own), own);
+    }
   } finally {
     fs.rmSync(tmp, { recursive: true });
   }

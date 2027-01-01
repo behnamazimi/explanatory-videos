@@ -24,6 +24,7 @@ export function make(dur, fn) {
 }
 const decay = (t, k) => (t < 0 ? 0 : exp(-t * k));
 const hum = (u) => sin(PI * u);
+const swell = (u) => min(1, u * 8, (1 - u) * 4); // in and out gently
 // Tone whose pitch glides from f0 to f1.
 const glide = (f0, f1, dur, wave = sin) => {
   let p = 0;
@@ -201,6 +202,39 @@ const KIT = {
     const p = [220, 277, 330, 466].map((f, i) => [f, 2 + i * 1.3]);
     return make(1.8, (t) => p.reduce((v, [f, k]) => v + sin(2 * PI * f * t + sin(t * 9)) * decay(t, k), 0) * 0.25);
   },
+  // Nature, a few seconds each
+  fire: () => {
+    const low = band(() => 240, 0.7),
+      high = band(() => 2600, 1.2);
+    let spark = 0;
+    return make(4, (_, u) => {
+      if (rnd() > 0.9997) spark = 1;
+      spark *= 0.9975;
+      return (low(u) * 0.35 + high(u) * spark * 1.6) * swell(u);
+    });
+  },
+  wind: () => {
+    const n = band((u) => 420 + 260 * sin(u * 9) + 120 * sin(u * 23), 3);
+    return make(4, (_, u) => n(u) * (0.65 + 0.35 * sin(u * 11)) * swell(u) * 0.5);
+  },
+  rain: () => {
+    const n = band(() => 5200, 0.6),
+      drop = band(() => 1700, 5);
+    let hit = 0;
+    return make(4, (_, u) => {
+      if (rnd() > 0.9985) hit = 1;
+      hit *= 0.992;
+      return (n(u) * 0.3 + drop(u) * hit * 0.5) * swell(u);
+    });
+  },
+  waves: () => {
+    const n = band((u) => 380 + 1500 * hum(min(1, u * 1.4)) ** 2, 0.6);
+    return make(5, (_, u) => n(u) * hum(u ** 0.7) ** 2 * 0.7);
+  },
+  heartbeat: () => {
+    const beat = (t) => (t < 0 ? 0 : sin(2 * PI * (52 * t + 1.2 * (1 - exp(-t * 30)))) * decay(t, 16));
+    return make(2.6, (t) => [0, 0.9, 1.8].reduce((v, a) => v + beat(t - a) + 0.7 * beat(t - a - 0.28), 0));
+  },
   // Games
   blip: () => make(0.09, (t) => square(2 * PI * (t < 0.04 ? 660 : 990) * t) * 0.56),
   jump: () => {
@@ -228,6 +262,7 @@ export function sound(name, dir) {
 
 // What a style plays for: item (something appears), hit (the key number), scene (a cut), open (the first frame).
 const DEFAULTS = { item: 'pop', hit: 'ding', scene: 'whoosh', open: null, click: 'click', key: 'key' };
+export const known = (name, dir) => name in KIT || name in DEFAULTS || fs.existsSync(path.resolve(dir, name));
 export const styled = (name, sounds = {}) => (name in DEFAULTS ? { ...DEFAULTS, ...sounds }[name] : name);
 
 /**

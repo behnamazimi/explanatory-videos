@@ -452,6 +452,9 @@ pre .n {
 }
 .scene svg text {
   font-family: var(--font-b);
+}
+/* Only where the drawing sets no color itself. */
+:where(.scene svg text:not([fill], g[fill]:not([fill="none"]) *)) {
   fill: var(--fg);
 }
 .screen-scene {

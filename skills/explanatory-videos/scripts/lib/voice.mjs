@@ -95,16 +95,21 @@ export function alignWords(text, timed, dur) {
 }
 
 // Voice every beat. Each line is cached, so only changed lines cost credits.
+// A draft never voices anything: it uses the lines that are there, and estimates the others.
 export async function voiceBeats(spec, dir, cache, draft, style = {}) {
-  draft ||= spec.voice === 'none' || !spec.beats.some((b) => b.say?.trim());
-  const cfg = draft ? { provider: 'none' } : voiceConfig(spec.voice);
+  const silent = spec.voice === 'none' || !spec.beats.some((b) => b.say?.trim());
+  draft ||= silent;
+  const cfg = draft
+    ? typeof spec.voice === 'object'
+      ? { ...spec.voice }
+      : { provider: spec.voice || 'none' }
+    : voiceConfig(spec.voice);
   const mod = draft ? null : await provider(cfg.provider, dir);
   const chosen = !!cfg.id;
-  if (!draft && !chosen && mod.defaultVoice && cfg.provider !== 'kokoro') {
-    const saved = path.join(cache, `voice-${path.basename(cfg.provider)}.json`);
-    if (!fs.existsSync(saved)) fs.writeFileSync(saved, JSON.stringify(await mod.defaultVoice()));
-    cfg.id = readJson(saved).id;
-  }
+  const saved = path.join(cache, `voice-${path.basename(cfg.provider || 'none')}.json`);
+  if (!chosen && mod?.defaultVoice && !fs.existsSync(saved))
+    fs.writeFileSync(saved, JSON.stringify(await mod.defaultVoice()));
+  if (!chosen && fs.existsSync(saved)) cfg.id = readJson(saved).id;
   // Each style has its own narrator. Built-in voices are picked here; for other services the note says who fits.
   const role = style.voice || {};
   if (cfg.provider === 'kokoro') cfg.id ||= role.kokoro;
@@ -112,9 +117,10 @@ export async function voiceBeats(spec, dir, cache, draft, style = {}) {
   // `who` on a beat picks another speaker, from the video's own "cast" or the style's.
   const lineCfg = (b) => {
     const id = b.who && (spec.cast?.[b.who] || (cfg.provider === 'kokoro' && role.cast?.[b.who]));
-    return id ? { ...cfg, ...(typeof id === 'string' ? { id } : id) } : cfg;
+    return { ...cfg, ...(typeof id === 'string' ? { id } : id), ...(b.tone && { tone: b.tone }) };
   };
-  let chars = 0;
+  let chars = 0,
+    guessed = 0;
   const out = [];
   for (const b of spec.beats) {
     const text = (b.say || '').trim();
@@ -122,14 +128,16 @@ export async function voiceBeats(spec, dir, cache, draft, style = {}) {
       out.push({ dur: 0, words: [], samples: null });
       continue;
     }
-    if (draft) {
-      const dur = Math.max(0.8, text.length / 14.5 / cfg.speed);
+    const line = lineCfg(b),
+      base = path.join(cache, `say-${hash([line, text])}`);
+    if (draft && (silent || !fs.existsSync(`${base}.json`))) {
+      const dur = Math.max(0.8, text.length / 14.5 / line.speed);
       out.push({ dur, words: estimate(text, 0, dur), samples: null });
+      guessed++;
       continue;
     }
-    const base = path.join(cache, `say-${hash([lineCfg(b), text])}`);
     if (!fs.existsSync(`${base}.json`)) {
-      const r = await mod.synth(text, lineCfg(b));
+      const r = await mod.synth(text, line);
       fs.writeFileSync(`${base}.audio`, r.audio);
       fs.writeFileSync(`${base}.json`, JSON.stringify(r.words || null));
       chars += text.length;
@@ -152,7 +160,11 @@ export async function voiceBeats(spec, dir, cache, draft, style = {}) {
   }
   return {
     voices: out,
-    label: draft ? 'none (timing estimated)' : `${path.basename(cfg.provider)} ${cfg.id || ''}`.trim(),
+    label: guessed
+      ? `timing estimated${guessed < spec.beats.filter((b) => b.say?.trim()).length ? ` for ${guessed} of the lines` : ''}`
+      : silent
+        ? 'none'
+        : `${path.basename(cfg.provider)} ${cfg.id || ''}`.trim(),
     wanted: !draft && !chosen && cfg.provider !== 'kokoro' ? role.about : null,
     chars,
   };

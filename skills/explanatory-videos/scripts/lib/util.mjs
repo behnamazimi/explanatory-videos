@@ -26,7 +26,13 @@ function inside(dir, parents) {
   const real = fs.realpathSync(dir);
   return parents.some((p) => fs.existsSync(p) && !path.relative(fs.realpathSync(p), real).startsWith('..'));
 }
-const temporary = (dir) => inside(dir, [os.tmpdir(), '/tmp']);
+// A folder the user keeps, and not one that belongs to the system or to an app and may be cleared.
+export function lasting(dir) {
+  if (inside(dir, [os.tmpdir(), '/tmp', HOME])) return false;
+  const [top, next = ''] = path.relative(fs.realpathSync(os.homedir()), fs.realpathSync(dir)).split(path.sep);
+  if (top === 'Library') return /^(Mobile Documents|CloudStorage)$/.test(next); // iCloud, Dropbox and others
+  return top !== 'AppData' && !/^\.[^.]/.test(top);
+}
 
 // Where the user will look for the finished video: the folder they work in, or else Downloads.
 export function saveFolder(cwd = process.cwd()) {
@@ -34,15 +40,15 @@ export function saveFolder(cwd = process.cwd()) {
   const nowhere = [home, path.parse(cwd).root].some((d) => path.relative(d, cwd) === '');
   try {
     fs.accessSync(cwd, fs.constants.W_OK);
-    if (!nowhere && !temporary(cwd) && !inside(cwd, [HOME])) return cwd;
+    if (!nowhere && lasting(cwd)) return cwd;
   } catch {} // read-only
   const downloads = path.join(home, 'Downloads');
   return fs.existsSync(downloads) ? downloads : home;
 }
 
-// Copy `<base>.mp4` and `.srt` out of a temporary folder, never over an existing file.
+// Copy `<base>.mp4` and `.srt` out of a folder that won't last, never over an existing file.
 export function deliver(base, title, to) {
-  if (!to && !temporary(path.dirname(base))) return `${base}.mp4`;
+  if (!to && lasting(path.dirname(base))) return `${base}.mp4`;
   const dir = path.resolve(to || saveFolder());
   fs.mkdirSync(dir, { recursive: true });
   const name = (title || '')
@@ -249,12 +255,14 @@ export const norm = (s) =>
     .toLowerCase()
     .normalize('NFKC')
     .replace(/[^\p{L}\p{N}]+/gu, '');
-// First time (s) at which `phrase` is spoken, at or after `from`. Undefined when absent.
+// First time (s) at which `phrase` is spoken, at or after `from`. Undefined when absent. "snap#2" is the second time.
 export function findCue(words, phrase, from = -1) {
-  const want = String(phrase).split(/\s+/).map(norm).filter(Boolean);
+  const [, text, nth] = /^(.*\S)#(\d+)$/.exec(phrase) || [0, String(phrase), 1];
+  const want = text.split(/\s+/).map(norm).filter(Boolean);
   if (!want.length) return undefined;
+  let left = +nth;
   for (let i = 0; i + want.length <= words.length; i++) {
-    if (words[i].start >= from && want.every((w, k) => norm(words[i + k].word) === w)) return words[i].start;
+    if (words[i].start >= from && want.every((w, k) => norm(words[i + k].word) === w) && !--left) return words[i].start;
   }
   return undefined;
 }

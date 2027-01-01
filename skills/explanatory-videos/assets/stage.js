@@ -215,10 +215,29 @@
     },
   };
 
+  // "snap#2" is the second time the voice says "snap".
   function findCue(words, phrase, from) {
-    const want = String(phrase).split(/\s+/).map(norm).filter(Boolean);
+    const [, text, nth] = /^(.*\S)#(\d+)$/.exec(phrase) || [0, String(phrase), 1];
+    const want = text.split(/\s+/).map(norm).filter(Boolean);
+    let left = +nth;
     for (let i = 0; want.length && i + want.length <= words.length; i++)
-      if (words[i].start >= from && want.every((w, k) => norm(words[i + k].word) === w)) return words[i].start;
+      if (words[i].start >= from && want.every((w, k) => norm(words[i + k].word) === w) && !--left)
+        return words[i].start;
+  }
+  const moves = (e) => getComputedStyle(e).animationName !== 'none';
+  // Stretches of more than a few seconds in which nothing new comes on screen.
+  function still(sc, busy) {
+    const from = sc.lines?.[0]?.start ?? sc.start,
+      clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    let t = from;
+    for (const [a, z] of [...busy.sort((x, y) => x[0] - y[0]), [sc.end, sc.end]]) {
+      const first = t === from && a < sc.end;
+      if (a - t > (first ? 2.4 : 4.5))
+        problems.push(
+          `beat ${sc.n}: nothing new on screen for ${(a - t).toFixed(1)}s, from ${clock(t)}; show or name something sooner`,
+        );
+      t = Math.max(t, z);
+    }
   }
   // When should this appear? Its cue, else where the voice says it, else its longest word.
   function guess(words, text, from) {
@@ -263,10 +282,6 @@
       if (c.e.count) c.e.count.at = c.at;
       if (c.kind !== 'none') events.push({ t: c.at, name: c.kind || 'item', gain: c.kind === 'hit' ? 0.7 : 1 });
     });
-    sc.wait =
-      cues.length && !['stat', 'title'].includes(sc.layout)
-        ? Math.min(...cues.map((c) => c.at)) - (sc.lines?.[0]?.start ?? sc.start)
-        : 0;
     events.push({ t: i ? sc.start - 0.2 : 0.05, name: i ? 'scene' : 'open' });
     sc.steps = cues.filter((c) => c.e.classList.contains('step'));
     sc.counts = cues.filter((c) => c.e.count).map((c) => c.e);
@@ -288,11 +303,23 @@
       box.style.height = `${w / r}px`;
       return;
     }
+    // Looked at before the style takes the drawing apart.
+    const idle = [...s.querySelectorAll('[data-cue]')].filter(
+      (e) => ![e, ...e.querySelectorAll('*')].some((x) => x.matches('.in,.draw') || moves(x)),
+    );
+    const busy = cues.map((c) => [c.at, c.at + (+c.e.dataset.grow || 0.8)]);
+    for (const a of s.getAnimations({ subtree: true })) {
+      const { delay, endTime } = a.effect.getComputedTiming();
+      busy.push([sc.start + delay / 1000, sc.start + endTime / 1000]);
+    }
     S.ready?.(sc, K, cues);
-    if (sc.wait > 2.4 && (!sc.draw || b.html))
-      problems.push(
-        `beat ${sc.n}: nothing new on screen for ${sc.wait.toFixed(1)}s, show or name the first thing sooner`,
-      );
+    for (const x of strokes) if (x.sc === sc) busy.push([x.from, x.to]);
+    if (!sc.traced)
+      for (const e of idle)
+        problems.push(
+          `beat ${sc.n}: the part that waits for "${e.dataset.cue}" is there from the start, give it class="in"`,
+        );
+    if (!b.js && !['stat', 'title'].includes(sc.layout) && (!sc.draw || b.html)) still(sc, busy);
     if (s.classList.contains('full')) return;
     // Fill the screen, then shrink until nothing spills over.
     let f = T.fill || 1.35;
@@ -393,7 +420,13 @@
           (b.y + b.height - view[1]) / view[3],
           (b.y + b.height / 2 - view[1]) / view[3],
         ];
-      const live = !!g.querySelector('text,.in,.draw,[data-cue],.live') || g.matches('text,.live,.draw');
+      const enters = g.classList.contains('in');
+      g.classList.remove('in');
+      // What moves by itself can't be painted once.
+      const live =
+        !!g.querySelector('text,.in,.draw,[data-cue],.live') ||
+        g.matches('text,.live,.draw') ||
+        [g, ...g.querySelectorAll('*')].some(moves);
       const e = live ? document.createElementNS('http://www.w3.org/2000/svg', 'svg') : document.createElement('canvas');
       const x = {
         e,
@@ -401,7 +434,7 @@
         live,
         origin,
         at: Number.parseFloat(g.style.getPropertyValue('--at')) || 0,
-        enters: g.classList.contains('in'),
+        enters,
         data: { ...g.dataset },
       };
       e.setAttribute('class', `sheet-layer${live ? ' live' : ''}`);
@@ -409,10 +442,8 @@
       if (live) {
         e.setAttribute('viewBox', view.join(' '));
         e.innerHTML = shared;
-        g.classList.remove('in');
         e.append(g);
       } else {
-        g.classList.remove('in');
         x.src = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${view.join(' ')}" width="${Math.round(box[0] * (1 + 2 * pad))}" height="${Math.round(box[1] * (1 + 2 * pad))}">${shared}${flat(new XMLSerializer().serializeToString(g))}</svg>`;
       }
       // How far this sheet has come in (0 to 1), and its clip while a strip with data-grow is pulled out.
@@ -485,6 +516,7 @@
   const strokes = [];
   function trace(sc, cues, { line: lineSound, text: textSound, speed = 1 }) {
     if (sc.layout === 'screen') return;
+    sc.traced = true;
     const at = new Map(cues.map((c) => [c.e, c.at]));
     const groups = new Map();
     const items = sc.el.querySelectorAll(

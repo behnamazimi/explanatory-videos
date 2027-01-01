@@ -1,6 +1,6 @@
 # Explanatory Videos Skill
 
-This free skill shows your coding agent how to make explainer videos. You say what you want explained and approve the script. The agent then makes a narrated video with music and subtitles.
+This free skill shows your coding agent how to make explainer videos. You say what you want explained. The agent writes the script and makes a narrated video with music and subtitles.
 
 [![One frame from each of the 12 styles. Opens the website with all 12 videos.](website/public/media/styles.jpg)](https://explanatory-videos.pages.dev)
 
@@ -28,9 +28,9 @@ For example: "Make a video about how vaccines work."
 
 The agent can also record a web app. Give it the web address and say what to show.
 
-### 3. Approve the script
+### 3. Check the script, if you like
 
-The agent asks about style, length, size and voice, then shows you every line of the script. Ask for any changes you want. The agent makes the video after you say yes.
+The agent asks about style, length, size and voice, and if you want to check the script and hear the voice first. If you do, ask for any changes before it draws the video. Otherwise it goes straight on.
 
 ## Good to know
 

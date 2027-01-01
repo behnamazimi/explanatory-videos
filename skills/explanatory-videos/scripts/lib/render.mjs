@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { play } from './music.mjs';
 import { clip, record } from './record.mjs';
-import { mix } from './sfx.mjs';
+import { known, mix } from './sfx.mjs';
 import {
   decode,
   fail,
@@ -66,7 +66,8 @@ export async function plan(spec, voices, dir, cache) {
   const scenes = [],
     events = [],
     said = [],
-    beats = [];
+    beats = [],
+    problems = [];
   for (const [i, beat] of spec.beats.entries())
     for (const b of [beat, ...(beat.panels || [])]) {
       if (!/^[^<\n]+\.(html|svg)$/.test(b.html || '')) continue;
@@ -137,13 +138,12 @@ export async function plan(spec, voices, dir, cache) {
       sc.lines.push({ start: start + LEAD, end: start + LEAD + v.dur, words, beat });
       said.push(words);
       for (const [name, cue] of beat.sfx || []) {
-        const at =
-          cue == null
-            ? start + 0.1
-            : typeof cue === 'number'
-              ? start + cue
-              : (findCue(words, cue) ?? fail(`Beat ${k + 1}: the voice never says "${cue}"`));
-        events.push({ t: at, name, asked: true });
+        const secs = /^\d+(\.\d+)?$/.test(cue) ? start + +cue : undefined,
+          at = cue == null ? start + 0.1 : typeof cue === 'number' ? secs : (findCue(words, cue) ?? secs);
+        // A video without one of its sounds is better than no video.
+        if (at == null) problems.push(`beat ${k + 1}: no "${name}" sound, the voice never says "${cue}"`);
+        else if (!known(name, dir)) problems.push(`beat ${k + 1}: there is no sound "${name}"`);
+        else events.push({ t: at, name, asked: true });
       }
       beats.push({ n: k + 1, start, end: (t = start + len), voiceAt: start + LEAD });
       sc.end = t;
@@ -154,6 +154,7 @@ export async function plan(spec, voices, dir, cache) {
     scenes,
     events,
     beats,
+    problems,
     total: t,
     chunks: chunk(said),
     subtitles: spec.subtitles ?? style.subtitles ?? 'top',
@@ -286,13 +287,20 @@ function song(file, total) {
   return out;
 }
 
-// One picture with a late frame of every beat: enough to judge the whole video.
-export async function sheet(st, beats, file) {
-  const cell = st.width > st.height ? 480 : 270,
-    cols = st.width > st.height ? 3 : 5;
+// An early and a late frame of every beat: enough to judge the whole video.
+export const ends = (beats) =>
+  beats.flatMap((b) => [
+    { n: b.n, at: Math.min(b.voiceAt + 0.45, (b.start + b.end) / 2) },
+    { n: b.n, at: Math.max(b.start, b.end - 0.45) },
+  ]);
+// Twelve frames of one beat, to see it move.
+export const strip = (b) =>
+  Array.from({ length: 12 }, (_, i) => ({ n: b.n, at: b.start + ((b.end - b.start) * (i + 0.5)) / 12 }));
+export async function sheet(st, moments, file) {
+  const cell = st.width > st.height ? 400 : 270,
+    cols = st.width > st.height ? 4 : 6;
   const shots = [];
-  for (const b of beats)
-    shots.push({ n: b.n, at: b.start, src: (await st.shot(Math.max(b.start, b.end - 0.45))).toString('base64') });
+  for (const m of moments) shots.push({ ...m, src: (await st.shot(m.at)).toString('base64') });
   const p = await st.browser.newPage({ viewport: { width: cell * Math.min(cols, shots.length), height: 100 } });
   await p.setContent(
     `<style>body{margin:0;display:grid;grid-template-columns:repeat(${Math.min(cols, shots.length)},${cell}px);font:12px sans-serif;background:#222;color:#fff}img{width:100%;display:block}p{margin:2px 6px}</style>${shots.map((s) => `<div><p>${s.n} @ ${s.at.toFixed(1)}s</p><img src="data:image/jpeg;base64,${s.src}"></div>`).join('')}`,
@@ -347,9 +355,9 @@ export async function encode(spec, timeline, voices, events, dir, cache, out, on
         '-crf',
         '17',
         '-maxrate', // film grain would otherwise make huge files
-        '16M',
+        '8M',
         '-bufsize',
-        '32M',
+        '16M',
         '-vf',
         'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
         '-colorspace',

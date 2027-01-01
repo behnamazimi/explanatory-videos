@@ -3,15 +3,18 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { look, open, record } from './lib/record.mjs';
-import { encode, plan, sheet, srt, stage, styleFiles } from './lib/render.mjs';
+import { encode, ends, plan, sheet, srt, stage, strip, styleFiles } from './lib/render.mjs';
 import { styled } from './lib/sfx.mjs';
 import {
   advice,
   deliver,
   fail,
+  ffmpeg,
+  lasting,
   loadEnv,
   missing,
   newFolder,
+  RATE,
   readJson,
   setup,
   setupNote,
@@ -24,8 +27,10 @@ nv new                        make a temporary folder to work in, and list the v
 nv key <murf|elevenlabs>      open the file where the user pastes their key
 nv look <url|video.json>      list clickable things on the page (after running all "do" steps)
 nv login <url> [auth.json]    let the user sign in by hand, save the session
-nv voices <provider> [filter] list voices
-nv draft <video.json>         free preview: contact sheet only, no voice
+nv voices <provider> [words]  list the voices that match all the words
+nv voice <video.json>         record the narration, before there are any pictures
+nv draft <video.json>         free preview: two frames of every beat
+nv strip <video.json> <beat>  twelve frames of one beat, to check how it moves
 nv still <video.json> <beat>  one full-size frame
 nv build <video.json> [folder] final video and subtitles, saved in that folder or where the user will look`;
 
@@ -54,8 +59,8 @@ async function prepare(file, draft) {
   return { ...p, ...v, timeline, style };
 }
 
-function report({ timeline, voices, label, chars, wanted }, st) {
-  const notes = [...st.info.problems, ...st.errors.map((e) => `page error: ${e}`)];
+function report({ timeline, voices, label, chars, wanted }, st, title = 'Fix') {
+  const notes = [...timeline.problems, ...st.info.problems, ...st.errors.map((e) => `page error: ${e}`)];
   timeline.beats.forEach((b, i) => {
     const v = voices[i],
       wpm = v.samples && v.words.length > 5 ? (v.words.length / v.dur) * 60 : 0;
@@ -67,9 +72,13 @@ function report({ timeline, voices, label, chars, wanted }, st) {
   console.log(
     `${timeline.total.toFixed(1)}s, ${timeline.beats.length} beats, voice: ${label}${chars ? `, ${chars} new characters voiced` : ''}`,
   );
+  cast(wanted);
+  console.log(notes.length ? `${title}:\n- ${[...new Set(notes)].join('\n- ')}` : 'No problems found.');
+}
+
+function cast(wanted) {
   if (wanted)
     console.log(`This style's narrator: ${wanted}. To cast one, list voices with nv voices and set "voice".id.`);
-  console.log(notes.length ? `Fix:\n- ${[...new Set(notes)].join('\n- ')}` : 'No problems found.');
 }
 
 const commands = {
@@ -135,12 +144,12 @@ const commands = {
     await rig.browser.close();
     console.log(`Saved ${file}. It holds a live session: keep it out of git.`);
   },
-  async voices(name, filter = '') {
+  async voices(name, ...words) {
     loadEnv(process.cwd());
     const cfg = voiceConfig(name),
       mod = await provider(cfg.provider, process.cwd());
-    const all = (await mod.voices(filter)).filter((v) =>
-      `${v.id} ${v.about}`.toLowerCase().includes(filter.toLowerCase()),
+    const all = (await mod.voices(words[0] || '')).filter((v) =>
+      words.every((w) => `${v.id} ${v.about}`.toLowerCase().includes(w.toLowerCase())),
     );
     console.log(
       all
@@ -149,12 +158,46 @@ const commands = {
         .join('\n') + (all.length > 25 ? `\n(+${all.length - 25} more, add a filter)` : ''),
     );
   },
+  async voice(file) {
+    const { spec, dir, cache, base } = await read(file);
+    const style = styleFiles(spec.style || 'clean', dir).data;
+    const v = await voiceBeats(spec, dir, cache, false, style);
+    const lead = style.lead ?? 0.25,
+      pad = lead + (style.gap ?? 0.35);
+    const parts = [];
+    let total = style.intro || 0;
+    v.voices.forEach((x, i) => {
+      const b = spec.beats[i],
+        len = (x.samples ? x.dur + pad : (b.time ?? 2.5)) + (b.hold || 0);
+      total += len;
+      if (!x.samples) return;
+      console.log(`${i + 1}  ${x.dur.toFixed(1)}s  ${b.say}`);
+      parts.push(x.samples, new Float32Array(Math.round(pad * RATE)));
+    });
+    if (!parts.length) fail('There are no lines to voice');
+    const pcm = Buffer.concat(parts.map((a) => Buffer.from(a.buffer, a.byteOffset, a.byteLength)));
+    const out = `${base}-voice.m4a`;
+    ffmpeg(['-f', 'f32le', '-ar', String(RATE), '-ac', '1', '-i', '-', '-af', 'loudnorm=I=-16:TP=-1.5', out], pcm);
+    console.log(
+      `Voice: ${v.label}, ${v.chars} new characters voiced. The video will be about ${Math.round(total)}s, pauses included.`,
+    );
+    cast(v.wanted);
+    console.log(`Narration: ${out}`);
+  },
   async draft(file) {
     const p = await prepare(file, true),
       st = await stage(p.spec, p.timeline, p.dir);
-    await sheet(st, p.timeline.beats, `${p.base}-sheet.jpg`);
+    await sheet(st, ends(p.timeline.beats), `${p.base}-sheet.jpg`);
     report(p, st);
     console.log(`${p.base}-sheet.jpg`);
+    await st.browser.close();
+  },
+  async strip(file, n) {
+    const p = await prepare(file, true),
+      b = p.timeline.beats[n - 1] || fail(`There is no beat ${n}`),
+      st = await stage(p.spec, p.timeline, p.dir);
+    await sheet(st, strip(b), `${p.base}-${n}-strip.jpg`);
+    console.log(`${p.base}-${n}-strip.jpg`);
     await st.browser.close();
   },
   async still(file, n) {
@@ -169,7 +212,7 @@ const commands = {
   async build(file, folder) {
     const p = await prepare(file, false),
       st = await stage(p.spec, p.timeline, p.dir);
-    await sheet(st, p.timeline.beats, `${p.base}-sheet.jpg`);
+    await sheet(st, ends(p.timeline.beats), `${p.base}-sheet.jpg`);
     await st.browser.close();
     const all = [...p.timeline.events, ...st.info.events]
       .filter((e) => p.spec.sfx !== false || e.asked)
@@ -183,8 +226,11 @@ const commands = {
       }
     });
     fs.writeFileSync(`${p.base}.srt`, srt(p.timeline.chunks));
-    report(p, st);
-    console.log(`Video: ${deliver(p.base, p.spec.title, folder)}\nSheet: ${p.base}-sheet.jpg`);
+    report(p, st, 'The video is ready. Could be better');
+    const video = deliver(p.base, p.spec.title, folder);
+    console.log(`Video: ${video}\nSheet: ${p.base}-sheet.jpg`);
+    if (!lasting(path.dirname(video)))
+      console.log('That folder may be cleared. Build without naming a folder to save in Downloads.');
   },
 };
 

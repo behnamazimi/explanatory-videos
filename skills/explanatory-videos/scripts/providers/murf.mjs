@@ -37,6 +37,8 @@ export async function voices() {
   const list = await (await ok(await fetch(`${API}/voices`, { headers: headers() }))).json();
   return list.map((v) => ({
     id: v.voiceId,
-    about: [v.displayName, v.gender, v.accent, (v.availableStyles || []).join('/')].join(' '),
+    about: [v.displayName, v.gender, v.accent, v.availableStyles?.length && `tones: ${v.availableStyles.join(', ')}`]
+      .filter(Boolean)
+      .join(' '),
   }));
 }
