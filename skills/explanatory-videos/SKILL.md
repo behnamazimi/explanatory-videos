@@ -4,7 +4,7 @@ description: Turns one idea into a finished explanatory video with narration, mu
 compatibility: Any agent that can run shell commands. Works on macOS, Windows and Linux with internet access. Asks before downloading what it needs.
 license: MIT
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # Explanatory Videos
