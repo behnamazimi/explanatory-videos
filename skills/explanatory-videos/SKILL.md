@@ -4,7 +4,7 @@ description: Turns one idea into a finished explanatory video with narration, mu
 compatibility: Any agent that can run shell commands. Works on macOS, Windows and Linux with internet access. Asks before downloading what it needs.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Explanatory Videos
@@ -25,7 +25,7 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
    If they said to just make it, or can't answer, choose yourself and say what you chose.
 3. **Get the facts right.** Look up what you aren't sure of. Don't invent numbers.
 4. **Read the style's guide**, `references/styles/<name>.md`, and only that one. A style is a different kind of video, not a color theme: it has its own scenes, way of speaking, narrator, sounds and music.
-5. **Write the narration**, in that style's way of speaking, about 2.3 words a second.
+5. **Write the narration**, in that style's way of speaking, about 2.3 words a second. Write it to be spoken: contractions, long and short sentences mixed, commas where a person would breathe. Flat sentences sound robotic in any voice.
 6. **Record it:** save the lines as `video.json` in the temporary folder and run `nv voice <folder>/video.json`. It gives the real timing and a sound file, and the build won't voice those lines again. If they asked to check first, give them that file and every line with a few words on what is on screen, and change it until they agree. Otherwise go on. Skip this without narration.
 7. **Add the pictures** to `video.json`, with your drawings beside it. Write them all in one go, and run the draft in the same command. Draw what returns in several scenes once, and reuse it (`"parts"`, in `references/custom-scenes.md`). Plan only sounds that exist (see below). If they want to keep the working files, use a folder of theirs instead.
 8. **Draft:** `nv draft <folder>/video.json`. It is free and gives a sheet with an early and a late frame of every beat, and a list of problems. Look, fix everything you see in one go, and draft again. Check a beat that moves with `nv strip <folder>/video.json <beat>`. If you can't view images, rely on the list and ask the user to look.
@@ -105,7 +105,7 @@ Name one with `"layout"` if its fields don't make it clear. Items are strings or
 
 All three are on and match the style. To change them:
 
-- `"voice"`: `"murf"`, `"elevenlabs"` or `"kokoro"` (free, local), as the user chose; a video with narration doesn't build without it. Keys (`MURF_API_KEY`, `ELEVENLABS_API_KEY`) go in `~/.explanatory-videos/.env`, or in a `.env` in the user's folder; never ask for them in chat. The build report says what narrator the style wants: find one with `nv voices murf british`, then set `{"provider": "murf", "id": "...", "speed": 1.05}`. Murf voices have tones, such as Sad or Conversational, listed with each voice: set `"tone"` there for all lines, or on a beat for one. Several speakers: `"who": "dad"` on a beat and `"cast": {"dad": "voice-id"}`. Other services: `references/voice-adapter.md`.
+- `"voice"`: `"murf"`, `"elevenlabs"` or `"kokoro"` (free, local), as the user chose; a video with narration doesn't build without it. Keys (`MURF_API_KEY`, `ELEVENLABS_API_KEY`) go in `~/.explanatory-videos/.env`, or in a `.env` in the user's folder; never ask for them in chat. Every style brings its own narrator for Murf and the free voice; for ElevenLabs the build report says who fits. To cast another, find one with `nv voices murf british`, then set `{"provider": "murf", "id": "...", "speed": 1.05}`. Murf voices have tones, such as Sad or Conversational, listed with each voice: set `"tone"` there for all lines, or on a beat where the feeling changes. Once or twice a video is enough. Several speakers: `"who": "dad"` on a beat and `"cast": {"dad": "voice-id"}`. Other services: `references/voice-adapter.md`.
 - `"music"`: `false`, or a path to a file the user may use.
 - `"sfx"`: `false`, or on a beat `[["ding", "gas"]]` to play one on a word. `hit` is the style's sound for the key moment; the end of the video gets it if nothing else did. Kit: `click key pop tick glass whoosh air success error ding thud slam boom riser shimmer pow zip marker paper page tap stamp type beep plot reel gong coin jump win blip bump send receive snap scribble wipe boot lever fire wind rain waves heartbeat`, or a file. `"snap#2"` is the second time the voice says "snap", here and in any cue.
 - `"subtitles"`: `top`, `bottom` or `off`. Styles that show the words themselves leave them off. The `.srt` is written either way.

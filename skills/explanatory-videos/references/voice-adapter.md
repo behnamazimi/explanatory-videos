@@ -19,7 +19,7 @@ export async function synth(text, { id, speed = 1 }) {
 
 - `audio` is a Buffer in any format ffmpeg reads.
 - `words` is `[{word, start, end}]` in seconds, or `null` to estimate from word length. Estimates are close for short lines. If the subtitles drift, get real timings by transcribing the audio, for example with Whisper.
-- Any extra field in `voice` is passed to `synth`.
+- Any extra field in `voice` is passed to `synth`. `before` and `after` hold the same speaker's lines around this one, for services that use them to keep the delivery connected.
 - Optional: `export async function voices(filter)` returning `[{id, about}]`, for the `voices` command.
 - The key goes in `.env`. Ask the user to add it themselves.
 

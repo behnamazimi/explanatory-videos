@@ -10,7 +10,13 @@ Put up to three files next to `video.json` and use `"style": "my-style"`. Begin 
 {
   "gap": 0.4,
   "subtitles": "bottom",
-  "voice": { "about": "tired detective, low and close", "kokoro": "am_onyx", "speed": 0.95, "fx": "lowpass=f=5000" },
+  "voice": {
+    "about": "tired detective, low and close",
+    "kokoro": "am_onyx",
+    "murf": { "id": "en-US-daniel", "tone": "Storytelling" },
+    "speed": 0.95,
+    "fx": "lowpass=f=5000"
+  },
   "sounds": { "item": "tap", "hit": "boom", "scene": "whoosh", "open": null },
   "music": {
     "bpm": 90,
@@ -22,7 +28,7 @@ Put up to three files next to `video.json` and use `"style": "my-style"`. Begin 
 }
 ```
 
-- `gap` is the pause between beats; `about` tells which narrator to look for in Murf or ElevenLabs; `fx` is an ffmpeg audio filter.
+- `gap` is the pause between beats; `about` tells which narrator to look for in Murf or ElevenLabs; `murf` and `kokoro` are its narrators there; `fx` is an ffmpeg audio filter. Keep echo out of it: it makes a voice sound like a machine.
 - `sounds` are played when something appears, on the key moment, on a cut and at the start.
 - Voice, music and sounds are balanced for you. `gain` only sets the tune against its ambience.
 - A music part is an instrument, 16 steps per bar and a volume. Digits are notes of the bar's chord, `x` a hit, `.` a rest, `|` the next bar. Instruments: `pluck marimba bells piano honky square lead bass synth pad drone kick snare clap hat brush tock`. Ambience: `projector hum wind vinyl`, or with a volume `["wind", 0.5]`.
