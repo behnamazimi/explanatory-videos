@@ -24,25 +24,16 @@ The command needs Node.js 22.20 or later. If you don't have it, ask your agent:
 
 ### 2. Ask for a video
 
-For example: "Make a video about how vaccines work."
+For example: "Make a video about how vaccines work." The agent asks a few questions first, such as style, length and voice.
 
-The agent can also record a web app. Give it the web address and say what to show.
-
-### 3. Check the script, if you like
-
-The agent asks about style, length, size and voice, and if you want to check the script and hear the voice first. If you do, ask for any changes before it draws the video. Otherwise it goes straight on.
+It can also record a web app. Give it the web address and say what to show.
 
 ## Good to know
 
 - **Cost.** The skill is free. Making a video counts toward your agent's normal usage. Murf and ElevenLabs voices also use your credits with those services.
-- **Voice.** Kokoro is free and runs on your computer. Murf and ElevenLabs need your own API key.
-- **Keys.** Ask the agent to open `~/.explanatory-videos/.env`. Paste your key there as `MURF_API_KEY=...` or `ELEVENLABS_API_KEY=...`. Never paste a key in the chat.
+- **Voice.** Kokoro is free and runs on your computer. Murf and ElevenLabs need your own API key, and the agent asks you to set it when it's needed.
 - **Downloads.** The first video needs a browser and ffmpeg. Kokoro adds about 600 MB. The agent asks before it downloads anything.
 - **Files.** You get an MP4 in landscape, vertical or square, and a separate subtitle file. The agent saves both in the folder you are in, or in Downloads.
-
-## Change the skill
-
-The skill is in `skills/explanatory-videos/`. People install only that folder. The website is in `website/`, and the tests for both are in `tests/`. Read `AGENTS.md` before you change anything.
 
 ## License
 
