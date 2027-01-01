@@ -43,8 +43,9 @@ async function build(name) {
   const at = /^Folder: (.+)$/m.exec(started.stdout)?.[1] || '';
   fs.cpSync(path.join(ROOT, 'website/samples'), at, { recursive: true });
   const file = path.join(at, `${name}.json`);
-  const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
-  fs.writeFileSync(file, JSON.stringify({ ...spec, voice: { ...spec.voice, provider: 'kokoro' } }));
+  // The samples are cast with voices that need a key.
+  const spec = { ...JSON.parse(fs.readFileSync(file, 'utf8')), voice: 'kokoro', cast: undefined };
+  fs.writeFileSync(file, JSON.stringify(spec));
   const { stdout } = await nv('build', file);
   assert.match(stdout, /No problems found/, stdout);
   const video = /^Video: (.+)$/m.exec(stdout)?.[1] || '';
@@ -61,7 +62,7 @@ async function build(name) {
 
   // A new sound must not render the whole video again, nor change its length.
   spec.beats.at(-1).sfx = [['ding', '0.5']];
-  fs.writeFileSync(file, JSON.stringify({ ...spec, voice: { ...spec.voice, provider: 'kokoro' } }));
+  fs.writeFileSync(file, JSON.stringify(spec));
   const again = (await nv('build', file)).stdout;
   assert.match(again, /Rendered 0 of \d+ scenes/, again);
   const second = /^Video: (.+)$/m.exec(again)?.[1] || '';

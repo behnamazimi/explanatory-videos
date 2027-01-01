@@ -9,12 +9,12 @@
     "about": "two natural adult voices in a real conversation; set them in \"cast\" by the names used in \"who\"",
     "kokoro": "am_michael",
     "murf": {
-      "id": "en-US-zion",
+      "id": "en-US-marcus",
       "tone": "Conversational",
       "cast": {
-        "me": "en-US-zion",
+        "me": "en-US-marcus",
         "dad": "en-US-wayne",
-        "mom": "en-US-daisy",
+        "mom": "en-US-josie",
         "friend": "en-US-cooper",
         "expert": "en-UK-hazel"
       }

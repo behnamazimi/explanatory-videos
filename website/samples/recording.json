@@ -1,6 +1,6 @@
 {
   "style": "clean",
-  "voice": "kokoro",
+  "voice": "murf",
   "beats": [
     {
       "say": "Taskly adds a task without leaving the page.",

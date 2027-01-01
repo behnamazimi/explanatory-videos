@@ -35,6 +35,10 @@ export async function synth(text, voice) {
     if (plain.ok) console.log(`${id} can't speak in the tone "${tone}", so it used its usual one.`);
     r = plain.ok ? plain : r;
   }
+  if (r.status === 400 && /voice_?id/i.test(await r.clone().text()))
+    throw new Error(
+      `Murf has no voice "${id}" for this key. Pick one with nv voices murf, and set its "id" in "voice".`,
+    );
   await ok(r);
   const j = await r.json();
   const audio = j.encodedAudio

@@ -5,7 +5,7 @@
   "voice": {
     "about": "low, dry noir narrator, short sentences",
     "kokoro": "am_onyx",
-    "murf": { "id": "en-US-daniel", "tone": "Storytelling" },
+    "murf": { "id": "en-US-daniel", "tone": "Storytelling", "speed": 1.06 },
     "speed": 0.94
   },
   "sounds": { "item": "tap", "hit": "slam", "scene": "page", "open": "whoosh" },

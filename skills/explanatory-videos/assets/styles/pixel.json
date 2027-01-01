@@ -7,7 +7,7 @@
   "voice": {
     "about": "quiet, wondering storyteller, like the opening of an adventure game",
     "kokoro": "am_michael",
-    "murf": { "id": "en-US-terrell", "tone": "Calm" },
+    "murf": { "id": "en-US-terrell", "tone": "Calm", "speed": 1.14 },
     "speed": 0.95
   },
   "sounds": { "item": "blip", "hit": "win", "scene": "air", "open": "air" },

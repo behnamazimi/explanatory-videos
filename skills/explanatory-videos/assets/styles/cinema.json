@@ -7,7 +7,7 @@
   "voice": {
     "about": "deep, slow movie-trailer narrator, close to the microphone",
     "kokoro": "am_onyx",
-    "murf": { "id": "en-US-carter", "tone": "Documentary" },
+    "murf": { "id": "en-US-carter", "tone": "Calm", "speed": 1 },
     "speed": 0.9,
     "fx": "bass=g=3:f=140"
   },

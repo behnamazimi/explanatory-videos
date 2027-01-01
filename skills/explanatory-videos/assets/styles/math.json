@@ -5,7 +5,7 @@
   "voice": {
     "about": "calm, curious lecturer who leaves room to think",
     "kokoro": "am_michael",
-    "murf": { "id": "en-US-dylan", "tone": "Documentary" },
+    "murf": { "id": "en-US-dylan", "tone": "Documentary", "speed": 1.06 },
     "speed": 0.96
   },
   "sounds": { "item": "glass", "hit": "shimmer", "scene": "air", "open": "air" },

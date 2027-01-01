@@ -6,7 +6,7 @@
   "voice": {
     "about": "measured 1960s science documentary narrator",
     "kokoro": "bm_george",
-    "murf": { "id": "en-UK-mason", "tone": "Documentary" },
+    "murf": { "id": "en-UK-gabriel", "tone": "Documentary" },
     "speed": 0.98,
     "fx": "highpass=f=150,lowpass=f=6500,acompressor=threshold=0.1:ratio=3:makeup=2"
   },

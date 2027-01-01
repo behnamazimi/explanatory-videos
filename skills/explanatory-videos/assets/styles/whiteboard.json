@@ -4,7 +4,7 @@
   "voice": {
     "about": "warm, clear teacher, talking to one person",
     "kokoro": "af_sarah",
-    "murf": { "id": "en-US-amara", "tone": "Conversational" },
+    "murf": { "id": "en-US-amara", "tone": "Conversational", "speed": 0.96 },
     "speed": 1.05
   },
   "sounds": { "item": null, "hit": null, "scene": "air", "open": null },

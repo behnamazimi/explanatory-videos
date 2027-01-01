@@ -248,6 +248,8 @@ test('with Murf, every style has a narrator of its own, and a missing tone is no
   process.env.MURF_API_KEY = 'test';
   c.mock.method(globalThis, 'fetch', async (_, { body }) => {
     sent.push(JSON.parse(body));
+    if (sent.at(-1).voiceId === 'gone')
+      return Response.json({ errorMessage: 'Invalid voice_id gone' }, { status: 400 });
     if (sent.at(-1).style) return new Response('unknown style', { status: 400 });
     return Response.json({ encodedAudio: wav(tone).toString('base64') });
   });
@@ -261,6 +263,8 @@ test('with Murf, every style has a narrator of its own, and a missing tone is no
     await voice({ voice: { provider: 'murf', id: 'en-US-natalie' }, beats: [{ say: 'Hello again.' }] }, 'retro');
     assert.equal(sent.at(-1).voiceId, 'en-US-natalie');
     assert.ok(!sent.at(-1).style, 'the tone of another voice');
+    const gone = voice({ voice: { provider: 'murf', id: 'gone' }, beats: [{ say: 'Hello.' }] }, 'retro');
+    await assert.rejects(gone, /nv voices murf/);
   } finally {
     if (MURF_API_KEY === undefined) delete process.env.MURF_API_KEY;
     else process.env.MURF_API_KEY = MURF_API_KEY;

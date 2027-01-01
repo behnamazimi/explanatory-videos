@@ -4,7 +4,7 @@
   "voice": {
     "about": "calm documentary narrator, warm and unhurried",
     "kokoro": "bf_emma",
-    "murf": { "id": "en-UK-amber", "tone": "Documentary" },
+    "murf": { "id": "en-UK-juliet", "tone": "Narration", "speed": 0.9 },
     "speed": 0.94
   },
   "sounds": { "item": "paper", "hit": "tap", "scene": "page", "open": "paper" },

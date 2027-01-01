@@ -1,9 +1,9 @@
 {
   "title": "Why the sky is blue",
   "style": "chat",
-  "voice": "kokoro",
+  "voice": "murf",
   "cast": {
-    "nora": "bf_emma"
+    "nora": "en-UK-hazel"
   },
   "beats": [
     {

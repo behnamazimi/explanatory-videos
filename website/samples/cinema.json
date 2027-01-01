@@ -1,6 +1,6 @@
 {
   "style": "cinema",
-  "voice": "kokoro",
+  "voice": "murf",
   "beats": [
     { "say": "Every morning, a star throws white light at our planet.", "shot": "space" },
     { "say": "Hidden inside it... is every color.", "shot": "light", "change": "Hidden" },
