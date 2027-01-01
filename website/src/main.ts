@@ -49,7 +49,18 @@ function select(style: Style) {
   text('#stylePrompt', `${promptFor('why the sky is blue')} Use the ${style.id} style.`);
   video.poster = `media/${style.id}.jpg`;
   video.src = `media/${style.id}.mp4`;
-  for (const b of picker.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.id === style.id));
+  for (const b of picker.querySelectorAll('button')) {
+    const on = b.dataset.id === style.id;
+    b.setAttribute('aria-pressed', String(on));
+    if (on) picker.scrollLeft = b.offsetLeft - (picker.clientWidth - b.offsetWidth) / 2; // shows there are more on both sides
+  }
+}
+// Each style has its own address, such as /?style=comic, to share.
+function share(style: Style) {
+  const url = new URL(location.href);
+  url.searchParams.set('style', style.id);
+  url.hash = '';
+  history.replaceState(null, '', url);
 }
 
 const option = find('#option', HTMLTemplateElement);
@@ -61,12 +72,14 @@ for (const style of STYLES) {
   find('span', HTMLElement, b).textContent = style.name;
   b.addEventListener('click', () => {
     select(style);
+    share(style);
     play(video);
-    picker.scrollLeft = b.offsetLeft - (picker.clientWidth - b.offsetWidth) / 2; // shows there are more on both sides
   });
   picker.append(b);
 }
-if (STYLES[0]) select(STYLES[0]);
+const asked = new URLSearchParams(location.search).get('style');
+const opening = STYLES.find((s) => s.id === asked) ?? STYLES[0];
+if (opening) select(opening);
 
 for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-repo]')) a.href = `https://github.com/${REPO}`;
 

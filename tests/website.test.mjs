@@ -19,7 +19,7 @@ after(async () => {
   await server?.close();
 });
 
-async function visit(width, height = 900, stars = 1234) {
+async function visit(width, height = 900, stars = 1234, query = '') {
   const ctx = await browser.newContext({
     viewport: { width, height },
     permissions: ['clipboard-read', 'clipboard-write'],
@@ -31,7 +31,7 @@ async function visit(width, height = 900, stars = 1234) {
   const problems = [];
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('response', (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
-  await page.goto(url);
+  await page.goto(url + query);
   return { page, problems, copied: () => page.evaluate(() => navigator.clipboard.readText()) };
 }
 
@@ -63,6 +63,26 @@ test('every style plays a short video and offers its own prompt', async () => {
     assert.match(await copied(), new RegExp(`why the sky is blue\\. Use the ${id} style\\.$`));
   }
   assert.deepEqual(problems, []);
+});
+
+test('a style has its own address, and that address opens with its video', async () => {
+  const { page } = await visit(390);
+  assert.equal(new URL(page.url()).search, '');
+  await page.click('#picker [data-id=comic]');
+  assert.equal(new URL(page.url()).search, '?style=comic');
+
+  const shared = await visit(390, 900, 1234, '?style=glyph');
+  const on = shared.page.locator('#picker [aria-pressed=true]');
+  assert.equal(await on.getAttribute('data-id'), 'glyph');
+  assert.match((await shared.page.locator('#video').getAttribute('src')) ?? '', /glyph\.mp4$/);
+  assert.match((await shared.page.textContent('#stylePrompt')) ?? '', /Use the glyph style\.$/);
+  await shared.page.waitForTimeout(600); // smooth scrolling
+  const box = await on.boundingBox();
+  assert.ok(box && box.x >= 0 && box.x + box.width <= 390);
+  assert.deepEqual(shared.problems, []);
+
+  const unknown = await visit(390, 900, 1234, '?style=nothing');
+  assert.equal(await unknown.page.locator('#picker [aria-pressed=true]').getAttribute('data-id'), 'cinema');
 });
 
 for (const width of [320, 1440])
