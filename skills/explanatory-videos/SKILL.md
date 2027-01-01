@@ -25,13 +25,7 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
    If they said to just make it, or can't answer, choose yourself and say what you chose.
 3. **Get the facts right.** Look up what you aren't sure of. Don't invent numbers.
 4. **Read the style's guide**, `references/styles/<name>.md`, and only that one. A style is a different kind of video, not a color theme: it has its own scenes, way of speaking, narrator, sounds and music.
-5. **Write the narration**, in that style's way of speaking, about 2.3 words a second.
-   - **Choose the angle.** Weigh a few ways into the topic, and take the one a stranger would retell. Put what they should remember in one sentence, and cut every line that doesn't serve it.
-   - **Open inside a moment:** a situation, a surprise or a question, never a definition or a greeting.
-   - **Follow one thread.** One concrete example, why before how, each line leading to the next. If two lines could swap places, rewrite.
-   - **Plain idea first, then its name.** Compare numbers to something familiar. Don't describe the picture.
-   - **End where you began,** seen in a new light, not with a summary.
-   - **Write it to be spoken:** contractions, long and short sentences mixed, commas where a person would breathe. Flat sentences sound robotic in any voice. Read it back as the viewer, and fix the weakest lines before you record.
+5. **Write the narration.** Read `references/script.md` first: what makes a script worth watching, and an order for each kind of topic. Use that style's way of speaking, about 2.3 words a second. Write it to be spoken: contractions, long and short sentences mixed, commas where a person would breathe. Flat sentences sound robotic in any voice.
 6. **Record it:** save the lines as `video.json` in the temporary folder and run `nv voice <folder>/video.json`. It gives the real timing and a sound file, and the build won't voice those lines again. If they asked to check first, give them that file and every line with a few words on what is on screen, and change it until they agree. Otherwise go on. Skip this without narration.
 7. **Add the pictures** to `video.json`, with your drawings beside it. Write them all in one go, and run the draft in the same command. Draw what returns in several scenes once, and reuse it (`"parts"`, in `references/custom-scenes.md`). Plan only sounds that exist (see below). If they want to keep the working files, use a folder of theirs instead.
 8. **Draft:** `nv draft <folder>/video.json`. It is free and gives a sheet with an early and a late frame of every beat, and a list of problems. Look, fix everything you see in one go, and draft again. Check a beat that moves with `nv strip <folder>/video.json <beat>`. If you can't view images, rely on the list and ask the user to look.
