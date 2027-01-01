@@ -31,14 +31,15 @@ Put up to three files next to `video.json` and use `"style": "my-style"`. Begin 
 - `gap` is the pause between beats; `about` tells which narrator to look for in Murf or ElevenLabs; `murf` and `kokoro` are its narrators there; `fx` is an ffmpeg audio filter. Keep echo out of it: it makes a voice sound like a machine.
 - `sounds` are played when something appears, on the key moment, on a cut and at the start.
 - Voice, music and sounds are balanced for you. `gain` only sets the tune against its ambience.
-- A music part is an instrument, 16 steps per bar and a volume. Digits are notes of the bar's chord, `x` a hit, `.` a rest, `|` the next bar. Instruments: `pluck marimba bells piano honky square lead bass synth pad drone kick snare clap hat brush tock`. Ambience: `projector hum wind vinyl`, or with a volume `["wind", 0.5]`.
+- A music part is an instrument, 16 steps per bar and a volume. Digits are notes of the bar's chord, `x` a hit, `.` a rest, `|` the next bar. Instruments: `pluck marimba bells piano felt honky square lead bass upright synth pad drone kick snare clap hat brush tock`. Ambience: `projector hum wind vinyl`, or with a volume `["wind", 0.5]`.
+- `"human": 0.02` in the music lets players drift up to 0.02 seconds off the beat, for a played feel.
 - `"fps": 24` saves the video at that speed, for a style that moves in steps. `"carries": true` says that scenes show something of earlier ones, so a rebuild renders those after a change again too.
 
 ## my-style.css: the look
 
 Variables on `:root`; what you skip keeps a default. Color: `--bg --fg --dim --accent --accent2 --good --bad --card --line`. Type: `--font-h --font-b --h-weight --h-track --h-case`. Shape: `--radius --border --shadow --ico-w`. Motion: `--enter` is `rise fade pop stamp drop wipe blink-in bloom` or your own `@keyframes`, with `--enter-d --ease`. Subtitles: `--sub-fg --sub-dim --sub-hot --sub-hot-bg --sub-bg --sub-font --sub-size`.
 
-Bundled fonts: Inter, "JetBrains Mono", Anton, Fraunces, Lora, "Architects Daughter", "Courier Prime", VT323, "Oleo Script", "Josefin Sans", Jost. Others: `@font-face` with `src:url(/file/my-font.woff2)`.
+Bundled fonts: Inter, "JetBrains Mono", Anton, Fraunces, Lora, "Architects Daughter", Excalifont, "Courier Prime", VT323, "Oleo Script", "Josefin Sans", Jost. Others: `@font-face` with `src:url(/file/my-font.woff2)`.
 
 ## my-style.js: the staging (optional)
 

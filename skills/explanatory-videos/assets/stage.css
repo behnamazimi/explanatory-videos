@@ -29,6 +29,10 @@
   src: url(fonts/architects-daughter-latin-400-normal.woff2);
 }
 @font-face {
+  font-family: Excalifont;
+  src: url(fonts/excalifont-400-normal.woff2);
+}
+@font-face {
   font-family: Anton;
   src: url(fonts/anton-latin-400-normal.woff2);
 }

@@ -1,0 +1,34 @@
+<svg viewBox="0 0 1920 1080">
+<path class="dim" stroke-width="4.5" d="M29 922A1985 1985 0 0 1 2271 922"/>
+<path stroke-width="6" d="M134 1074A1800 1800 0 0 1 2166 1074"/>
+<rect x="1088" y="688" width="124" height="72" rx="22" data-same="you"/>
+<text x="1150" y="740" font-size="42" text-anchor="middle">you</text>
+<text x="1780" y="800" font-size="42" class="dim" text-anchor="end">air</text>
+<text x="1620" y="960" font-size="46" class="dim" text-anchor="middle">Earth</text>
+<text x="1830" y="140" font-size="34" class="dim" text-anchor="end">not to scale</text>
+<rect x="1083" y="150" width="134" height="124" rx="30" class="white" data-same="sun"/>
+<text x="1150" y="229" font-size="44" text-anchor="middle">sun</text>
+<path class="tip" d="M1150 292V672"/>
+<text x="1250" y="226" font-size="56">noon</text>
+<text x="1250" y="284" font-size="42" class="dim">short way down</text>
+<g data-cue="sunset">
+<rect x="90" y="660" width="134" height="124" rx="30" class="white"/>
+<text x="157" y="739" font-size="44" text-anchor="middle">sun</text>
+<path d="M232 722H400"/>
+<text x="90" y="560" font-size="56" class="big">sunset</text>
+</g>
+<g data-cue="much">
+<rect x="406.346" y="701" width="669.654" height="42" rx="16" class="hot" data-fill="only"/>
+<text x="90" y="615" font-size="42" class="dim">up to 38× more air</text>
+</g>
+<g data-cue="air" class="aside" data-sfx="none">
+<path class="tip hot blue" stroke-width="4" d="M570 688l34 -84"/>
+<path class="tip hot blue" stroke-width="4" d="M670 688l34 -92"/>
+<path class="tip hot blue" stroke-width="4" d="M770 688l34 -84"/>
+<path class="tip hot blue" stroke-width="4" d="M870 688l34 -70"/>
+<text x="640" y="540" font-size="42" class="hot blue">blue leaks out</text>
+</g>
+<g data-cue="red's" data-sfx="hit">
+<text x="1150" y="900" font-size="54" class="hot big" text-anchor="middle">red is what’s left</text>
+</g>
+</svg>

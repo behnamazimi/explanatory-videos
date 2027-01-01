@@ -1,6 +1,6 @@
 ---
 name: explanatory-videos
-description: Turns one idea into a finished explanatory video with narration, music, sound effects and subtitles, in 12 kinds of video (whiteboard, motion graphics, film trailer, graphic novel, layered paper, blueprint, documentary, chat, moving type and more). Also records real products in use. Use for an explainer, animated video, demo, walkthrough, screen recording, tutorial, bug or feature video, social clip, or to add narration or subtitles to an existing recording.
+description: Turns one idea into a finished explanatory video with narration, music, sound effects and subtitles, in 13 kinds of video (whiteboard, hand-drawn sketch, motion graphics, film trailer, graphic novel, layered paper, blueprint, documentary, chat, moving type and more). Also records real products in use. Use for an explainer, animated video, demo, walkthrough, screen recording, tutorial, bug or feature video, social clip, or to add narration or subtitles to an existing recording.
 compatibility: Any agent that can run shell commands. Works on macOS, Windows and Linux with internet access. Asks before downloading what it needs.
 license: MIT
 metadata:
@@ -45,6 +45,7 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
 | `bold`       | modernist posters set in type, on the voice      | opinions, hooks, social clips |
 | `cinema`     | a film trailer with real-looking shots           | big ideas, space, nature      |
 | `whiteboard` | an expert working it out on a real board         | teaching, processes           |
+| `sketch`     | hand-drawn boxes in the dark that keep changing  | comparisons, shares, ideas    |
 | `papercut`   | layered paper sets under a studio lamp           | stories, nature, wellbeing    |
 | `comic`      | an inked graphic novel, panel by panel           | conflicts, drama, history     |
 | `retro`      | a 1960s science documentary on film              | history, science, dry humor   |
@@ -108,8 +109,8 @@ All three are on and match the style. To change them:
 
 - `"voice"`: `"murf"`, `"elevenlabs"` or `"kokoro"` (free, local), as the user chose; a video with narration doesn't build without it. Keys (`MURF_API_KEY`, `ELEVENLABS_API_KEY`) go in `~/.explanatory-videos/.env`, or in a `.env` in the user's folder; never ask for them in chat. Every style brings its own narrator for Murf and the free voice; for ElevenLabs the build report says who fits. To cast another, find one with `nv voices murf british`, then set `{"provider": "murf", "id": "...", "speed": 1.05}`. Murf voices have tones, such as Sad or Conversational, listed with each voice: set `"tone"` there for all lines, or on a beat where the feeling changes. Once or twice a video is enough. Several speakers: `"who": "dad"` on a beat and `"cast": {"dad": "voice-id"}`. Other services: `references/voice-adapter.md`.
 - `"music"`: `false`, or a path to a file the user may use.
-- `"sfx"`: `false`, or on a beat `[["ding", "gas"]]` to play one on a word. `hit` is the style's sound for the key moment; the end of the video gets it if nothing else did. Kit: `click key pop tick glass whoosh air success error ding thud slam boom riser shimmer pow zip marker paper page tap stamp type beep plot reel gong coin jump win blip bump send receive snap scribble wipe boot lever fire wind rain waves heartbeat`, or a file. `"snap#2"` is the second time the voice says "snap", here and in any cue.
-- `"subtitles"`: `top`, `bottom` or `off`, as the user chose. By themselves `clean`, `cinema`, `math`, `papercut` and `whiteboard` put them at the bottom, and the others leave them off. `blueprint`, `retro` and `terminal` have room at the bottom, not at the top. `bold`, `chat`, `comic` and `pixel` already show words where subtitles would go: suggest off and say why. If the user still wants them, look for overlaps in the draft; the problem list doesn't catch them. The `.srt` is written either way.
+- `"sfx"`: `false`, or on a beat `[["ding", "gas"]]` to play one on a word. `hit` is the style's sound for the key moment; the end of the video gets it if nothing else did. Kit: `click key pop tick glass whoosh air success error ding thud slam boom riser shimmer pow zip marker pencil paper page tap stamp type beep plot reel gong coin jump win blip bump send receive snap scribble wipe boot lever fire wind rain waves heartbeat`, or a file. `"snap#2"` is the second time the voice says "snap", here and in any cue.
+- `"subtitles"`: `top`, `bottom` or `off`, as the user chose. By themselves `clean`, `cinema`, `math`, `papercut`, `sketch` and `whiteboard` put them at the bottom, and the others leave them off. `blueprint`, `retro` and `terminal` have room at the bottom, not at the top. `bold`, `chat`, `comic` and `pixel` already show words where subtitles would go: suggest off and say why. If the user still wants them, look for overlaps in the draft; the problem list doesn't catch them. The `.srt` is written either way.
 - No narration: leave out `say`, give each beat a `"time"` in seconds, and use seconds as cues: `"cue": "1.5"`.
 
 For trimming, joining, GIFs or smaller files, read `references/ffmpeg.md`.

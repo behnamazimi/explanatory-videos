@@ -1,0 +1,23 @@
+<svg viewBox="0 0 1920 1080">
+<text x="160" y="196" font-size="62">How much bounces off?</text>
+<path stroke-width="4.5" d="M440 884H1420"/>
+<rect x="520" y="732" width="330" height="128" rx="26" class="hot"/>
+<text x="685" y="698" font-size="72" text-anchor="middle">1×</text>
+<text x="685" y="946" font-size="52" text-anchor="middle">red</text>
+<rect x="1007" y="732" width="330" height="128" rx="26" class="hot blue" data-same="blue"/>
+<rect x="1015" y="596" width="330" height="128" rx="26" class="hot blue" data-same="blue"/>
+<rect x="1007" y="460" width="330" height="128" rx="26" class="hot blue" data-same="blue"/>
+<rect x="1015" y="324" width="330" height="128" rx="26" class="hot blue" data-same="blue"/>
+<rect x="1012" y="269.6" width="330" height="46" rx="18" class="hot blue" data-same="blue"/>
+<text x="1175" y="946" font-size="52" class="big" text-anchor="middle">blue</text>
+<g data-cue="four">
+<path stroke-width="4" d="M1386 270h32m-16 0V860m-16 0h32"/>
+<text x="1444" y="596" font-size="116" class="big">4.4×</text>
+<text x="1448" y="660" font-size="38" class="dim">(650 ÷ 450)<tspan font-size="24" dy="-12">4</tspan></text>
+</g>
+<g data-cue="bounces" class="aside" data-sfx="none">
+<text x="160" y="470" font-size="46">same light,</text>
+<text x="160" y="528" font-size="46">same air</text>
+<path class="tip" stroke-width="4" d="M376 512C520 500 650 520 680 620"/>
+</g>
+</svg>

@@ -46,6 +46,27 @@ const PLAYERS = {
       min(1, t, (d - t) * 1.2) *
       0.5,
   ],
+  // A muted upright piano: every partial dies at its own speed, two strings beat against each other, a soft hammer.
+  felt: [
+    3.2,
+    4,
+    (t, p) =>
+      (sin(p) * exp(-t * 1.5) +
+        0.7 * sin(p * 1.0009 + 0.4) * exp(-t * 1.1) +
+        0.34 * sin(p * 2.002) * exp(-t * 2.8) +
+        0.13 * sin(p * 3.006) * exp(-t * 5) +
+        0.05 * sin(p * 4.014) * exp(-t * 9) +
+        noise() * 0.05 * exp(-t * 120)) *
+      min(1, t / 0.012) *
+      0.5,
+  ],
+  upright: [
+    1.5,
+    2,
+    (t, p) =>
+      (sin(p + 0.5 * exp(-t * 18)) * exp(-t * 2) + 0.4 * sin(2 * p) * exp(-t * 3.6) + 0.14 * sin(3 * p) * exp(-t * 7)) *
+      min(1, t / 0.014),
+  ],
   kick: [0.3, null, (t) => sin(2 * PI * (48 * t + 9 * (1 - exp(-t * 30)))) * exp(-t * 11) * 1.3],
   snare: [0.2, null, (t) => (noise() * 0.6 + sin(2 * PI * 190 * t) * 0.5) * exp(-t * 22)],
   clap: [0.2, null, (t) => noise() * (exp(-t * 28) + (t < 0.03 ? exp(-((t * 100) % 1) * 5) : 0)) * 0.5],
@@ -68,14 +89,20 @@ const AMBIENCE = {
 /**
  * `parts` are [player, pattern, gain]. A pattern is one bar, split evenly; bars after a "|" follow in turn.
  * In it, 0-9 plays that step of the current chord, x a drum, and . nothing.
- * @param {{ bpm?: number, chords?: string[], parts?: [string, string, number?][], swing?: number,
+ * `human` lets a player be up to that many seconds off the beat, and some notes softer than others.
+ * @param {{ human?: number, bpm?: number, chords?: string[], parts?: [string, string, number?][], swing?: number,
  *   ambience?: string | [string, number], gain?: number, beats?: number }} tune
  */
 export function play(tune, total) {
   const out = new Float32Array(Math.ceil(total * RATE));
-  const { bpm = 100, chords = ['C'], parts = [], swing = 0, gain = 0.12, beats = 4 } = tune;
+  const { bpm = 100, chords = ['C'], parts = [], swing = 0, gain = 0.12, beats = 4, human = 0 } = tune;
   const bar = (60 / bpm) * beats;
   s = 11;
+  let h = 5;
+  const loose = () => {
+    h = (h * 48271) % 2147483647;
+    return (h / 2147483647) * 2 - 1;
+  };
   for (const [name, pattern, level = 1] of parts) {
     const [ring, octave, wave] = PLAYERS[name] || fail(`No player "${name}". Band: ${Object.keys(PLAYERS).join(', ')}`);
     const bars = pattern.replace(/ /g, '').split('|');
@@ -89,11 +116,13 @@ export function play(tune, total) {
           tone == null || octave == null
             ? 0
             : hz(tones[tone % tones.length] + 12 * Math.floor(tone / tones.length), octave);
-        const from = Math.round(at * RATE),
+        const late = human ? loose() * human : 0,
+          touch = human ? level * (0.82 + 0.18 * loose()) : level;
+        const from = Math.max(0, Math.round((at + late) * RATE)),
           n = Math.round(dur * RATE);
         for (let i = 0; i < n && from + i < out.length; i++) {
           const t = i / RATE;
-          out[from + i] += wave(t, 2 * PI * f * t, dur) * level;
+          out[from + i] += wave(t, 2 * PI * f * t, dur) * touch;
         }
       };
       [...steps].forEach((c, i) => {

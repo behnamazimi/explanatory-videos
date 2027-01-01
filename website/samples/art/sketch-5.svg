@@ -1,0 +1,51 @@
+<svg viewBox="0 0 1920 1080">
+<rect x="176" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="374" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="572" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="770" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="968" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1166" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1364" y="96" width="190" height="128" rx="24" class="white" data-same="sun"/>
+<text x="1459" y="176" font-size="48" text-anchor="middle">sun</text>
+<rect x="1562" y="96" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="176" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="374" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="572" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="770" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="968" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1166" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1364" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1562" y="232" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="176" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="374" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="572" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="770" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="968" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1166" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1364" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1562" y="368" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="176" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="374" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="572" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="770" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="968" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1166" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1364" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<rect x="1562" y="504" width="190" height="128" rx="24" class="hot blue" stroke-width="4.5" data-same="blue"/>
+<path d="M150 946H1780"/>
+<rect x="868" y="822" width="184" height="112" rx="30" data-same="you"/>
+<text x="960" y="897" font-size="56" text-anchor="middle">you</text>
+<g data-cue="look">
+<path class="hot blue tip" d="M271 654L828 854"/>
+<path class="hot blue tip" d="M469 654L850 846"/>
+<path class="hot blue tip" d="M667 654L870 838"/>
+<path class="hot blue tip" d="M865 654L950 806"/>
+<path class="hot blue tip" d="M1063 654L970 806"/>
+<path class="hot blue tip" d="M1261 654L1050 838"/>
+<path class="hot blue tip" d="M1459 654L1070 846"/>
+<path class="hot blue tip" d="M1657 654L1092 854"/>
+</g>
+<g data-cue="blue" data-sfx="none">
+<text x="1222" y="905" font-size="46" class="big">blue, wherever you look</text>
+</g>
+</svg>

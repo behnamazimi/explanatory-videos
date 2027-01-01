@@ -1,0 +1,71 @@
+<svg viewBox="0 0 1920 1080">
+<text x="560" y="128" font-size="60">Air</text>
+<rect x="560" y="158" width="1010" height="740" rx="44" data-same="air"/>
+<rect x="612" y="294" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="664" y="345" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="772" y="294" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="824" y="345" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="932" y="294" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="984" y="345" font-size="38" class="dim" text-anchor="middle">O<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1252" y="294" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="1304" y="345" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1412" y="294" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="1464" y="345" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="612" y="446" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="664" y="497" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="772" y="446" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="824" y="497" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1252" y="446" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="1304" y="497" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="932" y="598" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="984" y="649" font-size="38" class="dim" text-anchor="middle">O<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1092" y="598" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="1144" y="649" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="612" y="750" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="664" y="801" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="772" y="750" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="824" y="801" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1092" y="750" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="1144" y="801" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1252" y="750" width="104" height="76" rx="20" class="dim" stroke-width="3.5"/>
+<text x="1304" y="801" font-size="38" class="dim" text-anchor="middle">N<tspan font-size="26" dy="8">2</tspan></text>
+<rect x="1092" y="294" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="932" y="446" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="1092" y="446" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="1412" y="446" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="772" y="598" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="1252" y="598" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="932" y="750" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<rect x="1412" y="750" width="104" height="76" rx="20" class="hot blue" stroke-width="4" data-same="blue" data-fill="hits"/>
+<g data-cue="red">
+<text x="160" y="226" font-size="56">red</text>
+<text x="160" y="276" font-size="38" class="dim">650 nm</text>
+<path stroke-width="6" d="M330 226L340 238L350 247L360 252L370 250L380 243L390 232L400 220L410 209L420 202L430 200L440 205L450 214L460 226L470 238L480 247L490 252L500 250L510 243L520 232L530 220L540 209L550 202L560 200L570 205L580 214L590 226L600 238L610 247L620 252L630 250L640 243L650 232L660 220L670 209L680 202L690 200L700 205L710 214L720 226L730 238L740 247L750 252L760 250L770 243L780 232L790 220L800 209L810 202L820 200L830 205L840 214L850 226L860 238L870 247L880 252L890 250L900 243L910 232L920 220L930 209L940 202L950 200L960 205L970 214L980 226L990 238L1000 247L1010 252L1020 250L1030 243L1040 232L1050 220L1060 209L1070 202L1080 200L1090 205L1100 214L1110 226L1120 238L1130 247L1140 252L1150 250L1160 243L1170 232L1180 220L1190 209L1200 202L1210 200L1220 205L1230 214L1240 226L1250 238L1260 247L1270 252L1280 250L1290 243L1300 232L1310 220L1320 209L1330 202L1340 200L1350 205L1360 214L1370 226L1380 238L1390 247L1400 252L1410 250L1420 243L1430 232L1440 220L1450 209L1460 202L1470 200L1480 205L1490 214L1500 226L1510 238L1520 247L1530 252L1540 250L1550 243L1560 232L1570 220L1580 209L1590 202L1600 200L1610 205L1620 214L1630 226L1640 238"/>
+<path class="tip" stroke-width="6" d="M1640 226H1730"/>
+<text x="1596" y="158" font-size="34" class="dim">straight through</text>
+</g>
+<g data-cue="Blue">
+<text x="160" y="600" font-size="56" class="big">blue</text>
+<text x="160" y="650" font-size="38" class="dim">450 nm</text>
+<path class="hot blue" stroke-width="6" d="M330 636L340 653L350 662L360 659L370 645L380 627L390 613L400 610L410 619L420 636L430 653L440 662L450 659L460 645L470 627L480 613L490 610L500 619L510 636L520 653L530 662L540 659L550 645L560 627L570 613L580 610L590 619L600 636L610 653L620 662L630 659L640 645"/>
+<path class="hot blue tip" stroke-width="6" d="M645 636H762"/>
+</g>
+<g data-cue="things">
+<path d="M854 591L954 529" class="hot blue tip" stroke-width="6"/>
+<path d="M1025 439L1103 377" class="hot blue tip" stroke-width="6"/>
+<path d="M865 681L943 743" class="hot blue tip" stroke-width="6"/>
+<path d="M883 614L1085 511" class="hot blue tip" stroke-width="6"/>
+<path d="M1185 529L1263 591" class="hot blue tip" stroke-width="6"/>
+<path d="M1339 681L1429 743" class="hot blue tip" stroke-width="6"/>
+<path d="M1339 591L1429 529" class="hot blue tip" stroke-width="6"/>
+</g>
+<g data-cue="everywhere">
+<path d="M1144 287L1152 84" class="hot blue tip" stroke-width="6"/>
+<path d="M1014 833L1060 962" class="hot blue tip" stroke-width="6"/>
+<path d="M1363 636L1730 636" class="hot blue tip" stroke-width="6"/>
+<path d="M1523 810L1730 826" class="hot blue tip" stroke-width="6"/>
+<path d="M1523 462L1730 400" class="hot blue tip" stroke-width="6"/>
+<path d="M771 681L698 956" class="hot blue tip" stroke-width="6"/>
+<text x="1600" y="716" font-size="46" class="big">everywhere</text>
+</g>
+</svg>

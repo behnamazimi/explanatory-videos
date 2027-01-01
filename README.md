@@ -2,9 +2,9 @@
 
 This free skill shows your coding agent how to make explainer videos. You say what you want explained. The agent writes the script and makes a narrated video with music and subtitles.
 
-[![One frame from each of the 12 styles. Opens the website with all 12 videos.](website/public/media/styles.jpg)](https://explanatory-videos.pages.dev)
+[![One frame from 12 of the styles. Opens the website with all the videos.](website/public/media/styles.jpg)](https://explanatory-videos.pages.dev)
 
-There are 12 styles: clean, bold, cinema, whiteboard, papercut, comic, retro, pixel, blueprint, math, terminal and chat. Each has its own scenes, narrator, music and sound effects.
+There are 13 styles: clean, bold, cinema, whiteboard, sketch, papercut, comic, retro, pixel, blueprint, math, terminal and chat. Each has its own scenes, narrator, music and sound effects.
 
 ## How to use it
 

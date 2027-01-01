@@ -1,0 +1,24 @@
+{
+  "gap": 0.5,
+  "subtitles": "bottom",
+  "voice": {
+    "about": "calm, dry friend explaining it late at night, close to the microphone",
+    "kokoro": "am_michael",
+    "murf": { "id": "en-US-miles", "tone": "Conversational", "speed": 1 },
+    "speed": 1.02
+  },
+  "sounds": { "item": null, "hit": "thud", "scene": "paper", "open": null },
+  "music": {
+    "bpm": 66,
+    "gain": 0.11,
+    "human": 0.022,
+    "swing": 0.12,
+    "chords": ["Dm7", "G7", "Cmaj7", "Am7"],
+    "parts": [
+      ["felt", "0.....2...3.....|..1...3.........|0...2.....4.....|....3.....1.....", 0.5],
+      ["felt", "1...............|2...............", 0.3],
+      ["upright", "0.........0.....|0.............2.", 0.55],
+      ["brush", "....x.......x...|....x.....x.x...", 0.2]
+    ]
+  }
+}

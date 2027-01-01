@@ -1,0 +1,43 @@
+<svg viewBox="0 0 1920 1080">
+<text x="160" y="224" font-size="66">Sunlight, cut open</text>
+<rect x="160" y="440" width="236" height="280" rx="30" data-same="light"/>
+<path d="M194 580L204 602L214 612L224 605L234 585L244 562L254 549L264 552L274 571L284 594L294 610L304 610L314 594L324 571L334 552L344 549L354 562L364 585"/>
+<g data-cue="every">
+<text x="278" y="792" font-size="50" text-anchor="middle">red</text>
+<text x="278" y="846" font-size="38" class="dim" text-anchor="middle">650 nm</text>
+</g>
+<rect x="432.8" y="440" width="236" height="280" rx="30" data-same="light"/>
+<path d="M466.8 580L476.8 603L486.8 612L496.8 601L506.8 577L516.8 555L526.8 548L536.8 562L546.8 586L556.8 607L566.8 611L576.8 596L586.8 571L596.8 551L606.8 550L616.8 567L626.8 592"/>
+<g data-cue="every" data-sfx="none">
+<text x="551" y="792" font-size="50" text-anchor="middle">orange</text>
+<text x="551" y="846" font-size="38" class="dim" text-anchor="middle">600 nm</text>
+</g>
+<rect x="705.6" y="440" width="236" height="280" rx="30" data-same="light"/>
+<path d="M739.6 580L749.6 604L759.6 612L769.6 598L779.6 572L789.6 552L799.6 550L809.6 569L819.6 595L829.6 611L839.6 606L849.6 584L859.6 559L869.6 548L879.6 559L889.6 584L899.6 606L909.6 611"/>
+<g data-cue="every" data-sfx="none">
+<text x="824" y="792" font-size="50" text-anchor="middle">yellow</text>
+<text x="824" y="846" font-size="38" class="dim" text-anchor="middle">575 nm</text>
+</g>
+<rect x="978.4" y="440" width="236" height="280" rx="30" data-same="light"/>
+<path d="M1012.4 580L1022.4 605L1032.4 611L1042.4 592L1052.4 564L1062.4 548L1072.4 558L1082.4 584L1092.4 608L1102.4 609L1112.4 588L1122.4 560L1132.4 548L1142.4 561L1152.4 589L1162.4 610L1172.4 607L1182.4 584"/>
+<g data-cue="every" data-sfx="none">
+<text x="1096" y="792" font-size="50" text-anchor="middle">green</text>
+<text x="1096" y="846" font-size="38" class="dim" text-anchor="middle">530 nm</text>
+</g>
+<rect x="1251.2" y="412" width="236" height="280" rx="30" class="hot blue" data-fill="color" data-same="light blue"/>
+<path class="hot blue" d="M1285.2 552L1295.2 580L1305.2 579L1315.2 549L1325.2 522L1335.2 527L1345.2 558L1355.2 583L1365.2 575L1375.2 543L1385.2 521L1395.2 532L1405.2 564L1415.2 584L1425.2 570L1435.2 537L1445.2 520L1455.2 537"/>
+<g data-cue="every" data-sfx="none">
+<text x="1369" y="792" font-size="50" class="big" text-anchor="middle">blue</text>
+<text x="1369" y="846" font-size="38" class="dim" text-anchor="middle">450 nm</text>
+</g>
+<rect x="1524" y="440" width="236" height="280" rx="30" data-same="light"/>
+<path d="M1558.0 580L1568.0 610L1578.0 601L1588.0 565L1598.0 548L1608.0 573L1618.0 607L1628.0 605L1638.0 571L1648.0 548L1658.0 567L1668.0 603L1678.0 609L1688.0 577L1698.0 549L1708.0 561L1718.0 598L1728.0 611"/>
+<g data-cue="every" data-sfx="none">
+<text x="1642" y="792" font-size="50" text-anchor="middle">violet</text>
+<text x="1642" y="846" font-size="38" class="dim" text-anchor="middle">400 nm</text>
+</g>
+<g data-cue="color" class="aside" data-sfx="none">
+<text x="1196" y="224" font-size="46">short waves</text>
+<path class="tip" stroke-width="4" d="M1478 210C1570 206 1560 290 1392 396"/>
+</g>
+</svg>

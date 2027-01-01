@@ -32,6 +32,12 @@ export const STYLES: Style[] = [
     tint: '#e9eef0',
   },
   {
+    id: 'sketch',
+    name: 'Sketch',
+    about: 'Hand-drawn boxes in the dark that keep changing.',
+    tint: '#f0dcdb',
+  },
+  {
     id: 'pixel',
     name: 'Pixel',
     about: 'Pixel art scenes, like an indie game.',

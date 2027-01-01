@@ -49,7 +49,7 @@ for (const width of [320, 390, 760, 1440])
 test('every style plays a short video and offers its own prompt', async () => {
   const { page, problems, copied } = await visit(1440);
   const styles = await page.locator('#picker button').all();
-  assert.equal(styles.length, 12);
+  assert.equal(styles.length, 13);
   for (const b of styles) {
     const id = await b.getAttribute('data-id');
     await b.click();

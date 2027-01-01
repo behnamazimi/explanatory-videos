@@ -158,6 +158,25 @@ const KIT = {
       g = glide(1500, 1750, 0.5);
     return make(0.55, (t, u) => (n(u) * 0.32 + g(t) * 0.035) * (0.4 + 0.6 * abs(sin(t * 21))) * hum(u) ** 0.4);
   },
+  // A few uneven pencil strokes on paper, each with its own length, weight and brightness.
+  pencil: () => {
+    const strokes = [
+      [0, 0.13, 0.8, 2600],
+      [0.15, 0.1, 0.55, 3300],
+      [0.27, 0.15, 0.9, 2400],
+      [0.45, 0.12, 0.6, 3000],
+      [0.58, 0.2, 0.45, 2200],
+    ];
+    let f = 2600,
+      grain = 0;
+    const n = band(() => f, 0.8);
+    return make(0.8, (t, u) => {
+      const k = strokes.find(([a, d]) => t >= a && t < a + d);
+      if (k) f += (k[3] - f) * 0.001;
+      grain += (abs(rnd()) - grain) * 0.02; // the tooth of the paper
+      return n(u) * (k ? hum((t - k[0]) / k[1]) ** 1.4 * k[2] : 0) * (0.3 + grain) * 0.5;
+    });
+  },
   wipe: () => {
     const n = band((u) => 900 + 500 * sin(u * 25), 0.9);
     return make(0.6, (t, u) => n(u) * abs(sin(t * 15)) * hum(u) * 0.4);

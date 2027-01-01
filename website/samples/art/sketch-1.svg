@@ -1,0 +1,25 @@
+<svg viewBox="0 0 1920 1080">
+<text x="190" y="232" font-size="56">Sunlight</text>
+<rect x="190" y="262" width="230" height="210" rx="40" class="white" data-same="light sun"/>
+<text x="305" y="384" font-size="48" text-anchor="middle">white</text>
+<g data-cue="Space">
+<rect x="600" y="130" width="1010" height="330"/>
+<text x="656" y="222" font-size="56">Space</text>
+<text x="656" y="288" font-size="46" class="dim">black</text>
+<path class="dim" stroke-width="3.5" d="M1123 190h14m-7-7v14M1283 310h14m-7-7v14M1413 212h14m-7-7v14M1523 352h14m-7-7v14M1533 184h14m-7-7v14M1003 388h14m-7-7v14M1208 402h14m-7-7v14"/>
+</g>
+<rect x="600" y="760" width="1010" height="110"/>
+<text x="656" y="833" font-size="50">Ground</text>
+<rect x="600" y="500" width="1010" height="220" class="hot blue" data-same="air" data-fill="blue"/>
+<g data-cue="sky" data-sfx="none">
+<path class="tip" d="M440 370C560 380 860 360 900 484"/>
+</g>
+<g data-cue="blue" data-sfx="none">
+<text x="1646" y="634" font-size="62" class="big">blue?</text>
+</g>
+<g data-cue="So" class="aside" data-sfx="none">
+<text x="188" y="640" font-size="46">Air, about</text>
+<text x="188" y="698" font-size="46">100 km of it</text>
+<path class="tip" stroke-width="4" d="M470 672Q560 666 582 622"/>
+</g>
+</svg>

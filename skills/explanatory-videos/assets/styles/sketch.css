@@ -1,0 +1,105 @@
+:root {
+  --bg: #000;
+  --fg: #f3efe6;
+  --dim: #a8a398;
+  --accent: #e0787a;
+  --accent2: #7fa6d6;
+  --good: #8fbf8a;
+  --bad: #e0787a;
+  --card: transparent;
+  --line: #a8a398;
+  --on-accent: #000;
+  --font-h: Excalifont, cursive;
+  --font-b: Excalifont, cursive;
+  --h-weight: 400;
+  --h-track: 0;
+  --radius: 1.3rem;
+  --border: 0 solid transparent;
+  --enter: fade;
+  --enter-d: 0.4s;
+  --ico-w: 1.6;
+  --sub-weight: 400;
+  --sub-size: 2.1rem;
+  --sub-dim: #6f6b64;
+  --sub-hot: var(--fg);
+  --hue: #e0787a;
+  --pen: #d8696e;
+  --faint: #a9575b;
+}
+/* One color at a time. Red unless the subject has a color of its own. */
+.blue {
+  --hue: #7fa6d6;
+}
+.green {
+  --hue: #8fbf8a;
+}
+.amber {
+  --hue: #dcb468;
+}
+.is-html svg {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 5;
+}
+.is-html svg text,
+.is-html svg tspan {
+  stroke: none;
+  font-family: var(--font-b);
+}
+.is-html svg text:not([fill]) {
+  fill: var(--fg);
+}
+.is-html svg .dim:not(text) {
+  stroke: var(--faint);
+}
+.is-html svg .white:not(text) {
+  stroke: var(--fg);
+}
+.is-html svg text.dim {
+  fill: var(--dim);
+}
+.is-html svg .hot:not(text) {
+  stroke: var(--hue);
+}
+.is-html svg text.hot {
+  fill: var(--hue);
+}
+.is-html svg text.big {
+  font-weight: 400;
+}
+h1,
+h2 {
+  text-align: center;
+}
+h2 {
+  font-size: 3.2em;
+}
+.big {
+  font-weight: 400;
+}
+.item .txt,
+.node .txt,
+.side p,
+.label {
+  font-weight: 400;
+}
+/* The pen draws these. */
+.bar,
+.screen {
+  box-shadow: none;
+}
+.bar,
+.bar.alt {
+  animation: none;
+  background: none;
+}
+.side {
+  border: 0;
+}
+.ico,
+.arrow {
+  color: var(--pen);
+}
+.is-html svg .aside text:not(.hot) {
+  fill: var(--accent);
+}

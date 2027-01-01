@@ -1,0 +1,38 @@
+{
+  "title": "Why the sky is blue",
+  "style": "sketch",
+  "voice": "murf",
+  "beats": [
+    {
+      "say": "Sunlight's white. Space is black. So why is the sky blue?",
+      "html": "art/sketch-1.svg",
+      "full": true
+    },
+    {
+      "say": "Well, cut that light open, and it's every color at once.",
+      "html": "art/sketch-2.svg",
+      "full": true
+    },
+    {
+      "say": "In air, red slips right past. But blue hits things, and goes everywhere.",
+      "html": "art/sketch-3.svg",
+      "full": true
+    },
+    {
+      "say": "It bounces over four times as much.",
+      "html": "art/sketch-4.svg",
+      "full": true
+    },
+    {
+      "say": "So wherever you look, there's blue, coming right at you.",
+      "html": "art/sketch-5.svg",
+      "full": true
+    },
+    {
+      "say": "Until sunset. Then there's so much air, only red's left.",
+      "html": "art/sketch-6.svg",
+      "full": true,
+      "hold": 0.5
+    }
+  ]
+}
