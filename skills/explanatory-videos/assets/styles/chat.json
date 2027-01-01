@@ -11,6 +11,7 @@
     "murf": {
       "id": "en-US-marcus",
       "tone": "Conversational",
+      "speed": 1.05,
       "cast": {
         "me": "en-US-marcus",
         "dad": "en-US-wayne",

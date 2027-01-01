@@ -4,7 +4,7 @@
   "voice": "murf",
   "beats": [
     {
-      "say": "Light is a wave. When it meets air, some of it spreads in every direction.",
+      "say": "Light is a wave. In air, some of it spreads in every direction.",
       "surface": "(r => sin(r * 2.6 - t * 5) * 1.15 / (1 + r * 0.42))(hypot(x, y) + 0.001)",
       "x": [-9, 9],
       "y": [-9, 9],
@@ -12,7 +12,7 @@
       "title": "A scattered wave"
     },
     {
-      "say": "How much? That depends on one thing: the wavelength. To the fourth power.",
+      "say": "How much? It depends on the wavelength, to the fourth power.",
       "steps": [
         {
           "eq": "scattering ∝ ?"
@@ -34,7 +34,7 @@
         "λ": "yellow"
       },
       "y": 0.44,
-      "hold": 1
+      "hold": 0.6
     },
     {
       "say": "Red is long, so it barely scatters. Blue is short, so it scatters about four times more.",
