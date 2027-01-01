@@ -5,7 +5,9 @@ If the user gave you the words, keep them and only split them into beats. An art
 - **Choose the angle.** Weigh a few ways into the topic, and take the one a stranger would retell. Put what they should remember in one sentence, and cut every line that doesn't serve it.
 - **Open inside a moment:** a situation, a surprise or a question, never a definition or a greeting.
 - **Follow one thread.** One concrete example, why before how. Lines join with "but" or "so", not "and then". If two could swap places, rewrite.
-- **Plain idea first, then its name.** Compare numbers to something familiar. Don't describe the picture.
+- **Plain idea first, then its name.** Compare numbers to something familiar. One comparison is enough, and only while it holds true.
+- **Write lines that can be drawn.** One breath each, with a thing or an action in it. Call it by name, not "this" or "here". The picture shows what happens; the words say why.
+- **Promise only what's true.** Say "about" or "one reason" when that's the case, and don't stretch a fact for a better opening.
 - **End where you began,** seen in a new light, not with a summary.
 
 ## An order for each topic
@@ -37,4 +39,4 @@ A start, not a form to fill in. The style decides how it sounds.
 
 ## Before you record
 
-Read it aloud as the viewer, and fix the weakest lines. Does the end pay off the opening? Does every line grab, explain or pay off? Are three lines in a row the same length? Cut phrases any video could use: "did you know", "here's where it gets interesting", "it's not just X, it's Y".
+Read it aloud as the viewer, and fix the weakest lines. Does the end pay off the opening? Are three lines in a row the same length? Cut phrases any video could use: "did you know", "here's where it gets interesting", "it's not just X, it's Y".
