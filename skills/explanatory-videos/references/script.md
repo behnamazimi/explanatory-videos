@@ -7,6 +7,7 @@ If the user gave you the words, keep them and only split them into beats. An art
 - **Follow one thread.** One concrete example, why before how. Lines join with "but" or "so", not "and then". If two could swap places, rewrite.
 - **Plain idea first, then its name.** Compare numbers to something familiar. One comparison is enough, and only while it holds true.
 - **Write lines that can be drawn.** One breath each, with a thing or an action in it. Call it by name, not "this" or "here". The picture shows what happens; the words say why.
+- **Say what is easy to say.** For an address, command or code, speak a short natural version and show the exact one on screen. Cue it on a word the voice really says.
 - **Promise only what's true.** Say "about" or "one reason" when that's the case, and don't stretch a fact for a better opening.
 - **End where you began,** seen in a new light, not with a summary.
 

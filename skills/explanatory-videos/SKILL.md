@@ -4,7 +4,7 @@ description: Turns one idea into a finished explanatory video with narration, mu
 compatibility: Any agent that can run shell commands. Works on macOS, Windows and Linux with internet access. Asks before downloading what it needs.
 license: MIT
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Explanatory Videos
@@ -14,11 +14,12 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
 ## Steps
 
 1. **Start** with `nv new`. It prints a temporary folder to work in, so the user doesn't need one, which voice services have a key, and what to download on first use.
-2. **Ask once.** Send one short message with only what the user hasn't told you, each with a suggested answer, so "yes" is enough. Use your question tool if you have one.
+2. **Ask first.** Ask only what the user hasn't told you, each with a suggested answer, so "yes" is enough. With a question tool, ask in two batches: first style, where, length and narrator, then the rest, which depends on those answers. Use one batch if everything left fits, and more only if the tool's limit needs it. Never merge two questions or drop one. Without such a tool, send one short message.
    - **Style:** the 3 that suit this idea best, one line each on how it would look and sound.
    - **Where it will be shown:** YouTube or a website (`landscape`), phone (`vertical`), feed (`square`).
    - **Length:** 15, 30 or 60 seconds.
    - **Narrator:** the style's own kind of voice, another tone or language, or none. Name the service you would use from the list you got. If neither Murf nor ElevenLabs has a key, say so and let them choose: add a key (`nv key murf` opens a file for them to paste it in) or the free voice. Never switch service without telling them.
+   - **Subtitles in the picture:** bottom, top or off. Suggest what the style does by itself (see "Voice, music and sound"). Viewers can't turn these off; the separate `.srt` file comes either way.
    - **Checking first:** do they want to read the script and hear the voice before you draw, or leave it to you? Suggest leaving it to you.
    - **Download**, only if `nv new` lists one: what and how big. After their yes, run `nv setup`, or `nv setup kokoro` for the free voice.
 
@@ -27,10 +28,10 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
 4. **Read the style's guide**, `references/styles/<name>.md`, and only that one. A style is a different kind of video, not a color theme: it has its own scenes, way of speaking, narrator, sounds and music.
 5. **Write the narration.** Read `references/script.md` first: what makes a script worth watching, and an order for each kind of topic. Use that style's way of speaking, about 2.3 words a second. Write it to be spoken: contractions, long and short sentences mixed, commas where a person would breathe. Flat sentences sound robotic in any voice.
 6. **Record it:** save the lines as `video.json` in the temporary folder and run `nv voice <folder>/video.json`. It gives the real timing and a sound file, and the build won't voice those lines again. If they asked to check first, give them that file and every line with a few words on what is on screen, and change it until they agree. Otherwise go on. Skip this without narration.
-7. **Add the pictures** to `video.json`, with your drawings beside it. Write them all in one go, and run the draft in the same command. Draw what returns in several scenes once, and reuse it (`"parts"`, in `references/custom-scenes.md`). Plan only sounds that exist (see below). If they want to keep the working files, use a folder of theirs instead.
+7. **Add the pictures** to `video.json`, with your drawings beside it. If the video shows a product, site or work that exists, use a recording, clip or image of it, in any style, and draw only what surrounds it. Write them all in one go, and run the draft in the same command. Draw what returns in several scenes once, and reuse it (`"parts"`, in `references/custom-scenes.md`). Plan only sounds that exist (see below). If they want to keep the working files, use a folder of theirs instead.
 8. **Draft:** `nv draft <folder>/video.json`. It is free and gives a sheet with an early and a late frame of every beat, and a list of problems. Look, fix everything you see in one go, and draft again. Check a beat that moves with `nv strip <folder>/video.json <beat>`. If you can't view images, rely on the list and ask the user to look.
 9. **Build:** `nv build <folder>/video.json` saves the `.mp4` and `.srt` in the folder you run it from, or in Downloads if that is no real place to work. Run it from the user's folder, not the temporary one; to save elsewhere, add that folder at the end. It finishes even if small things could be better, and lists them; build again only for what the viewer would notice. A new build renders only the scenes that changed.
-10. **Hand it over:** give the path it printed, with one line on the style and voice, and offer a change of style, length or narrator.
+10. **Hand it over:** give the paths of the video and, if there is narration, its `.srt`, with one line on the style and voice, and offer a change of style, length, narrator or subtitles. If the subtitles are in the picture, say that uploading the `.srt` too can show the words twice.
 
 `nv` means `sh <skill>/scripts/nv`, or `<skill>\scripts\nv.cmd` on Windows without a Unix shell; `<skill>` is the folder this file is in. `setup` and `build` can take minutes, so run them in the background if your commands have a time limit.
 
@@ -108,7 +109,7 @@ All three are on and match the style. To change them:
 - `"voice"`: `"murf"`, `"elevenlabs"` or `"kokoro"` (free, local), as the user chose; a video with narration doesn't build without it. Keys (`MURF_API_KEY`, `ELEVENLABS_API_KEY`) go in `~/.explanatory-videos/.env`, or in a `.env` in the user's folder; never ask for them in chat. Every style brings its own narrator for Murf and the free voice; for ElevenLabs the build report says who fits. To cast another, find one with `nv voices murf british`, then set `{"provider": "murf", "id": "...", "speed": 1.05}`. Murf voices have tones, such as Sad or Conversational, listed with each voice: set `"tone"` there for all lines, or on a beat where the feeling changes. Once or twice a video is enough. Several speakers: `"who": "dad"` on a beat and `"cast": {"dad": "voice-id"}`. Other services: `references/voice-adapter.md`.
 - `"music"`: `false`, or a path to a file the user may use.
 - `"sfx"`: `false`, or on a beat `[["ding", "gas"]]` to play one on a word. `hit` is the style's sound for the key moment; the end of the video gets it if nothing else did. Kit: `click key pop tick glass whoosh air success error ding thud slam boom riser shimmer pow zip marker paper page tap stamp type beep plot reel gong coin jump win blip bump send receive snap scribble wipe boot lever fire wind rain waves heartbeat`, or a file. `"snap#2"` is the second time the voice says "snap", here and in any cue.
-- `"subtitles"`: `top`, `bottom` or `off`. Styles that show the words themselves leave them off. The `.srt` is written either way.
+- `"subtitles"`: `top`, `bottom` or `off`, as the user chose. By themselves `clean`, `cinema`, `math`, `papercut` and `whiteboard` put them at the bottom, and the others leave them off. `blueprint`, `retro` and `terminal` have room at the bottom, not at the top. `bold`, `chat`, `comic` and `pixel` already show words where subtitles would go: suggest off and say why. If the user still wants them, look for overlaps in the draft; the problem list doesn't catch them. The `.srt` is written either way.
 - No narration: leave out `say`, give each beat a `"time"` in seconds, and use seconds as cues: `"cue": "1.5"`.
 
 For trimming, joining, GIFs or smaller files, read `references/ffmpeg.md`.
