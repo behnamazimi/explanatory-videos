@@ -6,6 +6,7 @@
   "voice": {
     "about": "confident and quick, like a design film",
     "kokoro": "am_michael",
+    "murf": { "id": "en-US-zion", "tone": "Promo" },
     "speed": 1.1,
     "fx": "acompressor=threshold=-18dB:ratio=4:makeup=2"
   },

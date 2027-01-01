@@ -2,7 +2,12 @@
   "gap": 0.6,
   "subtitles": "bottom",
   "scenes": { "steps": "formula", "curves": "graph", "surface": "surface" },
-  "voice": { "about": "calm, curious lecturer who leaves room to think", "kokoro": "am_michael", "speed": 0.96 },
+  "voice": {
+    "about": "calm, curious lecturer who leaves room to think",
+    "kokoro": "am_michael",
+    "murf": { "id": "en-US-dylan", "tone": "Documentary" },
+    "speed": 0.96
+  },
   "sounds": { "item": "glass", "hit": "shimmer", "scene": "air", "open": "air" },
   "music": {
     "bpm": 76,

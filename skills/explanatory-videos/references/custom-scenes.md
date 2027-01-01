@@ -6,7 +6,7 @@
 
 - Colors that fit the style: `var(--fg) --dim --accent --accent2 --good --bad --card --line`. Fonts: `--font-h`, `--font-b`.
 - `class="in"` enters with the style's motion. `class="draw"` on a path, line, circle or rect draws its line. In `whiteboard` and `blueprint` everything draws itself, without classes.
-- `data-cue="word"` with `class="in"`, `draw` or your own animation waits for that spoken word and plays the style's sound. `word#2` is the second time it is said. `data-sfx="zip"` picks another one, `none` silences it. When many things share a cue, silence all but the first.
+- `data-cue="word"` with `class="in"`, `draw` or your own animation waits for that spoken word and plays the style's sound. `word#2` is the second time it is said. `data-sfx="zip"` picks another one, `none` silences it, and `hit` is the style's own sound for the key moment: use it once, on the answer. When many things share a cue, silence all but the first.
 - An arrow is one unbroken path, so the head comes last: `d="M10 50H200L180 35L200 50L180 65"`.
 - Own motion: a `<style>` with `@keyframes`, started by the cue with `animation: fly 1s var(--at, 0s) both`. It is rendered frame by frame. CSS transitions don't run.
 - Transforms in SVG turn around `0 0` unless you add `transform-box: fill-box; transform-origin: center`.

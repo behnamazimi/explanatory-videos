@@ -1,7 +1,12 @@
 {
   "gap": 0.45,
   "subtitles": "bottom",
-  "voice": { "about": "warm, clear teacher, talking to one person", "kokoro": "af_sarah", "speed": 1.05 },
+  "voice": {
+    "about": "warm, clear teacher, talking to one person",
+    "kokoro": "af_sarah",
+    "murf": { "id": "en-US-amara", "tone": "Conversational" },
+    "speed": 1.05
+  },
   "sounds": { "item": null, "hit": null, "scene": "air", "open": null },
   "music": {
     "bpm": 104,

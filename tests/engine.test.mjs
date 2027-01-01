@@ -5,7 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { play } from '../skills/explanatory-videos/scripts/lib/music.mjs';
 import { frameRate, pieces, plan, srt, styleFiles } from '../skills/explanatory-videos/scripts/lib/render.mjs';
-import { KIT_NAMES, sound } from '../skills/explanatory-videos/scripts/lib/sfx.mjs';
+import { KIT_NAMES, loudness, mix, sound } from '../skills/explanatory-videos/scripts/lib/sfx.mjs';
 import {
   advice,
   deliver,
@@ -211,4 +211,59 @@ test('errors from other programs come with a next step', () => {
   ])
     assert.match(advice(String(error)), /** @type {RegExp} */ (tip));
   assert.equal(advice('beats is empty'), '');
+});
+
+test('voice, music and effects keep their distance, however loud they come in', () => {
+  const tone = (secs, gain, hz = 440) =>
+    Float32Array.from({ length: secs * 48000 }, (_, i) => gain * Math.sin((i / 48000) * 2 * Math.PI * hz));
+  const part = (a, from, to) => loudness(a.subarray(from * 48000, to * 48000));
+  for (const [voice, tune] of [
+    [0.02, 0.9],
+    [0.8, 0.01],
+  ]) {
+    const voices = [{ at: 4, dur: 4, samples: tone(4, voice) }];
+    const all = { total: 12, dir: '.', events: [] };
+    const talk = part(mix({ ...all, voices }), 5, 7);
+    const full = mix({ ...all, voices: voices.map((v) => ({ ...v, samples: tone(4, 0) })), music: tone(12, tune) });
+    assert.ok(Math.abs(talk + 20) < 0.5, `voice at ${talk}`);
+    assert.ok(Math.abs(part(full, 0.5, 3) - talk + 12) < 0.5, 'music in a pause');
+    assert.ok(Math.abs(part(full, 5, 7) - talk + 18) < 0.5, 'music under the voice');
+  }
+  const boom = [{ t: 5, name: 'boom', gain: 3 }];
+  const quiet = mix({ total: 12, dir: '.', events: boom, voices: [{ at: 4, dur: 4, samples: tone(4, 0) }] });
+  assert.ok(part(quiet, 5, 5.5) < -27, 'an effect covers the voice');
+});
+
+test('a reaction to the last message can be seen', async () => {
+  const voices = [{ words: words('Exactly.'), dur: 1 }];
+  const t = await plan({ style: 'chat', beats: [{ who: 'nora', say: 'Exactly.', react: '👍' }] }, voices, '.', '.');
+  assert.ok(t.total - t.scenes[0].lines[0].end > 1.5);
+});
+
+test('with Murf, every style has a narrator of its own, and a missing tone is no reason to stop', async (c) => {
+  const dir = newFolder(),
+    sent = [],
+    tone = Float32Array.from({ length: 48000 }, (_, i) => Math.sin(i / 10) / 2);
+  const { MURF_API_KEY } = process.env;
+  process.env.MURF_API_KEY = 'test';
+  c.mock.method(globalThis, 'fetch', async (_, { body }) => {
+    sent.push(JSON.parse(body));
+    if (sent.at(-1).style) return new Response('unknown style', { status: 400 });
+    return Response.json({ encodedAudio: wav(tone).toString('base64') });
+  });
+  c.mock.method(console, 'log', () => {});
+  try {
+    const voice = (spec, name) => voiceBeats({ voice: 'murf', ...spec }, dir, dir, false, styleFiles(name, '.').data);
+    const r = await voice({ beats: [{ say: 'Hello there.' }] }, 'retro');
+    assert.equal(r.wanted, null);
+    assert.match(sent[0].voiceId, /^en-UK-/);
+    assert.ok(sent[0].style && !sent[1].style);
+    await voice({ voice: { provider: 'murf', id: 'en-US-natalie' }, beats: [{ say: 'Hello again.' }] }, 'retro');
+    assert.equal(sent.at(-1).voiceId, 'en-US-natalie');
+    assert.ok(!sent.at(-1).style, 'the tone of another voice');
+  } finally {
+    if (MURF_API_KEY === undefined) delete process.env.MURF_API_KEY;
+    else process.env.MURF_API_KEY = MURF_API_KEY;
+    fs.rmSync(dir, { recursive: true });
+  }
 });

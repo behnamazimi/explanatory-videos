@@ -1,13 +1,15 @@
 {
   "gap": 0.7,
   "lead": 0.6,
+  "intro": 0.6,
   "subtitles": "bottom",
   "scenes": { "shot": "shot" },
   "voice": {
     "about": "deep, slow movie-trailer narrator, close to the microphone",
     "kokoro": "am_onyx",
+    "murf": { "id": "en-US-carter", "tone": "Documentary" },
     "speed": 0.9,
-    "fx": "bass=g=4:f=140,aecho=0.85:0.6:60|110:0.16|0.09"
+    "fx": "bass=g=3:f=140"
   },
   "sounds": { "item": "shimmer", "hit": "boom", "scene": "boom", "open": "riser" },
   "music": {

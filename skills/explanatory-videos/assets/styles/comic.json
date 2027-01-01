@@ -2,7 +2,12 @@
   "fps": 24,
   "gap": 0.45,
   "subtitles": "off",
-  "voice": { "about": "low, dry noir narrator, short sentences", "kokoro": "am_onyx", "speed": 0.94 },
+  "voice": {
+    "about": "low, dry noir narrator, short sentences",
+    "kokoro": "am_onyx",
+    "murf": { "id": "en-US-daniel", "tone": "Storytelling" },
+    "speed": 0.94
+  },
   "sounds": { "item": "tap", "hit": "slam", "scene": "page", "open": "whoosh" },
   "music": {
     "bpm": 88,

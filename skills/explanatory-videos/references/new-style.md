@@ -23,7 +23,8 @@ Put up to three files next to `video.json` and use `"style": "my-style"`. Begin 
 ```
 
 - `gap` is the pause between beats; `about` tells which narrator to look for in Murf or ElevenLabs; `fx` is an ffmpeg audio filter.
-- `sounds` are played when something appears, on a big moment, on a cut and at the start.
+- `sounds` are played when something appears, on the key moment, on a cut and at the start.
+- Voice, music and sounds are balanced for you. `gain` only sets the tune against its ambience.
 - A music part is an instrument, 16 steps per bar and a volume. Digits are notes of the bar's chord, `x` a hit, `.` a rest, `|` the next bar. Instruments: `pluck marimba bells piano honky square lead bass synth pad drone kick snare clap hat brush tock`. Ambience: `projector hum wind vinyl`, or with a volume `["wind", 0.5]`.
 - `"fps": 24` saves the video at that speed, for a style that moves in steps. `"carries": true` says that scenes show something of earlier ones, so a rebuild renders those after a change again too.
 

@@ -216,7 +216,7 @@ const commands = {
     await st.browser.close();
     const all = [...p.timeline.events, ...st.info.events]
       .filter((e) => p.spec.sfx !== false || e.asked)
-      .map((e) => ({ ...e, name: styled(e.name, p.style.sounds) }));
+      .map((e) => ({ ...e, hit: e.name === 'hit', name: styled(e.name, p.style.sounds) }));
     const events = thin(all.filter((e) => e.name));
     let next = 0.25;
     const made = await encode(p.spec, p.timeline, p.voices, events, p.dir, p.cache, `${p.base}.mp4`, st.served, (f) => {
@@ -236,11 +236,13 @@ const commands = {
   },
 };
 
-// Drop automatic sounds that would pile up on each other.
+// Drop automatic sounds that would pile up on each other. The key moment is never the one to go.
 function thin(events) {
-  const out = [];
+  const out = [],
+    hits = events.filter((e) => e.hit);
   for (const e of events.sort((a, b) => a.t - b.t)) {
-    if (!e.asked && e.name !== 'key' && out.some((o) => o.name !== 'key' && e.t - o.t < 0.22)) continue;
+    const extra = !e.asked && !e.hit && e.name !== 'key';
+    if (extra && [...out, ...hits].some((o) => o.name !== 'key' && Math.abs(e.t - o.t) < 0.22)) continue;
     out.push(e);
   }
   return out;

@@ -1,7 +1,12 @@
 {
   "gap": 0.4,
   "subtitles": "off",
-  "voice": { "about": "dry, precise engineer reading a report", "kokoro": "bm_daniel", "speed": 1.05 },
+  "voice": {
+    "about": "dry, precise engineer reading a report",
+    "kokoro": "bm_daniel",
+    "murf": { "id": "en-UK-peter", "tone": "Narration" },
+    "speed": 1.05
+  },
   "sounds": { "item": null, "hit": "stamp", "scene": "lever", "open": "lever" },
   "music": {
     "bpm": 112,

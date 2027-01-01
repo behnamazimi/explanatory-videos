@@ -170,7 +170,7 @@
           for (const [k, v] of Object.entries(o || {})) if (words.some((w) => key(w.text) === key(k))) return v;
         };
         const face = (size, weight = 800) => `${weight} ${size}px Inter`;
-        const cards = phrases(sc.lines.flatMap((l) => l.words)).map((p, i) => {
+        const cards = phrases(sc.lines.flatMap((l) => l.words)).map((p, i, all) => {
           const r = rows(p, K.tall ? 8 : 11),
             words = r.flat(),
             hot = pick(b.paint, words);
@@ -188,7 +188,9 @@
               (K.H * (note ? 0.7 : 0.84)) / (r.length * 0.86),
               K.H * 0.62,
             );
-          p.forEach((w, n) => K.events.push({ t: w.start - 0.03, name: n ? 'tick' : 'thud', gain: n ? 0.35 : 0.8 }));
+          // The last poster lands harder.
+          const first = sc === K.T.scenes.at(-1) && i === all.length - 1 ? 'hit' : 'thud';
+          p.forEach((w, n) => K.events.push({ t: w.start - 0.03, name: n ? 'tick' : first, gain: n ? 0.35 : 0.8 }));
           return {
             r,
             size,

@@ -739,6 +739,27 @@
     for (const sc of scenes) for (const b of new Set([sc.beat, ...(sc.lines || []).map((l) => l.beat)])) visit(b, sc.n);
   }
 
+  // Every style has a sound for its key moment. If no scene played it, the last thing to appear in the video gets it:
+  // that is where the answer is.
+  function keyMoment() {
+    const last = T.scenes.at(-1),
+      hit = T.sounds?.hit,
+      here = events.filter((e) => e.t >= last.start);
+    if (!hit || [...events, ...(T.events || [])].some((e) => e.name === 'hit') || here.some((e) => e.name === hit))
+      return;
+    const late = (name) => here.filter((e) => e.name === name).sort((a, b) => b.t - a.t)[0];
+    const shown = late('item');
+    if (shown) return Object.assign(shown, { name: 'hit', gain: 0.7 });
+    const drawn = strokes.filter((x) => x.sc === last).map((x) => x.to),
+      riser = late('riser');
+    let t;
+    if (riser)
+      t = riser.t + 1.1; // what it leads up to
+    else if (drawn.length) t = Math.max(...drawn);
+    else if (last.layout === 'html' && T.scenes.length > 1) t = last.start + 0.3;
+    if (t != null) events.push({ t: Math.min(t, last.end - 0.6), name: 'hit', gain: 0.7 });
+  }
+
   window.start = async (timeline, iconSet) => {
     T = timeline;
     icons = iconSet;
@@ -787,6 +808,7 @@
     await S.start?.(K);
     T.scenes.forEach(build);
     for (const sc of T.scenes) await sc.load?.();
+    keyMoment();
     await Promise.all(
       [...document.images]
         .filter((i) => i.getAttribute('src'))

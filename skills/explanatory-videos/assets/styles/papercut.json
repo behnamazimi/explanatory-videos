@@ -1,7 +1,12 @@
 {
   "gap": 0.6,
   "subtitles": "bottom",
-  "voice": { "about": "calm documentary narrator, warm and unhurried", "kokoro": "bf_emma", "speed": 0.94 },
+  "voice": {
+    "about": "calm documentary narrator, warm and unhurried",
+    "kokoro": "bf_emma",
+    "murf": { "id": "en-UK-amber", "tone": "Documentary" },
+    "speed": 0.94
+  },
   "sounds": { "item": "paper", "hit": "tap", "scene": "page", "open": "paper" },
   "music": {
     "bpm": 76,

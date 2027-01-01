@@ -110,19 +110,21 @@ export async function voiceBeats(spec, dir, cache, draft, style = {}) {
   if (!chosen && mod?.defaultVoice && !fs.existsSync(saved))
     fs.writeFileSync(saved, JSON.stringify(await mod.defaultVoice()));
   if (!chosen && fs.existsSync(saved)) cfg.id = readJson(saved).id;
-  // Each style has its own narrator. Built-in voices are picked here; for other services the note says who fits.
-  const role = style.voice || {};
-  if (cfg.provider === 'kokoro') cfg.id ||= role.kokoro;
+  // Each style has its own narrator, for the services whose voices everyone has. For others the note says who fits.
+  const role = style.voice || {},
+    fit = typeof role[cfg.provider] === 'string' ? { id: role[cfg.provider] } : role[cfg.provider] || {};
+  const { cast, ...usual } = fit;
+  if (!cfg.id) Object.assign(cfg, { ...usual, ...cfg });
   cfg.speed ||= role.speed || 1;
   // `who` on a beat picks another speaker, from the video's own "cast" or the style's.
   const lineCfg = (b) => {
-    const id = b.who && (spec.cast?.[b.who] || (cfg.provider === 'kokoro' && role.cast?.[b.who]));
+    const id = b.who && (spec.cast?.[b.who] || cast?.[b.who] || (cfg.provider === 'kokoro' && role.cast?.[b.who]));
     return { ...cfg, ...(typeof id === 'string' ? { id } : id), ...(b.tone && { tone: b.tone }) };
   };
   let chars = 0,
     guessed = 0;
   const out = [];
-  for (const b of spec.beats) {
+  for (const [i, b] of spec.beats.entries()) {
     const text = (b.say || '').trim();
     if (!text) {
       out.push({ dur: 0, words: [], samples: null });
@@ -137,7 +139,8 @@ export async function voiceBeats(spec, dir, cache, draft, style = {}) {
       continue;
     }
     if (!fs.existsSync(`${base}.json`)) {
-      const r = await mod.synth(text, line);
+      const near = (k) => (spec.beats[k]?.who === b.who ? spec.beats[k]?.say : undefined);
+      const r = await mod.synth(text, { ...line, before: near(i - 1), after: near(i + 1) });
       fs.writeFileSync(`${base}.audio`, r.audio);
       fs.writeFileSync(`${base}.json`, JSON.stringify(r.words || null));
       chars += text.length;
@@ -165,7 +168,7 @@ export async function voiceBeats(spec, dir, cache, draft, style = {}) {
       : silent
         ? 'none'
         : `${path.basename(cfg.provider)} ${cfg.id || ''}`.trim(),
-    wanted: !draft && !chosen && cfg.provider !== 'kokoro' ? role.about : null,
+    wanted: !draft && !chosen && !fit.id ? role.about : null,
     chars,
   };
 }

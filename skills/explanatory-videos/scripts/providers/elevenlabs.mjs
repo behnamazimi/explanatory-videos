@@ -6,12 +6,19 @@ async function ok(r) {
   return r;
 }
 
-export async function synth(text, { id, speed = 1, model = 'eleven_multilingual_v2' }) {
+export async function synth(text, { id, speed = 1, model = 'eleven_multilingual_v2', stability = 0.4, before, after }) {
   const r = await ok(
     await fetch(`${API}/v1/text-to-speech/${encodeURIComponent(id)}/with-timestamps?output_format=mp3_44100_128`, {
       method: 'POST',
       headers: headers(),
-      body: JSON.stringify({ text, model_id: model, voice_settings: { speed: Math.max(0.7, Math.min(1.2, speed)) } }),
+      body: JSON.stringify({
+        text,
+        model_id: model,
+        // A lower stability lets the voice move more; the lines around this one keep the delivery connected.
+        voice_settings: { speed: Math.max(0.7, Math.min(1.2, speed)), stability },
+        ...(before && { previous_text: before }),
+        ...(after && { next_text: after }),
+      }),
     }),
   );
   const j = await r.json();

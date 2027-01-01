@@ -265,6 +265,41 @@ const DEFAULTS = { item: 'pop', hit: 'ding', scene: 'whoosh', open: null, click:
 export const known = (name, dir) => name in KIT || name in DEFAULTS || fs.existsSync(path.resolve(dir, name));
 export const styled = (name, sounds = {}) => (name in DEFAULTS ? { ...DEFAULTS, ...sounds }[name] : name);
 
+// Loudness as the ear hears it (the K-weighting of ITU-R BS.1770), in tenths of a second.
+function blocks(a) {
+  const size = RATE / 10,
+    out = [];
+  let [x1, x2, y1, y2, z1, z2, sum] = [0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i],
+      y = 1.53512486 * x - 2.6916962 * x1 + 1.19839281 * x2 + 1.69065929 * y1 - 0.73248077 * y2,
+      z = y - 2 * y1 + y2 + 1.99004745 * z1 - 0.99007225 * z2;
+    [x2, x1, y2, y1, z2, z1] = [x1, x, y1, y, z1, z];
+    sum += z * z;
+    if ((i + 1) % size === 0 || i === a.length - 1) {
+      out.push(sum / size);
+      sum = 0;
+    }
+  }
+  return out;
+}
+const dB = (power) => 10 * Math.log10(power + 1e-12) - 0.691;
+const mean = (list) => list.reduce((n, v) => n + v, 0) / (list.length || 1);
+/** How loud a recording is, leaving out its pauses. */
+export function loudness(a) {
+  const list = blocks(a),
+    floor = mean(list) / 10;
+  return dB(mean(list.filter((v) => v >= floor)));
+}
+const loudest = (a) => dB(blocks(a).reduce((n, v) => max(n, v), 0));
+const times = (db) => 10 ** (db / 20);
+const SILENT = -60;
+
+// The balance of every video, in dB. Everything is set against the voice, so each style and narrator is as clear.
+const VOICE = -20;
+const MUSIC = { spoken: -18, pause: -12 };
+const EFFECT = { spoken: -8, pause: 3 }; // at most; softer ones stay as they are
+
 /**
  * One mono track.
  * @param {{ total: number, voices: {at: number, samples: Float32Array | null, dur: number}[],
@@ -272,21 +307,39 @@ export const styled = (name, sounds = {}) => (name in DEFAULTS ? { ...DEFAULTS, 
  */
 export function mix({ total, voices, events, music, dir }) {
   const out = new Float32Array(Math.ceil(total * RATE));
-  const add = (s, t, g) => {
-    const o = max(0, Math.round(t * RATE));
-    for (let i = 0; i < s.length && o + i < out.length; i++) out[o + i] += s[i] * g;
-  };
-  for (const v of voices) if (v.samples) add(v.samples, v.at, 1);
-  for (const e of events) add(sound(e.name, dir), e.t, (e.gain ?? 1) * 0.3);
-  if (music) {
-    // Music steps back while someone speaks.
-    const spoken = voices.filter((v) => v.samples).map((v) => [v.at - 0.15, v.at + v.dur + 0.1]);
-    let g = 1;
-    for (let i = 0; i < out.length && i < music.length; i++) {
-      const t = i / RATE;
-      if (i % 480 === 0 || i === 0) g += ((spoken.some(([a, b]) => t > a && t < b) ? 0.5 : 1) - g) * 0.05;
-      out[i] += music[i] * g;
-    }
+  // 1 while someone speaks, 0 in the pauses, with short slopes. One value per millisecond.
+  const MS = RATE / 1000,
+    spoken = new Float32Array(Math.ceil(total * 1000) + 1);
+  for (const v of voices) {
+    if (!v.samples) continue;
+    const from = v.at - 0.25,
+      to = v.at + v.dur + 0.25;
+    for (let i = max(0, Math.floor(from * 1000)); i < spoken.length && i < to * 1000; i++)
+      spoken[i] = max(spoken[i], min(1, (i / 1000 - from) / 0.2, (to - i / 1000) / 0.2));
   }
+  const add = (s, t, gain) => {
+    const o = max(0, Math.round(t * RATE));
+    for (let i = 0; i < s.length && o + i < out.length; i++) out[o + i] += s[i] * gain(o + i);
+  };
+  // Between two levels, following the voice.
+  const follow = (pause, talk) => (i) => {
+    const u = spoken[Math.floor(i / MS)];
+    return pause + (talk - pause) * u;
+  };
+  for (const v of voices) {
+    const now = v.samples ? loudness(v.samples) : SILENT;
+    if (now > SILENT) add(v.samples, v.at, () => times(VOICE - now));
+  }
+  for (const e of events) {
+    const s = sound(e.name, dir),
+      g = (e.gain ?? 1) * 0.3,
+      now = loudest(s) + 20 * Math.log10(g || 1e-6),
+      cap = (most) => g * times(min(0, VOICE + most - now));
+    add(s, e.t, follow(cap(EFFECT.pause), cap(EFFECT.spoken)));
+  }
+  const tune = music ? loudness(music) : SILENT;
+  if (tune > SILENT) add(music, 0, follow(times(VOICE + MUSIC.pause - tune), times(VOICE + MUSIC.spoken - tune)));
+  const peak = out.reduce((n, v) => max(n, abs(v)), 0);
+  if (peak > 0.98) for (let i = 0; i < out.length; i++) out[i] *= 0.98 / peak;
   return out;
 }

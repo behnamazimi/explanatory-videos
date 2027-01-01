@@ -6,9 +6,11 @@ async function ok(r) {
   return r;
 }
 
-export async function synth(text, { id = 'en-US-natalie', speed = 1, tone, lang }) {
-  const r = await ok(
-    await fetch(`${API}/generate`, {
+// `variation` (0 to 5) is how freely the voice moves in pitch, pace and pauses. Murf's own default is 1.
+export async function synth(text, voice) {
+  const { id = 'en-US-natalie', speed = 1, tone, lang, pitch, variation = 3 } = voice;
+  const send = (style) =>
+    fetch(`${API}/generate`, {
       method: 'POST',
       headers: headers(),
       body: JSON.stringify({
@@ -20,11 +22,20 @@ export async function synth(text, { id = 'en-US-natalie', speed = 1, tone, lang 
         rate: Math.max(-50, Math.min(50, Math.round((speed - 1) * 100))),
         wordTimestamps: true,
         ...(!lang || /^en/i.test(lang) ? { wordDurationsAsOriginalText: true } : {}),
-        ...(tone && { style: tone }),
+        variation,
+        ...(pitch && { pitch }),
+        ...(style && { style }),
         ...(lang && { locale: lang }),
       }),
-    }),
-  );
+    });
+  let r = await send(tone);
+  // Not every voice has every tone. Its usual one is better than no video.
+  if (r.status === 400 && tone) {
+    const plain = await send();
+    if (plain.ok) console.log(`${id} can't speak in the tone "${tone}", so it used its usual one.`);
+    r = plain.ok ? plain : r;
+  }
+  await ok(r);
   const j = await r.json();
   const audio = j.encodedAudio
     ? Buffer.from(j.encodedAudio, 'base64')
@@ -33,11 +44,13 @@ export async function synth(text, { id = 'en-US-natalie', speed = 1, tone, lang 
   return { audio, words };
 }
 
+const tones = (v) => (v.supportedLocales?.[v.locale]?.availableStyles || v.availableStyles || []).join(', ');
+
 export async function voices() {
-  const list = await (await ok(await fetch(`${API}/voices`, { headers: headers() }))).json();
+  const list = await (await ok(await fetch(`${API}/voices?model=gen3`, { headers: headers() }))).json();
   return list.map((v) => ({
     id: v.voiceId,
-    about: [v.displayName, v.gender, v.accent, v.availableStyles?.length && `tones: ${v.availableStyles.join(', ')}`]
+    about: [v.displayName, v.gender, v.accent || v.locale, v.description, tones(v) && `tones: ${tones(v)}`]
       .filter(Boolean)
       .join(' '),
   }));

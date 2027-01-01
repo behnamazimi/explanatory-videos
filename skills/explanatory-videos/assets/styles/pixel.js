@@ -441,7 +441,7 @@
         c.height = h;
         const actors = (b.actors || []).map((a, i) => {
           const m = document.createElement('i');
-          cue(m, a.cue || '', a.cue, a.sfx || { beam: 'whoosh', scatter: 'shimmer', sky: 'riser' }[a.do] || 'blip');
+          cue(m, a.cue || '', a.cue, a.sfx || { beam: 'whoosh', scatter: 'shimmer', sky: 'riser' }[a.do] || 'item');
           return { ...a, i, at: () => Number.parseFloat(m.style.getPropertyValue('--at')) || 0 };
         });
         const heroX = Math.round(w * (b.heroX ?? (K.tall ? 0.4 : 0.24))),

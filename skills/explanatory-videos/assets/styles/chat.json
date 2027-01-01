@@ -8,6 +8,17 @@
   "voice": {
     "about": "two natural adult voices in a real conversation; set them in \"cast\" by the names used in \"who\"",
     "kokoro": "am_michael",
+    "murf": {
+      "id": "en-US-zion",
+      "tone": "Conversational",
+      "cast": {
+        "me": "en-US-zion",
+        "dad": "en-US-wayne",
+        "mom": "en-US-daisy",
+        "friend": "en-US-cooper",
+        "expert": "en-UK-hazel"
+      }
+    },
     "speed": 1.0,
     "cast": {
       "me": "af_bella",

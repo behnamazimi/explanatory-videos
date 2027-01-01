@@ -136,6 +136,8 @@ export async function plan(spec, voices, dir, cache) {
         );
       }
       len += beat.hold || 0;
+      // A reaction comes after the last words, and needs a moment to be seen.
+      if (beat.react && k === spec.beats.length - 1) len = Math.max(len, LEAD + v.dur + 1.7);
       const words = v.words.map((w) => ({ word: w.word, start: start + LEAD + w.start, end: start + LEAD + w.end }));
       sc.words.push(...words);
       sc.lines.push({ start: start + LEAD, end: start + LEAD + v.dur, words, beat });
@@ -163,6 +165,7 @@ export async function plan(spec, voices, dir, cache) {
     problems,
     total: t,
     chunks: chunk(said),
+    sounds: style.sounds,
     subtitles: spec.subtitles ?? style.subtitles ?? 'top',
   };
 }

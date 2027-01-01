@@ -1,7 +1,12 @@
 {
   "gap": 0.45,
   "subtitles": "bottom",
-  "voice": { "about": "clear, composed presenter, like a product film", "kokoro": "af_heart", "speed": 1.0 },
+  "voice": {
+    "about": "clear, composed presenter, like a product film",
+    "kokoro": "af_heart",
+    "murf": { "id": "en-US-ariana", "tone": "Narration" },
+    "speed": 1.0
+  },
   "sounds": { "item": "air", "hit": "glass", "scene": "whoosh", "open": "air" },
   "music": {
     "bpm": 96,

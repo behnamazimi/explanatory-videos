@@ -8,12 +8,13 @@
   "voice": {
     "about": "calm senior engineer thinking aloud, dry",
     "kokoro": "am_echo",
+    "murf": { "id": "en-US-wayne", "tone": "Conversational" },
     "speed": 1.04,
     "fx": "highpass=f=90"
   },
   "sounds": {
     "item": "tick",
-    "hit": "beep",
+    "hit": "success",
     "scene": null,
     "open": "key"
   },
