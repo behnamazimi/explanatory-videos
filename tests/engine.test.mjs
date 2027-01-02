@@ -206,6 +206,8 @@ test('errors from other programs come with a next step', () => {
   for (const [error, tip] of [
     ['npm error code ENOTFOUND', /network access/],
     ["EACCES: permission denied, mkdir '/x'", /EXPLANATORY_VIDEOS_HOME/],
+    ["ENOENT: no such file or directory, mkdir '/x'", /sandbox/], // a read-only folder, in Node's words
+    ['spawnSync ffmpeg EPERM', /sandbox/],
     ['ENOSPC: no space left on device', /disk is full/],
     ['Host system is missing dependencies to run browsers', /install-deps/],
     ['SELF_SIGNED_CERT_IN_CHAIN', /NODE_EXTRA_CA_CERTS/],

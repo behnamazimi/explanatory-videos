@@ -4,4 +4,5 @@ interface Window {
   SCENES: Record<string, any>;
   start: (...args: any[]) => any;
   seek: (t: number) => any;
+  cutOff: () => string[];
 }

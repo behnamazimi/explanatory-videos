@@ -80,8 +80,9 @@ const CAUSES = [
     'The download was blocked, or there is no internet. If you run in a sandbox, run this again with network access. Behind a company proxy, set HTTPS_PROXY to its address.',
   ],
   [
-    /EACCES|EPERM|EROFS|permission denied|operation not permitted/i,
-    `The system didn't allow this. If you run in a sandbox, run this again outside it, with access to ${HOME}. To use another folder, set EXPLANATORY_VIDEOS_HOME.`,
+    // Node reports a read-only folder as missing when it makes a folder in it.
+    /EACCES|EPERM|EROFS|ENOENT[^\n]* mkdir|permission denied|operation not permitted/i,
+    `The system didn't allow this. If you run in a sandbox, run this again outside it: ask the user for that permission once, for every nv command. If it is only that ${HOME} can't be written to, set EXPLANATORY_VIDEOS_HOME to another folder.`,
   ],
 ];
 export function advice(error) {
@@ -130,7 +131,8 @@ export function ffmpeg(args, input) {
   try {
     return execFileSync(bin, ['-hide_banner', '-loglevel', 'error', '-y', ...args], { input, maxBuffer: 1 << 30 });
   } catch (e) {
-    fail(`ffmpeg failed: ${String(e.stderr || e.message).slice(-500)}`);
+    const why = String(e.stderr || '').trim() || e.message; // a blocked start leaves nothing in stderr
+    fail(`ffmpeg failed: ${why.slice(-500)}${advice(why)}`);
   }
 }
 export const ffmpegStream = (args) =>

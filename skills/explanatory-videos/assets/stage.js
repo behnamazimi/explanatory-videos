@@ -833,6 +833,21 @@
     return { problems, events };
   };
 
+  // Words in the user's drawing that the edge of the frame cuts through at this moment.
+  window.cutOff = () => {
+    const sc = T.scenes.find((s) => s.el.style.display !== 'none' && s.beat.html);
+    if (!sc) return [];
+    return [...sc.el.querySelectorAll('text')]
+      .filter((e) => {
+        const r = e.getBoundingClientRect(),
+          y = r.height * 0.25; // the box is taller than the letters
+        if (!r.width || r.right <= 0 || r.left >= W || r.bottom <= 0 || r.top >= H) return false;
+        if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+        return r.left < -4 || r.right > W + 4 || r.top < -y || r.bottom > H + y;
+      })
+      .map((e) => e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40));
+  };
+
   window.seek = async (t) => {
     const q = S.fps ? Math.floor(t * S.fps + 1e-6) / S.fps : t; // hand-made styles move in steps
     if (S.paint && !S.once) S.paint(S.ctx, W, H, q, K);

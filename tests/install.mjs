@@ -68,4 +68,15 @@ async function build(name) {
   const second = /^Video: (.+)$/m.exec(again)?.[1] || '';
   assert.ok(Math.abs(decode(second).length / 48000 - seconds) < 0.05, `${name}: the rebuild has another length`);
 }
-await Promise.all([build(style), build('recording')]);
+
+// An agent that can't look at pictures must still hear about words that don't fit.
+async function cutOff() {
+  const file = path.join(fs.mkdtempSync(path.join(home, 'cut-')), 'video.json');
+  const label = (x, text) => `<text x="${x}" y="500" font-size="60">${text}</text>`;
+  const html = `<svg viewBox="0 0 1920 1080">${label(200, 'Fits well')}${label(1700, 'Runs off the edge')}</svg>`;
+  fs.writeFileSync(file, JSON.stringify({ style, beats: [{ html, full: true, time: 2 }] }));
+  const { stdout } = await nv('draft', file);
+  assert.match(stdout, /beat 1: the edge of the frame cuts off "Runs off the edge"/, stdout);
+  assert.doesNotMatch(stdout, /Fits well/);
+}
+await Promise.all([build(style), build('recording'), cutOff()]);
