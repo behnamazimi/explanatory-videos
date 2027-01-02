@@ -311,7 +311,11 @@ export async function sheet(st, moments, file) {
   const cell = st.width > st.height ? 400 : 270,
     cols = st.width > st.height ? 4 : 6;
   const shots = [];
-  for (const m of moments) shots.push({ ...m, src: (await st.shot(m.at)).toString('base64') });
+  for (const m of moments) {
+    shots.push({ ...m, src: (await st.shot(m.at)).toString('base64') });
+    for (const text of await st.page.evaluate(() => window.cutOff()))
+      st.info.problems.push(`beat ${m.n}: the edge of the frame cuts off "${text}"`);
+  }
   const p = await st.browser.newPage({ viewport: { width: cell * Math.min(cols, shots.length), height: 100 } });
   await p.setContent(
     `<style>body{margin:0;display:grid;grid-template-columns:repeat(${Math.min(cols, shots.length)},${cell}px);font:12px sans-serif;background:#222;color:#fff}img{width:100%;display:block}p{margin:2px 6px}</style>${shots.map((s) => `<div><p>${s.n} @ ${s.at.toFixed(1)}s</p><img src="data:image/jpeg;base64,${s.src}"></div>`).join('')}`,

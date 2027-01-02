@@ -4,7 +4,7 @@ description: Turns one idea into a finished explanatory video with narration, mu
 compatibility: Any agent that can run shell commands. Works on macOS, Windows and Linux with internet access. Asks before downloading what it needs.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Explanatory Videos
@@ -13,7 +13,7 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
 
 ## Steps
 
-1. **Start** with `nv new`. It prints a temporary folder to work in, so the user doesn't need one, which voice services have a key, and what to download on first use.
+1. **Start** with `nv new`. It prints a temporary folder to work in, so the user doesn't need one, which voice services have a key, and what to download on first use. If your file tools can't read or write there, use a new folder inside the user's own instead, add `.` after the `nv build` command so the video lands beside it, and delete that folder at the end.
 2. **Ask first.** Ask only what the user hasn't told you, each with a suggested answer, so "yes" is enough. With a question tool, ask in two batches: first style, where, length and narrator, then the rest, which depends on those answers. Use one batch if everything left fits, and more only if the tool's limit needs it. Never merge two questions or drop one. Without such a tool, send one short message.
    - **Style:** the 3 that suit this idea best, one line each on how it would look and sound.
    - **Where it will be shown:** YouTube or a website (`landscape`), phone (`vertical`), feed (`square`).
@@ -33,7 +33,9 @@ The user brings one idea. You find the facts, ask a few questions, write the nar
 9. **Build:** `nv build <folder>/video.json` saves the `.mp4` and `.srt` in the folder you run it from, or in Downloads if that is no real place to work. Run it from the user's folder, not the temporary one; to save elsewhere, add that folder at the end. It finishes even if small things could be better, and lists them; build again only for what the viewer would notice. A new build renders only the scenes that changed.
 10. **Hand it over:** give the paths of the video and, if there is narration, its `.srt`, with one line on the style and voice, and offer a change of style, length, narrator or subtitles. If the subtitles are in the picture, say that uploading the `.srt` too can show the words twice.
 
-`nv` means `sh <skill>/scripts/nv`, or `<skill>\scripts\nv.cmd` on Windows without a Unix shell; `<skill>` is the folder this file is in. `setup` and `build` can take minutes, so run them in the background if your commands have a time limit.
+`nv` means `sh <skill>/scripts/nv`, or `<skill>\scripts\nv.cmd` on Windows without a Unix shell; `<skill>` is the folder this file is in. `setup` and `build` can take minutes, so run them in the background if your commands have a time limit. If one is cut off, run it again: it goes on from there.
+
+**If your commands run in a sandbox**, run every `nv` command outside it, and ask for that permission once, at the start. `nv` needs the internet, a browser and `~/.explanatory-videos`, which sandboxes block.
 
 **Don't assume the user has developer tools**, or knows what they are. When something is missing or fails, the message says what to do; `references/setup.md` has the rest. Ask in plain words before you install anything.
 
